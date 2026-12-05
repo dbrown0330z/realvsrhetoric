@@ -346,3 +346,16 @@ html:has(.subnav){scroll-padding-top:64px}
 .hg-head em:last-child{text-align:right}
 .hg-group{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:8px}
 @media(max-width:520px){.hgrid{--hgl:5.4em}.hg-row{gap:2px;font-size:13px}.hg-row small{display:none}.hg-row i{height:20px}.hg-head em{font-size:9px;letter-spacing:-.03em}}
+
+/* GA.splits: 100% split bars with a dashed 50% line */
+.splits{display:grid;gap:10px;margin:10px 0}
+.sp-key{margin-bottom:4px}
+.sp{display:grid;grid-template-columns:minmax(9.5em,11em) minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.sp-t{position:relative;display:flex;height:30px;border-radius:4px;overflow:hidden;gap:2px}
+.sp-t::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;border-left:2px dashed var(--ink)}
+.sp-t i{display:flex;align-items:center;background:var(--grey);min-width:2.6em;padding:0 8px;font-style:normal}
+.sp-t i.c{background:var(--amber)}
+.sp-t i:last-child{justify-content:flex-end}
+.sp-t em{font-style:normal;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
+.sp-t i.c em{color:var(--foot-bg)}
+@media(max-width:520px){.sp{grid-template-columns:minmax(0,1fr)}.sp>span{font-size:14px}}

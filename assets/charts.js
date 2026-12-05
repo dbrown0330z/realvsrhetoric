@@ -8,7 +8,7 @@
      text: optional display text; otherwise fmt(value) is used.
    Colours for waffle/stack: pass CSS tokens like "var(--teal)" — never raw hex.
    Other helpers: GA.columns (skyline of many items with reference lines), GA.dots (rank strip),
-   GA.diverge (bars either side of zero), GA.grid (items × categories heat grid). Each topic's hero and part openers should use the
+   GA.diverge (bars either side of zero), GA.grid (items × categories heat grid), GA.splits (100% split bars against a 50–50 line). Each topic's hero and part openers should use the
    strongest of these for the one picture that tells that part's story. */
 (function(){
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -113,6 +113,14 @@
       `<div class="hg-row" ${tpl}><span>${esc(r.label)}${r.sub?` <small>${esc(r.sub)}</small>`:""}</span>${r.cells.map((v,i)=>`<i class="${tone(v)}" title="${esc(cols[i])}: ${esc(v)}"></i>`).join("")}${r.total!=null?`<b>${esc(r.total)}</b>`:""}</div>`).join("");
   }
 
+  /* ---- Split bars: each row is a 100% bar divided between two groups, with a dashed 50% line.
+     rows: {label, value} (value = group A's %, shown in tone c on the left; the rest is group B in grey)
+     opts: {a, b} names for the two groups, shown as a key ---- */
+  function splits(target,rows,opts={}){
+    const key=(opts.a||opts.b)?`<ul class="mixkey sp-key"><li><span class="sw" style="background:var(--amber);display:inline-block"></span> ${esc(opts.a||"")}</li><li><span class="sw" style="background:var(--grey);display:inline-block"></span> ${esc(opts.b||"")}</li><li>Dashed line: an even 50–50 split</li></ul>`:"";
+    el(target).innerHTML=key+rows.map(r=>`<div class="sp"><span>${esc(r.label)}</span><div class="sp-t"><i class="c" style="width:${r.value}%"><em>${esc(r.value)}%</em></i><i style="width:${100-r.value}%"><em>${esc(+(100-r.value).toFixed(1))}%</em></i></div></div>`).join("");
+  }
+
   /* ---- Filter table rows with pill buttons.
      <div class="pills" data-filter="tableId"><button data-v="all" aria-pressed="true">All</button><button data-v="sup">…</button></div>
      Rows carry data-v; group-header rows (class "grp") hide when their group is empty. ---- */
@@ -153,7 +161,7 @@
     update();
   }
 
-  window.GA={bars,waffle,stack,columns,dots,diverge,grid,themeToggle,filters,subnav,esc};
+  window.GA={bars,waffle,stack,columns,dots,diverge,grid,splits,themeToggle,filters,subnav,esc};
   const init=()=>{themeToggle();filters();subnav()};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
