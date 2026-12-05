@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immigration Reality Check | Real vs. Rhetoric</title>
+<meta name="description" content="Immigration in the U.S.: what the data says on border crossings, status, benefits, taxes, crime, jobs and reform.">
+<script>try{const t=localStorage.getItem("ga-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/rvr.css">
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../../">Real vs. Rhetoric</a>
+<nav class="nav" aria-label="Sections"><a href="#people">People and status</a><a href="#money">Money</a><a href="#safety">Safety</a><a href="#choices">Choices</a><a href="#scorecard">Scorecard</a></nav>
+<button class="theme-toggle" type="button">Theme</button>
+</header>
+<header class="band">
+<div class="wrap grid2">
+<div>
+<h1>U.S. immigration: smaller, more legal and more tangled than the slogans</h1>
+<p>About 1 in 7 U.S. residents was born abroad. About 1 in 25 is undocumented, and many of those are in a pending or temporary status. Border crossings are at record lows. The real debates are economic and local, not a wave of crime or welfare.</p>
+<div class="kpis">
+<div class="kpi"><b>14.7%</b><span>foreign-born (2025)</span></div>
+<div class="kpi"><b>~4%</b><span>undocumented, 13.5–14M people</span></div>
+<div class="kpi"><b>1.32M</b><span>green cards, FY2025</span></div>
+<div class="kpi"><b>−88%</b><span>border encounters vs. FY2023</span></div>
+</div>
+</div>
+<div>
+<div class="waffle" id="waffle" role="img" aria-label="100 squares representing the U.S. population: about 85 U.S.-born, 7.5 naturalized citizens, 3 other legal immigrants, 4 undocumented"></div>
+<div class="legend" id="wlegend"></div>
+<p class="note wnote" >Each square ≈ 1% of U.S. residents. Combines 2023–2025 Census, CRS and Pew estimates.</p>
+</div>
+</div>
+</header>
+
+<div class="part" id="people"><div class="wrap"><h2>1 · People and status</h2><span>How many come, who is here, and how the legal path works</span></div></div>
+
+<section class="band alt" id="border">
+<div class="wrap grid2">
+<div>
+<h2>Border crossings went from record highs to record lows</h2>
+<p>Crossings follow policy. The 2021–24 surge was real, and so is the collapse since 2025: FY2026 had the fewest encounters CBP has recorded.</p>
+<p>An encounter is an event, not a person, so repeat crossers count twice and uncaught crossers not at all. Not everyone undocumented crossed a border: about <b>360,000</b> visa holders overstayed in FY2025, 0.7% of expected departures.</p>
+</div>
+<div>
+<h3>Nationwide CBP encounters</h3>
+<div class="bars" id="encBars"></div>
+<h3 style="margin-top:18px">Border Patrol arrests, southern border</h3>
+<div class="bars" id="swBars"></div>
+<p class="note">FY2023 derived from CBP's "88% lower" statement; Biden-era figure is DHS's stated yearly level.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="who">
+<div class="wrap">
+<h2>"Undocumented" covers very different situations</h2>
+<div class="grid2">
+<div>
+<p>Pew counted about <b>14 million</b> unauthorized immigrants in 2023. About 6 million had some protection from deportation: a pending asylum case, parole, a crime-victim visa, TPS or DACA. Many are in the system, not hiding from it. MPI's more conservative estimate is up to 4 million.</p>
+<p>The restrictionist CIS estimates the total fell to 13.5M by July 2026. Since 2025, hundreds of thousands also lost parole or TPS, turning people who arrived legally into unauthorized residents.</p>
+</div>
+<div>
+<h3>Unauthorized population by status, 2023 (Pew, millions)</h3>
+<div class="stackbar" id="statusBar" role="img" aria-label="Of 14 million: 8.0 million with no protection, 2.6 million pending asylum, 0.7 million parole, 0.7 million crime-victim visas, 0.65 million TPS, about 1.35 million other including DACA"></div>
+<ul class="klist" id="statusKey"></ul>
+</div>
+</div>
+<h3 style="margin-top:22px">How people became undocumented</h3>
+<div class="scroll"><table>
+<thead><tr><th>Estimate</th><th>Crossed illegally</th><th>Overstayed a visa</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Whole population, 2006</td><td>50–67%</td><td>33–50%</td><td>Pew</td></tr>
+<tr><td>Newly undocumented, 2016–17</td><td>38%</td><td>62%</td><td>Center for Migration Studies</td></tr>
+<tr><td>Whole population, ~2019</td><td>~1/3</td><td>~2/3</td><td>Center for Migration Studies</td></tr>
+<tr><td>2021–24 surge</td><td>Mostly border arrivals</td><td>Smaller share</td><td>Pew / MPI</td></tr>
+</tbody></table></div>
+<p class="note">No data separates someone who knowingly stayed from someone waiting on a green card or asylum decision.</p>
+</div>
+</section>
+
+<section class="band alt" id="legal">
+<div class="wrap grid2">
+<div>
+<h2>"Just come legally" assumes a line most people can't join</h2>
+<p>Most would-be immigrants have no qualifying relative, employer or persecution claim. Caps and a 7% per-country limit create waits of years to decades, with about <b>9 million</b> people in the backlog. Immigration courts have nearly 2 million pending cases.</p>
+<p>Most green cards go to people already here on another visa. Citizenship takes about 5 more years.</p>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>Route</th><th>Cap?</th><th>Typical wait</th></tr></thead>
+<tbody>
+<tr><td>Spouse, minor child or parent of a citizen</td><td>No cap</td><td>~1–2 yrs</td></tr>
+<tr><td>Other family</td><td>Capped</td><td>Years; decades for Mexico, India, Philippines</td></tr>
+<tr><td>Employer-sponsored</td><td>Capped</td><td>Years; 10+ for India, China</td></tr>
+<tr><td>Refugee / asylum</td><td>Yearly refugee ceiling</td><td>Asylum cases often take years</td></tr>
+<tr><td>Diversity lottery</td><td>~55,000/yr</td><td>Random draw</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<div class="part" id="money"><div class="wrap"><h2>2 · Money</h2><span>Benefits, taxes, costs and jobs</span></div></div>
+
+<section class="band" id="benefits">
+<div class="wrap grid2">
+<div>
+<h2>Federal benefits: mostly off-limits, with two exceptions</h2>
+<p>Undocumented adults can't get SNAP, TANF, SSI, regular Medicaid, Medicare, Social Security or Obamacare plans. Hospitals must treat emergencies, and Emergency Medicaid pays them back: <b>$3.8B</b> in FY2023, about 0.4% of Medicaid.</p>
+<p>The common confusion: their U.S.-born children are citizens and qualify like any other citizen. Some states also fund coverage with their own money.</p>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>Program</th><th>Undocumented adult</th><th>U.S.-born child</th></tr></thead>
+<tbody>
+<tr><td>SNAP (food stamps)</td><td class="no">No</td><td class="yes">Yes, if eligible</td></tr>
+<tr><td>Medicaid / CHIP</td><td class="no">Emergency only</td><td class="yes">Yes, if eligible</td></tr>
+<tr><td>Medicare, Social Security</td><td class="no">No</td><td class="yes">Yes</td></tr>
+<tr><td>ACA marketplace</td><td class="no">No</td><td class="yes">Yes</td></tr>
+<tr><td>WIC, school lunch, clinics</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+<tr><td>Public K–12 school</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band alt" id="taxes">
+<div class="wrap grid2">
+<div>
+<h2>Taxes vs. costs: real money, small next to the budget</h2>
+<p><b>Paid:</b> ITEP (left-leaning) estimates <b>$96.7B</b> in taxes in 2022, over a third of it for programs like Social Security they can't use.</p>
+<p><b>Cost:</b> FAIR (restrictionist) estimates <b>$150.7B</b> a year net, mostly K–12 schooling that includes U.S.-born kids.</p>
+<p><b>Neutral view:</b> the CBO found the 2021–26 surge lowers federal deficits by ~$0.9T over 10 years but raises state and local costs more than revenue. Federal gain, local strain.</p>
+</div>
+<div>
+<h3>Annual dollars on one scale ($ billions)</h3>
+<div class="bars" id="moneyBars"></div>
+<p class="note">Treasury FY2025. Enforcement = $170B (2025 law) over 4 years. FAIR includes state and local costs.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="jobs">
+<div class="wrap grid2">
+<div>
+<h2>Jobs: concentrated in physical work, small long-run wage effect</h2>
+<p>Undocumented workers are about 5% of the workforce but far more of farm, landscaping and household jobs. U.S.-born workers still outnumber them in every sector: it's "jobs fewer Americans take at current wages."</p>
+<p>The National Academies found the long-run effect on native wages is very small overall. Losses fall mostly on high-school dropouts and earlier immigrants; employers, consumers and the economy gain.</p>
+</div>
+<div>
+<h3>Undocumented share of workers, 2014 (Pew)</h3>
+<div class="bars" id="jobBars"></div>
+</div>
+</div>
+</section>
+
+<div class="part" id="safety"><div class="wrap"><h2>3 · Safety</h2><span>Crime rates per person, and who actually gets detained</span></div></div>
+
+<section class="band alt" id="crime">
+<div class="wrap grid2">
+<div>
+<h2>Per person, undocumented immigrants are arrested less often</h2>
+<p>These are <b>rates</b>, arrests per 100,000 people in each group, so the larger citizen population doesn't skew them. Texas records immigration status at arrest. A peer-reviewed study of its 2012–18 data found undocumented immigrants had the lowest felony arrest rates of any group, including for homicide.</p>
+<p>Caveats: arrests are an imperfect stand-in for crime, and Texas is one state. Critics such as the Heritage Foundation say the case isn't proven nationally.</p>
+</div>
+<div>
+<h3>Undocumented arrest rate as a share of the U.S.-born rate (Texas)</h3>
+<div class="bars" id="crimeBars"></div>
+<p class="note">U.S.-born rate = 100%. Light, He &amp; Robey, PNAS (2020).</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="detained">
+<div class="wrap grid2">
+<div>
+<h2>"The worst are coming": the detention data says otherwise</h2>
+<p>ICE's own numbers are the best check on who is being caught. Most people held have <b>no criminal conviction</b>, and violent convictions are a small minority. Many convictions are minor, such as traffic offenses.</p>
+<p>That fits the research: most immigrants are working-age people seeking work, safety or family. Serious offenders exist and get heavy coverage, but they are a small share.</p>
+</div>
+<div>
+<h3>People in ICE detention</h3>
+<div class="bars" id="iceBars"></div>
+<p class="note">No conviction: TRAC, July 2026. Violent conviction: Cato, FY2025 bookings. Murder/rape: Brennan Center, new detainees Oct 2025.</p>
+</div>
+</div>
+</section>
+
+<div class="part" id="choices"><div class="wrap"><h2>4 · Choices</h2><span>The extreme option, and where a workable middle might be</span></div></div>
+
+<section class="band" id="deport">
+<div class="wrap">
+<h2>What if the border were sealed and everyone undocumented deported?</h2>
+<p>It has never been tried at this scale, so these are model estimates. It would remove about 5% of the workforce, and about 14 million citizens and legal residents live with an undocumented person.</p>
+<div class="cards">
+<div class="card"><h3>Cost to carry out</h3><b class="big">$315B–$1T</b><p>At least $315B one-time (AIC). Over 10 years, ~$860–990B added to deficits (Penn Wharton).</p></div>
+<div class="card"><h3>Economy</h3><b class="big">−4% to −7%</b><p>GDP vs. otherwise. Peterson Institute: −7.4% by 2028 if 8.3M deported.</p></div>
+<div class="card"><h3>U.S. wages</h3><b class="big">Mixed</b><p>Some low-skill workers gain if sustained; Penn Wharton finds 63% of workers worse off.</p></div>
+<div class="card"><h3>Prices</h3><b class="big">Food, housing up</b><p>Farms and construction lose most workers. FWD.us (advocacy): food +14.5%, housing +6.1%.</p></div>
+<div class="card"><h3>Population</h3><b class="big">Earlier decline</b><p>CBO: deaths exceed births by ~2030. Without immigration, the U.S. shrinks and ages faster.</p></div>
+</div>
+<div class="two">
+<div class="card"><h3>Supporters' case</h3><ul>
+<li>Ends ongoing local costs; CIS says lifetime costs exceed deportation costs</li>
+<li>Higher wages for low-skilled Americans</li>
+<li>Less housing pressure; restores rule of law</li>
+</ul></div>
+<div class="card"><h3>Critics' case</h3><ul>
+<li>Lost taxes and output outweigh savings in most models</li>
+<li>Labor shortages and higher prices for everyone</li>
+<li>Splits families with U.S.-citizen children; removes people mid-process</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="reform">
+<div class="wrap">
+<h2>Fixing the system: more agreement than the politics suggests</h2>
+<div class="grid2">
+<div>
+<p>There's no single official consensus, but the same pieces show up in proposals from both parties (the 2024 Senate border deal, the bipartisan Dignity Act, the New Democrat framework) and from nonpartisan groups like MPI. The idea underneath: a controlled border and a legal system that actually works, each making the other possible.</p>
+<p>The public is in a similar place. In June 2026, Gallup found 73% say immigration is good for the country and over 80% back citizenship for people brought here as children. Only 39% favor deporting all undocumented immigrants.</p>
+</div>
+<div>
+<h3>Where the fights remain</h3>
+<ul>
+<li><b>Citizenship vs. legal status</b> for long-term residents (the Dignity Act offers status without citizenship)</li>
+<li><b>How tightly to limit asylum</b> and whether to detain most border crossers</li>
+<li><b>Sequencing:</b> many Republicans want enforcement first, many Democrats want both together</li>
+</ul>
+</div>
+</div>
+<h3 style="margin-top:18px">Common ground in bipartisan proposals</h3>
+<div class="agree">
+<div class="card"><h3>Secure, orderly border</h3><p>More agents, technology and barriers where useful; fast consequences for illegal crossing.</p></div>
+<div class="card"><h3>Fast, fair decisions</h3><p>Many more immigration judges and asylum officers, so cases take months, not years. Some propose independent courts.</p></div>
+<div class="card"><h3>Workplace verification</h3><p>Mandatory E-Verify, which removes the job magnet for illegal entry.</p></div>
+<div class="card"><h3>Earned status</h3><p>Dreamers and long-settled workers earn legal status by paying fines, passing checks and working.</p></div>
+<div class="card"><h3>Modern legal visas</h3><p>Update decades-old caps and the per-country limit; more work visas matched to labor needs.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="scorecard">
+<div class="wrap">
+<h2>Scorecard: what's real and what's rhetoric</h2>
+<div class="scroll"><table class="score">
+<thead><tr><th>Claim</th><th>Verdict</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>"The border was out of control"</td><td class="v-t">True, then</td><td>Record highs 2021–24; record lows since 2025</td></tr>
+<tr><td>"Immigrants are taking over"</td><td class="v-f">Overstated</td><td>~15% foreign-born, near 1900 levels; half are citizens</td></tr>
+<tr><td>"They get free welfare"</td><td class="v-m">Mostly false</td><td>Barred from major federal programs; aid flows through citizen kids and emergency care</td></tr>
+<tr><td>"They don't pay taxes"</td><td class="v-f">False</td><td>~$97B a year</td></tr>
+<tr><td>"They cost taxpayers"</td><td class="v-m">Depends</td><td>Federal gain, local cost; estimates swing on what's counted</td></tr>
+<tr><td>"Just come legally"</td><td class="v-f">Misleading</td><td>Most have no eligible route</td></tr>
+<tr><td>"They're more violent" / "the worst are coming"</td><td class="v-f">Not supported</td><td>Lower arrest rates per person; most detainees have no conviction</td></tr>
+<tr><td>"They take American jobs"</td><td class="v-m">Partly</td><td>Small overall; real pressure on the lowest-skilled</td></tr>
+<tr><td>"Deport everyone and things improve"</td><td class="v-m">Contested</td><td>Ends some costs; most models show a smaller economy</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<footer class="band alt">
+<div class="wrap">
+<h2>Sources</h2>
+<p class="note">Compiled December 2026. ITEP, AIC and FWD.us lean pro-immigration; CIS, FAIR and Heritage favor restriction; Cato is libertarian; CBO, Census, Pew, MPI, TRAC, Gallup, the National Academies and Penn Wharton aim to be nonpartisan.</p>
+<ul class="src">
+<li><a href="https://texasscorecard.com/?p=138080">CBP FY2026 encounters (Texas Scorecard)</a></li>
+<li><a href="https://voz.us/en/politics/261016/40031/dhs-reports-95-drop-in-arrests-at-the-southwest-border-in-2026.html">DHS FY2026 apprehensions (Voz)</a></li>
+<li><a href="https://www.cato.org/blog/us-immigrant-share-growing-slowest-pace-1960s.md">Immigrant share, 2025 (Cato / Census)</a></li>
+<li><a href="https://www.everycrsreport.com/files/2026-09-22_IF11806_2b429d2e6a40f9f4a4127028843cbe681dc04dc1.html">Naturalized share (CRS)</a></li>
+<li><a href="https://www.pewresearch.org/race-and-ethnicity/2025/08/21/u-s-unauthorized-immigrant-population-reached-a-record-14-million-in-2023/">Unauthorized population 2023 (Pew)</a></li>
+<li><a href="https://cis.org/Report/Census-Bureau-Survey-Shows-Total-ForeignBorn-Down-29-Million">Unauthorized population 2026 (CIS)</a></li>
+<li><a href="https://www.migrationpolicy.org/news/us-unauthorized-population-2025-release">Liminal status, households (MPI)</a></li>
+<li><a href="https://www.pewresearch.org/race-and-ethnicity/2006/05/22/modes-of-entry-for-the-unauthorized-migrant-population/">Modes of entry (Pew)</a></li>
+<li><a href="https://www.npr.org/2019/01/16/686056668/for-seventh-consecutive-year-visa-overstays-exceeded-illegal-border-crossings.">Overstays vs. crossings (CMS via NPR)</a></li>
+<li><a href="https://usafacts.org/answers/how-many-people-overstay-their-visas/country/united-states/">Visa overstays FY2025 (USAFacts)</a></li>
+<li><a href="https://usafacts.org/answers/how-many-immigrants-get-green-cards-every-year/country/united-states/">Green cards FY2025 (USAFacts)</a></li>
+<li><a href="https://www.cato.org/blog/family-employment-green-card-backlog-exceeds-9-million">Green-card backlog (Cato)</a></li>
+<li><a href="https://www.migrationpolicy.org/rethinkingimmigration">Immigration court backlog (MPI)</a></li>
+<li><a href="https://www.kff.org/racial-equity-and-health-policy/issue-brief/5-key-facts-about-immigrants-and-medicaid">Immigrants and Medicaid (KFF)</a></li>
+<li><a href="https://itep.org/undocumented-immigrants-taxes-2024/">Taxes paid (ITEP)</a></li>
+<li><a href="https://budget.house.gov/imo/media/doc/kirchner_testimony.pdf">Net cost estimate (FAIR)</a></li>
+<li><a href="https://www.cbo.gov/publication/60165">Immigration surge and the budget (CBO)</a></li>
+<li><a href="https://fiscal.treasury.gov/files/reports-statements/combined-statement/cs2025/outlay.pdf">Federal outlays FY2025 (Treasury)</a></li>
+<li><a href="https://www.brennancenter.org/our-work/analysis-opinion/big-budget-act-creates-deportation-industrial-complex">Enforcement funding (Brennan Center)</a></li>
+<li><a href="https://www.pewresearch.org/race-and-ethnicity/2016/11/03/industries-of-unauthorized-immigrant-workers/">Industries of undocumented workers (Pew)</a></li>
+<li><a href="https://www.nationalacademies.org/news/2016/09/new-report-assesses-the-economic-and-fiscal-consequences-of-immigration">Wage effects (National Academies)</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7768760">Texas crime study (PNAS)</a></li>
+<li><a href="https://nij.ojp.gov/topics/articles/undocumented-immigrant-offending-rate-lower-us-born-citizen-rate">Texas study summary (NIJ)</a></li>
+<li><a href="https://www.heritage.org/immigration/commentary/crimes-illegal-aliens-not-legal-immigrants-are-the-real-problem">Critique of crime studies (Heritage)</a></li>
+<li><a href="https://tracreports.org/tracatwork/detail/A6454.html">ICE detainees without convictions (TRAC)</a></li>
+<li><a href="https://www.cato.org/blog/5-ice-detainees-have-violent-convictions-73-no-convictions.md">Violent convictions among ICE detainees (Cato)</a></li>
+<li><a href="https://www.brennancenter.org/our-work/research-reports/despite-budget-surge-ice-fails-make-country-safer">New detainees by offense (Brennan Center)</a></li>
+<li><a href="https://budgetmodel.wharton.upenn.edu/p/2025-07-25-mass-deportation-of-unauthorized-immigrants-fiscal-and-economic-effects/">Mass deportation effects (Penn Wharton)</a></li>
+<li><a href="https://www.americanimmigrationcouncil.org/research/mass-deportation">Mass deportation costs (AIC)</a></li>
+<li><a href="https://www.jec.senate.gov/public/index.cfm/democrats/2024/12/mass-deportations-would-deliver-a-catastrophic-blow-to-the-u-s-economy">Peterson Institute GDP estimates (JEC)</a></li>
+<li><a href="https://www.fwd.us/wp-content/uploads/2026/05/260522_FWD_PricesReport_Print.pdf">Price effects (FWD.us)</a></li>
+<li><a href="https://www.cbo.gov/topics/immigration">Population projections (CBO)</a></li>
+<li><a href="https://san.com/cc/bipartisan-immigration-bill-revives-reform-push-amid-rising-enforcement/">Dignity Act (SAN)</a></li>
+<li><a href="https://newdemocratcoalition.house.gov/media-center/press-releases/new-dems-unveil-new-plan-to-secure-the-border-and-reform-the-immigration-system">New Democrat framework</a></li>
+<li><a href="https://news.gallup.com/poll/1660/immigration.aspx">Public opinion trends (Gallup)</a></li>
+</ul>
+</div>
+</footer>
+<script src="../../assets/charts.js"></script>
+<script>
+{
+const C=v=>`var(--${v})`;
+GA.waffle("waffle","wlegend",[
+  {label:"U.S.-born",pct:85.3,squares:85,color:C("grey")},
+  {label:"Naturalized citizens",pct:7.5,squares:8,color:C("teal")},
+  {label:"Other legal immigrants",pct:3.1,squares:3,color:C("teal2")},
+  {label:"Undocumented",pct:4.1,squares:4,color:C("claret")}]);
+GA.bars("encBars",[{label:"FY2023 (peak)",value:3160000,tone:"c",text:"~3.2M"},{label:"FY2026",value:379243,tone:"a",text:"379K"}]);
+GA.bars("swBars",[{label:"Typical Biden-era year",value:1800000,tone:"c",text:"1.8M+"},{label:"FY2026",value:98708,tone:"a",text:"98.7K"}]);
+GA.stack("statusBar","statusKey",[
+  {label:"No protection",value:8.0,color:C("claret"),unit:"M"},
+  {label:"Pending asylum",value:2.6,color:C("teal"),unit:"M"},
+  {label:"Parole",value:0.7,color:C("teal2"),unit:"M"},
+  {label:"Crime-victim visas",value:0.7,color:C("gold"),unit:"M"},
+  {label:"TPS",value:0.65,color:C("violet"),unit:"M"},
+  {label:"Other (incl. DACA)",value:1.35,color:C("grey"),unit:"M"}]);
+GA.bars("moneyBars",[
+  {label:"Social Security",value:1581},{label:"Medicare",value:997},{label:"Defense",value:917},
+  {label:"FAIR net cost estimate",value:151,tone:"c"},{label:"Taxes paid (ITEP)",value:97,tone:"a"},
+  {label:"Enforcement (per yr)",value:42,tone:"a"},{label:"Emergency Medicaid",value:3.8,tone:"c"}],
+  {fmt:v=>"$"+(v<10?v.toFixed(1):Math.round(v).toLocaleString())+"B"});
+GA.bars("jobBars",[
+  {label:"Crop production",value:22,tone:"c"},{label:"Private households",value:22,tone:"c"},
+  {label:"Landscaping",value:21,tone:"c"},{label:"All agriculture",value:17,tone:"c"},
+  {label:"Construction",value:13,tone:"c"},{label:"Whole workforce",value:5,tone:"a"}],{max:25,fmt:v=>v+"%"});
+GA.bars("crimeBars",[
+  {label:"U.S.-born (baseline)",value:100,text:"100%"},{label:"Violent felonies",value:48,tone:"a",text:"under 50%"},
+  {label:"Drug felonies",value:40,tone:"a",text:"40%"},{label:"Property felonies",value:24,tone:"a",text:"under 25%"}],{max:100});
+GA.bars("iceBars",[
+  {label:"No criminal conviction",value:70.6,tone:"a",text:"70.6%"},{label:"Violent conviction",value:5,tone:"c",text:"~5%"},
+  {label:"Rape conviction",value:0.2,tone:"c",text:"0.2%"},{label:"Murder conviction",value:0.05,tone:"c",text:"0.05%"}],{max:100});
+}
+</script>
+</body>
+</html>

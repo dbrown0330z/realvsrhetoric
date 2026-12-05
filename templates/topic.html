@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOPIC TITLE | Real vs. Rhetoric</title>
+<meta name="description" content="ONE-SENTENCE SUMMARY FOR SEARCH AND SHARING">
+<!-- Apply saved theme before paint (prevents a flash of the wrong mode) -->
+<script>try{const t=localStorage.getItem("ga-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/rvr.css">
+</head>
+<body>
+
+<header class="site">
+<a class="brand" href="../../">Real vs. Rhetoric</a>
+<nav class="nav" aria-label="Sections">
+<a href="#part1">PART 1 NAME</a><a href="#part2">PART 2 NAME</a><a href="#part3">PART 3 NAME</a><a href="#part4">PART 4 NAME</a><a href="#scorecard">Scorecard</a>
+</nav>
+<button class="theme-toggle" type="button">Theme</button>
+</header>
+
+<!-- HERO: the finding as the headline, 4 key figures, one picture (waffle, bars or stack) -->
+<section class="band">
+<div class="wrap grid2">
+<div>
+<h1>HEADLINE THAT STATES THE FINDING</h1>
+<p>Two or three sentences: the honest summary a fair-minded reader would accept.</p>
+<div class="kpis">
+<div class="kpi"><b>00%</b><span>key figure one</span></div>
+<div class="kpi"><b>00M</b><span>key figure two</span></div>
+<div class="kpi"><b>$00B</b><span>key figure three</span></div>
+<div class="kpi"><b>−00%</b><span>key figure four</span></div>
+</div>
+</div>
+<div>
+<div class="waffle" id="heroChart" role="img" aria-label="DESCRIBE THE CHART"></div>
+<div class="legend" id="heroLegend"></div>
+<p class="note wnote">What each square means, and which sources and years it combines.</p>
+</div>
+</div>
+</section>
+
+<!-- PART BANNER: repeat for each of the 3–5 parts -->
+<div class="part" id="part1"><div class="wrap"><h2>1 · PART NAME</h2><span>What this part answers</span></div></div>
+
+<!-- SECTION: text left, chart right. Alternate .band and .band.alt backgrounds. -->
+<section class="band alt" id="section-a">
+<div class="wrap grid2">
+<div>
+<h2>Heading that states this section's point</h2>
+<p>Short paragraph with the key facts. Name each source's lean when it has one.</p>
+<p>Caveats sit beside the numbers they qualify.</p>
+</div>
+<div>
+<h3>Chart title with units</h3>
+<div class="bars" id="chartA"></div>
+<p class="note">Source, year, and any derived or approximate figures.</p>
+</div>
+</div>
+</section>
+
+<!-- TABLE SECTION -->
+<section class="band" id="section-b">
+<div class="wrap grid2">
+<div>
+<h2>Heading that states the point</h2>
+<p>Context for the table.</p>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>Column</th><th>Column</th><th>Column</th></tr></thead>
+<tbody>
+<tr><td>Row</td><td class="yes">Yes</td><td class="no">No</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<!-- BOTH SIDES: use .two cards wherever a question is contested -->
+<section class="band alt" id="section-c">
+<div class="wrap">
+<h2>The contested question, stated neutrally</h2>
+<div class="two">
+<div class="card"><h3>Supporters' case</h3><ul><li>Strongest argument, with its source</li></ul></div>
+<div class="card"><h3>Critics' case</h3><ul><li>Strongest argument, with its source</li></ul></div>
+</div>
+</div>
+</section>
+
+<!-- SCORECARD: always last before sources. Verdict classes: v-t true, v-f false/misleading, v-m mixed -->
+<section class="band" id="scorecard">
+<div class="wrap">
+<h2>Scorecard: what's real and what's rhetoric</h2>
+<div class="scroll"><table class="score">
+<thead><tr><th>Claim</th><th>Verdict</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>"A claim people actually make"</td><td class="v-m">Mixed</td><td>One-line reason</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<footer class="band alt">
+<div class="wrap">
+<h2>Sources</h2>
+<p class="note">Compiled MONTH YEAR. Note which sources lean which way.</p>
+<ul class="src">
+<li><a href="https://example.org">Source title (Publisher)</a></li>
+</ul>
+</div>
+</footer>
+
+<script src="../../assets/charts.js"></script>
+<script>
+{
+const C=v=>`var(--${v})`;
+GA.waffle("heroChart","heroLegend",[
+  {label:"Group A",pct:80,squares:80,color:C("grey")},
+  {label:"Group B",pct:20,squares:20,color:C("claret")}]);
+GA.bars("chartA",[
+  {label:"Baseline",value:100},
+  {label:"Focus item",value:40,tone:"c"}],{fmt:v=>v+"%"});
+}
+</script>
+</body>
+</html>

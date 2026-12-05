@@ -1,0 +1,66 @@
+/* Real vs. Rhetoric — shared chart + theme helpers.
+   Load at the end of <body>: <script src="../../assets/charts.js"></script>
+   Then call GA.* from a page script. All charts are plain HTML, so they reflow on phones
+   and pick up light/dark colours from rvr.css automatically.
+
+   Row format for bars:  {label, value, tone, text}
+     tone: "a" (teal, the subject / positive), "c" (claret, the focus / concern), "" (grey baseline)
+     text: optional display text; otherwise fmt(value) is used.
+   Colours for waffle/stack: pass CSS tokens like "var(--teal)" — never raw hex. */
+(function(){
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const el=x=>typeof x==="string"?document.getElementById(x):x;
+
+  /* ---- Theme: system default, toggle overrides, choice remembered ---- */
+  const KEY="ga-theme";
+  const sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const moon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  function current(){
+    const set=document.documentElement.dataset.theme;
+    if(set==="light"||set==="dark")return set;
+    return matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+  }
+  function paint(btn){
+    const dark=current()==="dark";
+    btn.innerHTML=(dark?sun:moon)+'<span class="lbl">'+(dark?"Light":"Dark")+"</span>";
+    btn.setAttribute("aria-label","Switch to "+(dark?"light":"dark")+" mode");
+  }
+  function themeToggle(){
+    document.querySelectorAll(".theme-toggle").forEach(btn=>{
+      paint(btn);
+      btn.addEventListener("click",()=>{
+        const next=current()==="dark"?"light":"dark";
+        document.documentElement.dataset.theme=next;
+        try{localStorage.setItem(KEY,next)}catch(e){}
+        document.querySelectorAll(".theme-toggle").forEach(paint);
+      });
+    });
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>document.querySelectorAll(".theme-toggle").forEach(paint));
+  }
+
+  /* ---- Horizontal bars on one scale ---- */
+  function bars(target,rows,opts={}){
+    const max=opts.max??Math.max(...rows.map(r=>r.value));
+    const fmt=opts.fmt??(v=>v.toLocaleString());
+    el(target).innerHTML=rows.map(r=>
+      `<div class="bar"><span>${esc(r.label)}</span><div class="t"><i class="${r.tone||""}" style="width:${Math.max(r.value/max*100,.4)}%"></i></div><b>${esc(r.text??fmt(r.value))}</b></div>`
+    ).join("");
+  }
+
+  /* ---- 100-square waffle with legend. groups: {label, pct, squares, color} ---- */
+  function waffle(target,legendTarget,groups){
+    el(target).innerHTML=groups.map(g=>`<i style="background:${g.color}" title="${esc(g.label)}"></i>`.repeat(g.squares)).join("");
+    if(legendTarget)el(legendTarget).innerHTML=groups.map(g=>
+      `<div><span class="sw" style="background:${g.color}"></span><span>${esc(g.label)}</span><b>~${esc(g.pct)}%</b></div>`).join("");
+  }
+
+  /* ---- Single stacked bar with key. segs: {label, value, color, unit} ---- */
+  function stack(target,keyTarget,segs){
+    el(target).innerHTML=segs.map(s=>`<i style="background:${s.color};flex:${s.value}" title="${esc(s.label)}: ${esc(s.value)}${esc(s.unit||"")}"></i>`).join("");
+    if(keyTarget)el(keyTarget).innerHTML=segs.map(s=>
+      `<li><span class="sw" style="background:${s.color}"></span><span>${esc(s.label)}</span><b>${esc(s.value)}${esc(s.unit||"")}</b></li>`).join("");
+  }
+
+  window.GA={bars,waffle,stack,themeToggle,esc};
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",themeToggle);else themeToggle();
+})();
