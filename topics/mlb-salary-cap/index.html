@@ -87,15 +87,14 @@
 <div class="wrap grid2">
 <div>
 <h2>Money buys depth, not just stars</h2>
-<p>Big payrolls rarely have a weak spot. Before the 2026 season, the ten biggest payrolls averaged just 1.2 of 11 positions projected in the bottom third of the league; the ten smallest averaged 5.6. The Dodgers had none, and eight positions in the top 10<sup><a href="#s13">13</a></sup><sup><a href="#s6">6</a></sup>.</p>
-<p>That depth shows in wins: from 1998 to 2025 the top five payrolls averaged 89 wins and the bottom five 74<sup><a href="#s8">8</a></sup>. Money still has to be spent well. The Angels ran a mid-pack payroll with nine weak spots, while the Brewers had three and the Rays six on the way to the World Series<sup><a href="#s13">13</a></sup><sup><a href="#s6">6</a></sup>.</p>
+<p>Big payrolls are strong almost everywhere on the field. Before 2026, the Dodgers projected among baseball's 10 best at 8 of 11 positions and among the 10 worst at none. The smallest payrolls have holes: the Marlins and White Sox projected bottom-10 at 7 positions each<sup><a href="#s13">13</a></sup><sup><a href="#s6">6</a></sup>.</p>
+<p>Across all 30 teams, the 10 biggest payrolls averaged about one weak position; the 10 smallest averaged between five and six. Money still has to be spent well: the Angels, 15th in payroll, had nine weak positions, while the Brewers reached the World Series with three<sup><a href="#s13">13</a></sup><sup><a href="#s6">6</a></sup>.</p>
 </div>
 <div>
-<h3>Positions projected 21st–30th, of 11 (fewer is deeper)</h3>
-<div class="bars" id="depthBars"></div>
-<h3 style="margin-top:20px">Average wins by payroll rank, 1998–2025</h3>
-<div class="bars" id="winBars"></div>
-<p class="note">Depth: FanGraphs preseason projections for C, 1B, 2B, 3B, SS, LF, CF, RF, DH, starting and relief pitching<sup><a href="#s13">13</a></sup>, grouped by 2026 payroll<sup><a href="#s6">6</a></sup>. Projections, not results. Wins: MLB analysis<sup><a href="#s8">8</a></sup>; 81 wins is .500.</p>
+<h3>Where each team ranks at each position, 2026 projections</h3>
+<ul class="mixkey"><li><span class="sw" style="background:var(--teal);display:inline-block"></span> Top 10 in MLB</li><li><span class="sw" style="background:var(--grey);display:inline-block"></span> 11th–20th</li><li><span class="sw" style="background:var(--amber);display:inline-block"></span> Bottom 10 (a weak spot)</li></ul>
+<div class="hgrid" id="depthGrid" role="img" aria-label="Grid of 10 teams by 11 positions. The five biggest payrolls are mostly teal (top 10) with 0 to 2 amber weak spots each. The five smallest payrolls are mostly grey and amber, with 5 to 7 weak spots each."></div>
+<p class="note">FanGraphs preseason projected rank at each position, March 2026<sup><a href="#s13">13</a></sup>; teams ordered by 2026 payroll<sup><a href="#s6">6</a></sup>. SP and RP are starting and relief pitching. Projections, not results.</p>
 </div>
 </div>
 </section>
@@ -265,17 +264,12 @@ GA.columns("taxCols",[["Dodgers",415.2],["Mets",379.2],["Yankees",339.6],["Blue 
   .map(([t,v],i)=>({label:t,value:v,tone:"c",tag:i===0?"LAD":i===7?"ATL":""})),{max:440,fmt:M,ticks:[100,200,300,400],lines:[{value:244,label:"Tax line $244M"}]});
 GA.dots("champDots",[[2012,"Giants",8],[2013,"Red Sox",3],[2014,"Giants",10],[2015,"Royals",12],[2016,"Cubs",4],[2017,"Astros",12],[2018,"Red Sox",1],[2019,"Nationals",3],[2020,"Dodgers",1],[2021,"Braves",10],[2022,"Astros",8],[2023,"Rangers",4],[2024,"Dodgers",3],[2025,"Dodgers",1],[2026,"Brewers",19]]
   .map(([y,t,r])=>({label:y,value:r,text:`${t} · ${r}`,tone:y===2026?"c":r>10?"":"a"})),{min:1,max:30,band:[1,10],bandLabel:"Top 10",axis:["1st (highest)","30th"]});
-GA.bars("depthBars",[
-  {label:"10 biggest payrolls",value:1.2,tone:"a"},
-  {label:"Middle 10",value:4.2},
-  {label:"10 smallest payrolls",value:5.6,tone:"c"}],{max:11,fmt:v=>v.toFixed(1)});
-GA.bars("winBars",[
-  {label:"Ranks 1–5",value:89,tone:"c"},
-  {label:"Ranks 6–10",value:86},
-  {label:"Ranks 11–15",value:82},
-  {label:"Ranks 16–20",value:78},
-  {label:"Ranks 21–25",value:77},
-  {label:"Ranks 26–30",value:74}],{max:100});
+const fg={Mets:[11,11,3,3,3,25,17,1,13,14,11],Dodgers:[10,3,17,15,4,4,10,12,1,4,3],Yankees:[6,12,4,23,24,1,5,7,11,11,9],Phillies:[20,2,10,16,7,19,18,20,3,3,4],"Blue Jays":[2,1,13,10,17,13,12,11,6,7,12],
+  Rays:[28,8,23,2,29,27,28,29,5,9,2],Nationals:[29,25,25,30,19,17,23,9,17,28,30],"White Sox":[21,18,20,19,21,28,29,30,29,29,13],Marlins:[22,29,11,24,22,22,16,16,30,18,23],Guardians:[13,19,24,1,28,15,8,21,25,25,14]};
+const gr=(t,rk)=>({label:t,sub:rk,cells:fg[t],total:fg[t].filter(v=>v>20).length});
+GA.grid("depthGrid",[{group:"5 biggest payrolls"},gr("Mets","1st"),gr("Dodgers","2nd"),gr("Yankees","3rd"),gr("Phillies","4th"),gr("Blue Jays","5th"),
+  {group:"5 smallest payrolls"},gr("Rays","26th"),gr("Nationals","27th"),gr("White Sox","28th"),gr("Marlins","29th"),gr("Guardians","30th")],
+  {cols:["C","1B","2B","3B","SS","RF","CF","LF","DH","SP","RP"],tone:v=>v<=10?"a":v>20?"c":"",totalLabel:"Weak"});
 GA.bars("stageBars",[
   {label:"Even share",value:50,text:"50%"},
   {label:"Playoff spots",value:37,tone:"c"},

@@ -332,3 +332,17 @@ html:has(.subnav){scroll-padding-top:64px}
 .dv-head .t{display:flex;justify-content:space-between;background:none;height:auto;font-size:12px;color:var(--mute)}
 .dv-head em{font-style:normal}
 @media(max-width:520px){.dv{grid-template-columns:minmax(0,1fr) 3.4em}.dv .t{grid-column:1/-1;grid-row:2}.dv-head span,.dv-head b{display:none}}
+
+/* GA.grid: items × categories heat grid */
+.hgrid{--hgl:minmax(6.5em,10em);display:grid;gap:3px;margin:10px 0}
+.hg-row{display:grid;gap:3px;align-items:center;font-size:14px}
+.hg-row>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.hg-row small{font-weight:400;color:var(--mute);font-size:12px}
+.hg-row i{display:block;height:26px;border-radius:3px;background:var(--grey)}
+.hg-row i.a{background:var(--teal)}
+.hg-row i.c{background:var(--amber)}
+.hg-row b{text-align:right;font-variant-numeric:tabular-nums}
+.hg-head em{font-style:normal;font-size:11px;font-weight:700;color:var(--mute);text-align:center}
+.hg-head em:last-child{text-align:right}
+.hg-group{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:8px}
+@media(max-width:520px){.hgrid{--hgl:5.4em}.hg-row{gap:2px;font-size:13px}.hg-row small{display:none}.hg-row i{height:20px}.hg-head em{font-size:9px;letter-spacing:-.03em}}

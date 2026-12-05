@@ -8,7 +8,7 @@
      text: optional display text; otherwise fmt(value) is used.
    Colours for waffle/stack: pass CSS tokens like "var(--teal)" — never raw hex.
    Other helpers: GA.columns (skyline of many items with reference lines), GA.dots (rank strip),
-   GA.diverge (bars either side of zero). Each topic's hero and part openers should use the
+   GA.diverge (bars either side of zero), GA.grid (items × categories heat grid). Each topic's hero and part openers should use the
    strongest of these for the one picture that tells that part's story. */
 (function(){
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -102,6 +102,17 @@
     }).join("");
   }
 
+  /* ---- Heat grid: rows of items × columns of categories, each cell shaded by tier.
+     rows: {label, sub, cells:[numbers], total} or {group:"Heading"} for a divider row
+     opts: {cols:[names], tone:v=>"a"|"c"|"", totalLabel} ---- */
+  function grid(target,rows,opts={}){
+    const cols=opts.cols||[], n=cols.length, tone=opts.tone||(()=>"");
+    const tpl=`style="grid-template-columns:var(--hgl) repeat(${n},minmax(0,1fr))${opts.totalLabel?" 3.2em":""}"`;
+    const head=`<div class="hg-row hg-head" ${tpl}><span></span>${cols.map(c=>`<em>${esc(c)}</em>`).join("")}${opts.totalLabel?`<em>${esc(opts.totalLabel)}</em>`:""}</div>`;
+    el(target).innerHTML=head+rows.map(r=>r.group?`<div class="hg-group">${esc(r.group)}</div>`:
+      `<div class="hg-row" ${tpl}><span>${esc(r.label)}${r.sub?` <small>${esc(r.sub)}</small>`:""}</span>${r.cells.map((v,i)=>`<i class="${tone(v)}" title="${esc(cols[i])}: ${esc(v)}"></i>`).join("")}${r.total!=null?`<b>${esc(r.total)}</b>`:""}</div>`).join("");
+  }
+
   /* ---- Filter table rows with pill buttons.
      <div class="pills" data-filter="tableId"><button data-v="all" aria-pressed="true">All</button><button data-v="sup">…</button></div>
      Rows carry data-v; group-header rows (class "grp") hide when their group is empty. ---- */
@@ -142,7 +153,7 @@
     update();
   }
 
-  window.GA={bars,waffle,stack,columns,dots,diverge,themeToggle,filters,subnav,esc};
+  window.GA={bars,waffle,stack,columns,dots,diverge,grid,themeToggle,filters,subnav,esc};
   const init=()=>{themeToggle();filters();subnav()};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
