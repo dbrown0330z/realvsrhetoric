@@ -101,14 +101,20 @@ img{max-width:100%}
 .legend b{margin-left:auto;white-space:nowrap}
 .wnote{margin-left:auto;max-width:400px}
 @media(max-width:760px){.waffle,.legend,.wnote{margin-left:0}}
-.bars{display:grid;gap:10px;margin:10px 0}
-.bar{display:grid;grid-template-columns:minmax(8em,13em) minmax(0,1fr) max-content;gap:10px;align-items:center;font-size:15px}
+.bars{display:grid;grid-template-columns:minmax(8em,13em) minmax(0,1fr) max-content;column-gap:10px;row-gap:10px;margin:10px 0}
+/* Rows share the parent's columns (subgrid) so every track starts and ends at the same x and bars compare on one scale */
+.bar{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:6px;align-items:center;font-size:15px}
 .bar .t{height:22px;background:var(--rule);border-radius:0 4px 4px 0;position:relative}
 .bar .t i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:var(--grey);min-width:2px}
 .bar .t i.a{background:var(--teal)}
 .bar .t i.c{background:var(--amber)}
 .bar b{white-space:nowrap;font-variant-numeric:tabular-nums}
-@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) max-content}.bar .t{grid-column:1/-1;grid-row:2}}
+/* Reference line (opts.lines): a dashed marker through every track, labelled above the first row. Never draw a reference value as a bar. */
+.bar .t .ref{position:absolute;top:-8px;bottom:-8px;border-left:2px dashed var(--ink);z-index:1}
+.bar-ref .t-ref{position:relative;height:16px}
+.bar-ref em{position:absolute;bottom:0;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:700;white-space:nowrap}
+.bar-ref em.l{transform:translateX(-4px)}.bar-ref em.r{transform:translateX(calc(-100% + 4px))}
+@media(max-width:520px){.bars{grid-template-columns:minmax(0,1fr) max-content}.bar .t,.bar-ref .t-ref{grid-column:1/-1;grid-row:2}}
 .stackbar{display:flex;height:44px;border-radius:4px;overflow:hidden;gap:2px;margin:10px 0 8px}
 .stackbar i{display:block;height:100%}
 .klist{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:6px 18px;font-size:14px;margin:0;padding:0;list-style:none}
@@ -223,6 +229,10 @@ sup a{text-decoration:none;font-weight:700;padding:0 1px}
 .mix i{display:block;height:100%}
 .mix .sup{background:var(--teal)} .mix .part{background:var(--amber)} .mix .not{background:var(--ink)} .mix .con{background:var(--paper);border:1px dashed var(--mute);box-sizing:border-box}
 .mixkey{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--body);margin:0;padding:0;list-style:none}
+.mixkey .sw{display:inline-block}
+.sw.a{background:var(--teal)}.sw.c{background:var(--amber)}.sw.g{background:var(--grey)}
+/* Spacing for a sub-heading that follows other content inside a section */
+.sub-h{margin-top:22px}
 .toc{list-style:none;margin:0;padding:0}
 .toc li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--rule)}
 .toc b:first-child{color:var(--teal);width:1.2em;flex:none}

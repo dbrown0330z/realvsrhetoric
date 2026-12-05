@@ -41,12 +41,16 @@
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>document.querySelectorAll(".theme-toggle").forEach(paint));
   }
 
-  /* ---- Horizontal bars on one scale ---- */
+  /* ---- Horizontal bars on one scale.
+     rows: {label, value, tone ("a"|"c"|""), text}  opts: {max, fmt, lines:[{value, label}]} — lines draw dashed reference markers ---- */
   function bars(target,rows,opts={}){
     const max=opts.max??Math.max(...rows.map(r=>r.value));
     const fmt=opts.fmt??(v=>v.toLocaleString());
-    el(target).innerHTML=rows.map(r=>
-      `<div class="bar"><span>${esc(r.label)}</span><div class="t"><i class="${r.tone||""}" style="width:${Math.max(r.value/max*100,.4)}%"></i></div><b>${esc(r.text??fmt(r.value))}</b></div>`
+    const lines=opts.lines||[], pos=v=>Math.min(v/max*100,100);
+    const refs=lines.map(l=>`<span class="ref" style="left:${pos(l.value)}%"></span>`).join("");
+    const head=lines.length?`<div class="bar bar-ref"><span></span><div class="t-ref">${lines.map(l=>`<em class="${pos(l.value)<15?"l":pos(l.value)>85?"r":""}" style="left:${pos(l.value)}%">${esc(l.label)}</em>`).join("")}</div><b></b></div>`:"";
+    el(target).innerHTML=head+rows.map(r=>
+      `<div class="bar"><span>${esc(r.label)}</span><div class="t"><i class="${r.tone||""}" style="width:${Math.max(pos(r.value),.4)}%"></i>${refs}</div><b>${esc(r.text??fmt(r.value))}</b></div>`
     ).join("");
   }
 
@@ -117,7 +121,7 @@
      rows: {label, value} (value = group A's %, shown in tone c on the left; the rest is group B in grey)
      opts: {a, b} names for the two groups, shown as a key ---- */
   function splits(target,rows,opts={}){
-    const key=(opts.a||opts.b)?`<ul class="mixkey sp-key"><li><span class="sw" style="background:var(--amber);display:inline-block"></span> ${esc(opts.a||"")}</li><li><span class="sw" style="background:var(--grey);display:inline-block"></span> ${esc(opts.b||"")}</li><li>Dashed line: an even 50–50 split</li></ul>`:"";
+    const key=(opts.a||opts.b)?`<ul class="mixkey sp-key"><li><span class="sw c"></span> ${esc(opts.a||"")}</li><li><span class="sw g"></span> ${esc(opts.b||"")}</li><li>Dashed line: an even 50–50 split</li></ul>`:"";
     el(target).innerHTML=key+rows.map(r=>`<div class="sp"><span>${esc(r.label)}</span><div class="sp-t"><i class="c" style="width:${r.value}%"><em>${esc(r.value)}%</em></i><i style="width:${100-r.value}%"><em>${esc(+(100-r.value).toFixed(1))}%</em></i></div></div>`).join("");
   }
 

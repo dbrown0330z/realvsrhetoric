@@ -8,7 +8,7 @@
 <!-- Apply saved theme before paint (prevents a flash of the wrong mode) -->
 <script>try{const t=localStorage.getItem("ga-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/rvr.css?v=20261205c">
+<link rel="stylesheet" href="../../assets/rvr.css?v=20261205d">
 </head>
 <body>
 
@@ -30,7 +30,7 @@
 <h2 class="finding">Headline that states the finding</h2>
 <p>Two or three sentences: the honest summary a fair-minded reader would accept.</p>
 <div class="kpis">
-<div class="kpi"><b>00%</b><span>key figure one</span></div>
+<div class="kpi"><b>00%</b><span>key figure one<sup><a href="#s1">1</a></sup></span></div>
 <div class="kpi"><b>00M</b><span>key figure two</span></div>
 <div class="kpi"><b>$00B</b><span>key figure three</span></div>
 <div class="kpi"><b>−00%</b><span>key figure four</span></div>
@@ -66,13 +66,14 @@
 <div class="wrap grid2">
 <div>
 <h2>Heading that states this section's point</h2>
-<p>Short paragraph with the key facts. Name each source's lean when it has one.</p>
+<p>Short paragraph with the key facts, each footnoted<sup><a href="#s1">1</a></sup>. Name a source's lean in the text when it has one.</p>
 <p>Caveats sit beside the numbers they qualify.</p>
 </div>
 <div>
 <h3>Chart title with units</h3>
-<div class="bars" id="chartA"></div>
-<p class="note">Source, year, and any derived or approximate figures.</p>
+<ul class="mixkey"><li><span class="sw a"></span> Teal group</li><li><span class="sw c"></span> Amber group</li></ul>
+<div class="bars" id="chartA" role="img" aria-label="DESCRIBE THE CHART"></div>
+<p class="note">Source, year, and any derived or approximate figures<sup><a href="#s1">1</a></sup>.</p>
 </div>
 </div>
 </section>
@@ -110,7 +111,7 @@
 <div class="scroll"><table class="score">
 <thead><tr><th>Claim</th><th>Verdict</th><th>Why</th></tr></thead>
 <tbody>
-<tr><td>"A claim people actually make"</td><td><span class="verdict con">Mixed</span></td><td>One-line reason</td></tr>
+<tr><td>"A claim people actually make"</td><td><span class="verdict con">Mixed</span></td><td>One-line reason<sup><a href="#s1">1</a></sup></td></tr>
 </tbody></table></div>
 </div>
 </section>
@@ -118,10 +119,12 @@
 <section class="band alt" id="sources">
 <div class="wrap">
 <h2>Sources</h2>
-<p class="note">Compiled MONTH YEAR. Note which sources lean which way.</p>
+<p class="note">Compiled MONTH YEAR. Name which sources lean which way.</p>
 <ul class="src">
-<!-- Number sources in order: id="s1", "s2"… so footnotes elsewhere can link to #sN -->
-<li id="s1"><a href="https://example.org">Source title (Publisher)</a></li>
+<!-- Number sources by first appearance: id="s1", "s2"… Footnote every figure with <sup><a href="#sN">N</a></sup>.
+     Every source ends with a lean tag (see CLAUDE.md rule 6): government, nonpartisan, peer-reviewed, news, independent,
+     left-leaning, conservative, libertarian, or a side in the debate. -->
+<li id="s1"><a href="https://example.org">What it shows (Publisher, date)</a> <span class="lean">nonpartisan</span></li>
 </ul>
 </div>
 </section>
@@ -130,7 +133,7 @@
 <span><svg class="mark2" width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 18h84a10 10 0 0 1 10 10v50a10 10 0 0 1-10 10H50l-20 18V88H18A10 10 0 0 1 8 78V28a10 10 0 0 1 10-10z"></path><rect class="lo" x="30" y="58" width="14" height="18"></rect><rect class="lo" x="53" y="46" width="14" height="30"></rect><rect class="hi" x="76" y="32" width="14" height="44"></rect></svg>Real vs. Rhetoric · Every figure linked to its source · Corrections welcome</span>
 <nav aria-label="Footer"><a href="../../method/">Method</a><a href="../../about/">About</a><a href="https://github.com/dbrown0330z/realvsrhetoric/issues/new">Report an error</a></nav>
 </div></footer>
-<script src="../../assets/charts.js?v=20261205c"></script>
+<script src="../../assets/charts.js?v=20261205d"></script>
 <script>
 {
 const C=v=>`var(--${v})`;
@@ -141,8 +144,8 @@ GA.dots("leadA",[
   {label:"Item A",value:3,tone:"a",text:"Item A · 3"},
   {label:"Item B",value:19,tone:"c",text:"Item B · 19"}],{min:1,max:30,band:[1,10],bandLabel:"Top 10",axis:["1st","30th"]});
 GA.bars("chartA",[
-  {label:"Baseline",value:100},
-  {label:"Focus item",value:40,tone:"c"}],{fmt:v=>v+"%"});
+  {label:"Teal item",value:60,tone:"a"},
+  {label:"Focus item",value:40,tone:"c"}],{max:100,fmt:v=>v+"%",lines:[{value:50,label:"Baseline 50%"}]}); // reference values are dashed lines, never bars
 }
 </script>
 </body>

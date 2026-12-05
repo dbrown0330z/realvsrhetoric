@@ -21,12 +21,13 @@ Group the sections into 3–5 parts (for example: who/what, money, safety, choic
 ## 4. Build
 - Copy `templates/topic.html` to `topics/<slug>/index.html`.
 - Fill in title, description, hero (topic name as the title, finding as the subhead), the section menu under the hero, parts, sections, scorecard and sources.
-- Draw charts with `GA.columns`, `GA.dots`, `GA.diverge`, `GA.bars`, `GA.waffle` and `GA.stack`, picking the form that shows the story. Use only CSS tokens for colour. Add any new reusable component to `assets/rvr.css` or `assets/charts.js`, not to the page.
+- Open the page with one strong hero picture and open every part with a `.lead` band (finding + strongest chart).
+- Draw charts with `GA.columns`, `GA.dots`, `GA.diverge`, `GA.grid`, `GA.splits`, `GA.bars`, `GA.waffle` and `GA.stack`, picking the form that shows the story. Draw baselines and averages as dashed reference `lines`, never as bars. Use only CSS tokens for colour. Add any new reusable component to `assets/rvr.css` or `assets/charts.js`, not to the page.
 - Add the topic to the site pages: a card at the top of the `.topics` grid and updated stats and latest-topic claims panel in `index.html`, a feature block in `topics/index.html`, and its scorecard rows (with verdict chips and footnotes) in `claims/index.html`.
-- Give sources `id="sN"` in order so footnotes can link to them.
+- Footnote every figure (KPIs, text, chart notes, tables, scorecard) with `<sup><a href="#sN">N</a></sup>`, numbered by first appearance, and end each source with a `<span class="lean">` tag (CLAUDE.md rule 6). The MLB page is the reference.
 
 ## 5. Check
-- Every number on the page appears in a listed source.
+- Every number on the page has a footnote, and every source has a lean tag.
 - Run `python3 -m http.server 8000` and check the page at about 360px and full width, in light and dark mode (use the toggle).
 - No page-level `<style>` blocks or hex colours.
 
