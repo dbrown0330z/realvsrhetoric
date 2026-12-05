@@ -7,7 +7,7 @@
 <meta name="description" content="Immigration in the U.S.: what the data says on border crossings, status, benefits, taxes, crime, jobs and reform.">
 <script>try{const t=localStorage.getItem("ga-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/rvr.css?v=20261205c">
+<link rel="stylesheet" href="../../assets/rvr.css?v=20261205h">
 </head>
 <body>
 <header class="site">
@@ -210,12 +210,24 @@
 <div class="wrap">
 <h2>What if everyone undocumented were deported?</h2>
 <p>It has never been tried at this scale, so these are model estimates. It would remove about 5% of the workforce<sup><a href="#s21">21</a></sup>, and about 14 million citizens and legal residents live with an undocumented person<sup><a href="#s10">10</a></sup>.</p>
-<div class="cards">
-<div class="card"><h3>Cost to carry out</h3><b class="big">$315B–$1T</b><p>At least $315B one-time (AIC, pro-immigration)<sup><a href="#s30">30</a></sup>. Over 10 years, ~$860–990B added to deficits (Penn Wharton)<sup><a href="#s31">31</a></sup>.</p></div>
-<div class="card"><h3>Economy</h3><b class="big">−4% to −7%</b><p>GDP vs. otherwise. Peterson Institute: −7.4% by 2028 if 8.3M deported<sup><a href="#s32">32</a></sup>.</p></div>
-<div class="card"><h3>U.S. wages</h3><b class="big">Mixed</b><p>Some low-skill workers gain if sustained; Penn Wharton finds 63% of workers worse off<sup><a href="#s31">31</a></sup>.</p></div>
-<div class="card"><h3>Prices</h3><b class="big">Food, housing up</b><p>Farms and construction lose most workers. FWD.us (pro-immigration): food +14.5%, housing +6.1%<sup><a href="#s33">33</a></sup>.</p></div>
-<div class="card"><h3>Population</h3><b class="big">Earlier decline</b><p>CBO: deaths exceed births by ~2030. Without immigration, the U.S. shrinks and ages faster<sup><a href="#s34">34</a></sup>.</p></div>
+<div class="cards five">
+<div class="card"><h3>Cost to carry out</h3><b class="big">$315B–$1T</b>
+<div class="bars mini" id="dCost" role="img" aria-label="At least $315 billion one-time to remove people (AIC); $862 to $987 billion added to deficits over 10 years (Penn Wharton)"></div>
+<p class="note">AIC (pro-immigration)<sup><a href="#s30">30</a></sup>; Penn Wharton<sup><a href="#s31">31</a></sup>.</p></div>
+<div class="card"><h3>Economy</h3><b class="big">GDP −3% to −7%</b>
+<ul class="mixkey"><li><span class="sw c"></span> Peterson: 8.3M deported by 2028</li><li><span class="sw g"></span> Penn Wharton: deportations over 10 years</li></ul>
+<div class="line" id="dGdp" role="img" aria-label="GDP compared with no deportations. Peterson Institute: down 7.4% by 2028 if 8.3 million are deported. Penn Wharton: down 3.3% by 2034 and 4.9% by 2054."></div>
+<p class="note">GDP vs. no deportations. Peterson Institute<sup><a href="#s32">32</a></sup>; Penn Wharton<sup><a href="#s31">31</a></sup>.</p></div>
+<div class="card"><h3>U.S. wages</h3><b class="big">Mixed</b>
+<div class="diverge mini" id="dWage" role="img" aria-label="Wage change by 2054: low-skilled legal workers +4.7%, average worker −1.7%, high-skilled workers (63% of workers) −2.8%"></div>
+<p class="note">Wage change by 2054, Penn Wharton<sup><a href="#s31">31</a></sup>.</p></div>
+<div class="card"><h3>Prices</h3><b class="big">Food, housing up</b>
+<div class="bars mini" id="dPrice" role="img" aria-label="Estimated price rises: food +14.5%, housing +6.1%"></div>
+<p class="note">FWD.us (pro-immigration)<sup><a href="#s33">33</a></sup>.</p></div>
+<div class="card"><h3>Population</h3><b class="big">Decline 26 years sooner</b>
+<p class="note mini-t">Years the U.S. keeps growing from 2026</p>
+<div class="bars mini" id="dPop" role="img" aria-label="With immigration at CBO's projected levels, the population grows until 2056. With none, it would shrink from about 2030, when deaths start to outnumber births."></div>
+<p class="note">CBO projects deaths outnumber births from 2030, so after that all growth comes from immigration<sup><a href="#s34">34</a></sup>.</p></div>
 </div>
 <div class="two">
 <div class="card"><h3>Supporters' case</h3><ul>
@@ -316,7 +328,7 @@
 <li id="s31"><a href="https://budgetmodel.wharton.upenn.edu/p/2025-07-25-mass-deportation-of-unauthorized-immigrants-fiscal-and-economic-effects/">Mass deportation effects (Penn Wharton)</a> <span class="lean">nonpartisan</span></li>
 <li id="s32"><a href="https://www.jec.senate.gov/public/index.cfm/democrats/2024/12/mass-deportations-would-deliver-a-catastrophic-blow-to-the-u-s-economy">Peterson Institute GDP estimates (JEC)</a> <span class="lean">Democratic staff</span></li>
 <li id="s33"><a href="https://www.fwd.us/wp-content/uploads/2026/05/260522_FWD_PricesReport_Print.pdf">Price effects (FWD.us)</a> <span class="lean">pro-immigration</span></li>
-<li id="s34"><a href="https://www.cbo.gov/topics/immigration">Population projections (CBO)</a> <span class="lean">government, nonpartisan</span></li>
+<li id="s34"><a href="https://www.cbo.gov/system/files/2026-01/61879-Demographic-Outlook.pdf">The Demographic Outlook: 2026 to 2056 (CBO, Jan 2026)</a> <span class="lean">government, nonpartisan</span></li>
 <li id="s35"><a href="https://san.com/cc/bipartisan-immigration-bill-revives-reform-push-amid-rising-enforcement/">Dignity Act (SAN)</a> <span class="lean">news</span></li>
 <li id="s36"><a href="https://newdemocratcoalition.house.gov/media-center/press-releases/new-dems-unveil-new-plan-to-secure-the-border-and-reform-the-immigration-system">New Democrat framework</a> <span class="lean">Democratic lawmakers</span></li>
 </ul>
@@ -326,7 +338,7 @@
 <span><svg class="mark2" width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 18h84a10 10 0 0 1 10 10v50a10 10 0 0 1-10 10H50l-20 18V88H18A10 10 0 0 1 8 78V28a10 10 0 0 1 10-10z"></path><rect class="lo" x="30" y="58" width="14" height="18"></rect><rect class="lo" x="53" y="46" width="14" height="30"></rect><rect class="hi" x="76" y="32" width="14" height="44"></rect></svg>Real vs. Rhetoric · Every figure linked to its source · Corrections welcome</span>
 <nav aria-label="Footer"><a href="../../method/">Method</a><a href="../../about/">About</a><a href="https://github.com/dbrown0330z/realvsrhetoric/issues/new">Report an error</a></nav>
 </div></footer>
-<script src="../../assets/charts.js?v=20261205d"></script>
+<script src="../../assets/charts.js?v=20261205h"></script>
 <script>
 {
 const C=v=>`var(--${v})`;
@@ -364,7 +376,12 @@ GA.diverge("opinionDiverge",[
   {label:"Immigration is good for the U.S.",value:52,text:"73–21"},
   {label:"Citizenship for others meeting requirements",value:50,text:"75–25"},
   {label:"Hire many more border agents",value:1,text:"49–48"},
-  {label:"Deport everyone here illegally",value:-19,text:"39–58"}],{max:65,left:"More oppose",right:"More favor"});
+  {label:"Deport everyone here illegally",value:-19,text:"39–58"}],{max:65,left:"More oppose",right:"More favor",pos:"a",neg:"c"});
+GA.bars("dCost",[{label:"One-time removal",value:315,tone:"c",text:"$315B"},{label:"Deficits, 10 years",value:987,tone:"c",text:"$862–987B"}],{max:1000});
+GA.line("dGdp",[{label:"Peterson",tone:"c",pts:[[2025,0],[2028,-7.4]],labels:["−7.4% by 2028"]},{label:"Penn Wharton",tone:"g",pts:[[2025,0],[2034,-3.3],[2054,-4.9]],show:[1,2]}],{xmin:2025,xmax:2054,ymin:-8,ymax:0,fmt:v=>"−"+Math.abs(v)+"%",xticks:[2025,2034,2054]});
+GA.diverge("dWage",[{label:"Low-skilled legal workers",value:4.7,text:"+4.7%"},{label:"Average worker",value:-1.7,text:"−1.7%"},{label:"High-skilled (63% of workers)",value:-2.8,text:"−2.8%"}],{max:5,pos:"a",neg:"c"});
+GA.bars("dPrice",[{label:"Food",value:14.5,tone:"c",text:"+14.5%"},{label:"Housing",value:6.1,tone:"c",text:"+6.1%"}],{max:16});
+GA.bars("dPop",[{label:"With immigration (CBO)",value:30,tone:"a",text:"until 2056"},{label:"With no immigration",value:4,tone:"c",text:"until ~2030"}],{max:30});
 }
 </script>
 </body>

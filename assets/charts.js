@@ -95,14 +95,15 @@
   }
 
   /* ---- Two-way bars around zero. Positive values grow right (tone c), negative grow left (tone a).
-     rows: {label, value, text}  opts: {max, fmt, left, right} (left/right: captions for each direction) ---- */
+     rows: {label, value, text}  opts: {max, fmt, left, right, pos, neg} (left/right: captions for each direction;
+     pos/neg: tone for each side, default pos "c" amber, neg "a" teal; set pos:"a", neg:"c" when the right side is the favourable one) ---- */
   function diverge(target,rows,opts={}){
     const max=opts.max??Math.max(...rows.map(r=>Math.abs(r.value)));
     const fmt=opts.fmt??(v=>(v>0?"+":v<0?"−":"")+Math.abs(v));
     const head=(opts.left||opts.right)?`<div class="dv dv-head"><span></span><div class="t"><em>← ${esc(opts.left||"")}</em><em>${esc(opts.right||"")} →</em></div><b></b></div>`:"";
     el(target).innerHTML=head+rows.map(r=>{
       const w=Math.abs(r.value)/max*50, side=r.value>=0?`left:50%`:`right:50%`;
-      return `<div class="dv"><span>${esc(r.label)}</span><div class="t"><i class="${r.value>=0?"c":"a"}" style="${side};width:${Math.max(w,.4)}%"></i></div><b>${esc(r.text??fmt(r.value))}</b></div>`;
+      return `<div class="dv"><span>${esc(r.label)}</span><div class="t"><i class="${r.value>=0?(opts.pos||"c")+" pos":(opts.neg||"a")+" neg"}" style="${side};width:${Math.max(w,.4)}%"></i></div><b>${esc(r.text??fmt(r.value))}</b></div>`;
     }).join("");
   }
 
@@ -123,6 +124,27 @@
   function splits(target,rows,opts={}){
     const key=(opts.a||opts.b)?`<ul class="mixkey sp-key"><li><span class="sw c"></span> ${esc(opts.a||"")}</li><li><span class="sw g"></span> ${esc(opts.b||"")}</li><li>Dashed line: an even 50–50 split</li></ul>`:"";
     el(target).innerHTML=key+rows.map(r=>`<div class="sp"><span>${esc(r.label)}</span><div class="sp-t"><i class="c" style="width:${r.value}%"><em>${esc(r.value)}%</em></i><i style="width:${100-r.value}%"><em>${esc(+(100-r.value).toFixed(1))}%</em></i></div></div>`).join("");
+  }
+
+  /* ---- Trend lines over time: one or more series on a shared year axis, a zero line, labelled points.
+     series: {label, tone ("a"|"c"|"g"), pts:[[year, value], …], show:[indexes of points to label], labels:[text for each shown point]}
+     opts: {xmin, xmax, ymin, ymax, fmt, xticks:[years]} — values below zero plot downward from the zero line ---- */
+  function line(target,series,opts={}){
+    const W=300,H=110,L=4,R=40,T=10,B=18;
+    const xs=series.flatMap(s=>s.pts.map(p=>p[0])), ys=series.flatMap(s=>s.pts.map(p=>p[1]));
+    const x0=opts.xmin??Math.min(...xs), x1=opts.xmax??Math.max(...xs);
+    const y0=opts.ymin??Math.min(0,...ys), y1=opts.ymax??Math.max(0,...ys);
+    const fmt=opts.fmt??(v=>v);
+    const X=v=>L+(v-x0)/(x1-x0)*(W-L-R), Y=v=>T+(y1-v)/(y1-y0)*(H-T-B);
+    const ticks=(opts.xticks||[x0,x1]).map(t=>`<text class="ln-x" x="${X(t)}" y="${H-3}" text-anchor="${t===x0?"start":t===x1?"end":"middle"}">${esc(t)}</text>`).join("");
+    const zero=`<line class="ln-zero" x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+    const body=series.map(s=>{
+      const pts=s.pts.map(([x,y])=>`${X(x)},${Y(y)}`).join(" ");
+      const show=s.show??[s.pts.length-1];
+      const labels=show.map((i,k)=>{const [x,y]=s.pts[i];return `<circle class="ln-dot ${s.tone||""}" cx="${X(x)}" cy="${Y(y)}" r="3.5"/><text class="ln-v ${s.tone||""}" x="${X(x)+6}" y="${Y(y)+4}">${esc(s.labels?.[k]??fmt(y))}</text>`}).join("");
+      return `<polyline class="ln ${s.tone||""}" points="${pts}"/>${labels}`;
+    }).join("");
+    el(target).innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="presentation">${zero}${body}${ticks}</svg>`;
   }
 
   /* ---- Filter table rows with pill buttons.
@@ -165,7 +187,7 @@
     update();
   }
 
-  window.GA={bars,waffle,stack,columns,dots,diverge,grid,splits,themeToggle,filters,subnav,esc};
+  window.GA={bars,waffle,stack,columns,dots,diverge,grid,splits,line,themeToggle,filters,subnav,esc};
   const init=()=>{themeToggle();filters();subnav()};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
