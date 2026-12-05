@@ -16,13 +16,14 @@ List the 6–10 claims people commonly make about the topic, from all sides. The
 - Note where good data doesn't exist, and say so on the page rather than filling the gap.
 
 ## 3. Outline
-Group the sections into 3–5 parts (for example: who/what, money, safety, choices). For each section, write one heading that states the finding and pick one chart or table. Draft the scorecard: claim, verdict (true / mixed / false or misleading), one-line reason.
+Group the sections into 3–5 parts (for example: who/what, money, safety, choices). For each section, write one heading that states the finding and pick one chart or table. Draft the scorecard: claim, verdict (supported / partly / not supported / contested), one-line reason.
 
 ## 4. Build
 - Copy `templates/topic.html` to `topics/<slug>/index.html`.
 - Fill in title, description, nav, hero, parts, sections, scorecard and sources.
 - Draw charts with `GA.bars`, `GA.waffle` and `GA.stack`. Use only CSS tokens for colour. Add any new reusable component to `assets/rvr.css` or `assets/charts.js`, not to the page.
-- Add a card for the topic to the top of the `.topics` grid in `index.html`.
+- Add the topic to the site pages: a card at the top of the `.topics` grid and updated stats and latest-topic claims panel in `index.html`, a feature block in `topics/index.html`, and its scorecard rows (with verdict chips and footnotes) in `claims/index.html`.
+- Give sources `id="sN"` in order so footnotes can link to them.
 
 ## 5. Check
 - Every number on the page appears in a listed source.

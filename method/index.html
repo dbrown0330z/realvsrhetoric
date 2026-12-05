@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method | Real vs. Rhetoric</title>
+<meta name="description" content="How Real vs. Rhetoric checks a claim: sources, rates, verdicts and corrections.">
+<script>try{const t=localStorage.getItem("ga-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/rvr.css">
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../" aria-label="Real vs. Rhetoric home"><svg class="logo" width="32" height="32" viewBox="0 0 120 120" aria-hidden="true"><rect class="tile" width="120" height="120" rx="22"></rect><text class="r" x="20" y="96">R</text><text class="n" x="80" y="50">1</text></svg><span>Real vs. Rhetoric<sup>1</sup></span></a>
+<nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../topics/">Topics</a><a href="../claims/">Claims</a><a href="../method/" aria-current="page">Method</a><a href="../about/">About</a></nav>
+<button class="theme-toggle" type="button">Theme</button>
+</header>
+<main>
+<section class="band pagehead"><div class="wrap"><p class="eyebrow">Method</p><h1>How we check a claim</h1><p class="lede">The same steps on every topic, so you can judge the process as well as the result.</p></div></section>
+<section class="band"><div class="wrap">
+<h2>Five steps, every topic</h2>
+<ol class="steps long">
+<li><b>1</b><div><h3>Collect the claims</h3><p>We gather the lines repeated most often in speeches, ads, news and social media on a topic, from every direction, and quote them as people say them.</p></div></li>
+<li><b>2</b><div><h3>Find the best data</h3><p>Official statistics first, then peer-reviewed and nonpartisan research. Advocacy research is used when it adds something, and is labeled.</p></div></li>
+<li><b>3</b><div><h3>Compare like with like</h3><p>Groups of different sizes are compared with rates: per person, per 100,000, or share of the group. Never raw counts alone.</p></div></li>
+<li><b>4</b><div><h3>Give each view its best case</h3><p>Where the disagreement is about values or trade-offs, we set out the strongest version of each position side by side.</p></div></li>
+<li><b>5</b><div><h3>Score the claim, footnote the figure</h3><p>The verdict covers what the evidence supports and no more. Every number links to its source.</p></div></li>
+</ol></div></section>
+<section class="band alt"><div class="wrap">
+<h2>Sources: ranked, linked and labeled</h2>
+<p>We prefer the most neutral source that can answer the question. When we cite a group with a point of view, we say so next to the link.</p>
+<div class="tiers">
+<div><small>First choice</small><h3>Government data</h3><p>Census, CBO, BLS, agency records</p></div>
+<div><small>Strong</small><h3>Nonpartisan research</h3><p>Pew, the National Academies, university studies</p></div>
+<div><small>Used with a label</small><h3>Advocacy and think tanks</h3><p>Groups of every outlook</p></div>
+</div>
+<h3 style="margin-top:28px">What a footnote looks like</h3>
+<div class="grid2">
+<p class="example">Immigrants paid about $97B a year in taxes<sup><a href="../topics/immigration/#s15">15</a></sup>.</p>
+<ol class="example" start="15"><li><a href="https://itep.org/undocumented-immigrants-taxes-2024/"><b>Taxes paid</b></a>, ITEP. <span class="lean">leans pro-immigration</span></li></ol>
+</div></div></section>
+<section class="band"><div class="wrap grid2">
+<div><h2>Why rates, not counts</h2><p>A bigger group will usually have more of everything: more arrests, more taxes, more births. Counts tell you about size. Rates tell you about the group.</p>
+<p class="note">Illustration with made-up numbers: group A has 1,000 cases among 10,000 people; group B has 5,000 among 100,000.</p></div>
+<div><h3>Raw count</h3><div class="bars" id="countBars"></div><h3 style="margin-top:18px">Per 1,000 people</h3><div class="bars" id="rateBars"></div></div>
+</div></section>
+<section class="band alt"><div class="wrap cards" style="margin-top:0">
+<div><h2>Corrections</h2><p>If we get a number wrong, we fix it, note the change and the date on the page, and thank whoever caught it. <a href="https://github.com/dbrown0330z/realvsrhetoric/issues/new"><b>Report an error</b></a></p></div>
+<div><h2>Updates</h2><p>Each page shows when its data was compiled. When new official figures come out, the affected claims are re-scored.</p></div>
+<div><h2>Tools we use</h2><p>Research and drafting are assisted by Claude, an AI model. Every figure is checked against its linked source before publishing.</p></div>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<span><svg class="mark2" width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 18h84a10 10 0 0 1 10 10v50a10 10 0 0 1-10 10H50l-20 18V88H18A10 10 0 0 1 8 78V28a10 10 0 0 1 10-10z"></path><rect class="lo" x="30" y="58" width="14" height="18"></rect><rect class="lo" x="53" y="46" width="14" height="30"></rect><rect class="hi" x="76" y="32" width="14" height="44"></rect></svg>Real vs. Rhetoric · Every figure linked to its source · Corrections welcome</span>
+<nav aria-label="Footer"><a href="../method/">Method</a><a href="../about/">About</a><a href="https://github.com/dbrown0330z/realvsrhetoric/issues/new">Report an error</a></nav>
+</div></footer>
+<script src="../assets/charts.js"></script>
+<script>
+GA.bars("countBars",[{label:"Group A",value:1000},{label:"Group B",value:5000,tone:"c"}]);
+GA.bars("rateBars",[{label:"Group A",value:100,tone:"c"},{label:"Group B",value:50}]);
+</script>
+</body>
+</html>
