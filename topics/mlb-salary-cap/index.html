@@ -103,14 +103,14 @@
 <div class="wrap grid2">
 <div>
 <h2>Small markets reach the playoffs, but rarely win it all</h2>
-<p>From 2015 to 2025, teams in the smaller half of markets took 37% of playoff spots but just 10% of titles<sup><a href="#s8">8</a></sup>.</p>
+<p>If market size didn't matter, the smaller half of markets would win about half of everything. From 2015 to 2025 they took 37% of playoff spots, and their share shrank at every round, down to 10% of titles<sup><a href="#s8">8</a></sup>.</p>
 <div class="callout"><b class="big">1991</b><p>The last World Series before 2026 in which both teams were bottom-half spenders. Milwaukee (19th in payroll) swept the Dodgers, then beat Tampa Bay (26th) 4 games to 1 for its first title<sup><a href="#s1">1</a></sup><sup><a href="#s14">14</a></sup><sup><a href="#s6">6</a></sup>.</p></div>
 <p>By market, it's one small and one mid-sized team: Milwaukee is MLB's smallest TV market and Tampa Bay ranks 15th of 30<sup><a href="#s1">1</a></sup>.</p>
 </div>
 <div>
-<h3>Smaller-half markets' share at each stage, 2015–2025</h3>
-<div class="bars" id="stageBars"></div>
-<p class="note">Excludes 2020. Grey bar marks an even 50% share. MLB analysis by market rank, not payroll<sup><a href="#s8">8</a></sup>.</p>
+<h3>Who gets through each round: smaller vs. bigger markets, 2015–2025</h3>
+<div class="splits" id="stageSplits" role="img" aria-label="Smaller-half markets' share at each round: 37% of playoff spots, 22.5% of league championship series spots, 15% of World Series spots and 10% of titles; bigger-half markets take the rest"></div>
+<p class="note">Share of teams reaching each round, by metro market size. Excludes 2020. MLB analysis<sup><a href="#s8">8</a></sup>.</p>
 </div>
 </div>
 </section>
@@ -270,12 +270,11 @@ const gr=(t,rk)=>({label:t,sub:rk,cells:fg[t],total:fg[t].filter(v=>v>20).length
 GA.grid("depthGrid",[{group:"5 biggest payrolls"},gr("Mets","1st"),gr("Dodgers","2nd"),gr("Yankees","3rd"),gr("Phillies","4th"),gr("Blue Jays","5th"),
   {group:"5 smallest payrolls"},gr("Rays","26th"),gr("Nationals","27th"),gr("White Sox","28th"),gr("Marlins","29th"),gr("Guardians","30th")],
   {cols:["C","1B","2B","3B","SS","RF","CF","LF","DH","SP","RP"],tone:v=>v<=10?"a":v>20?"c":"",totalLabel:"Weak"});
-GA.bars("stageBars",[
-  {label:"Even share",value:50,text:"50%"},
-  {label:"Playoff spots",value:37,tone:"c"},
-  {label:"League series",value:22.5,tone:"c"},
-  {label:"World Series",value:15,tone:"c"},
-  {label:"Titles",value:10,tone:"c"}],{fmt:v=>v+"%",max:50});
+GA.splits("stageSplits",[
+  {label:"Make the playoffs",value:37},
+  {label:"Reach league series",value:22.5},
+  {label:"Reach World Series",value:15},
+  {label:"Win the title",value:10}],{a:"Smaller-half markets",b:"Bigger-half markets"});
 GA.diverge("mktDiverge",[
   {label:"MLB · no cap",value:43},
   {label:"NHL · hard cap",value:-8},
