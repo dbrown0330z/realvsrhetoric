@@ -5,11 +5,11 @@ A static website of data-driven explainers on contested topics. Each page checks
 ## Structure
 
 - `assets/rvr.css`: the only stylesheet. All colours, type, layout, components and the light/dark theme live here.
-- `assets/charts.js`: shared chart helpers (`GA.bars` (with optional dashed reference `lines`), `GA.waffle`, `GA.stack`, `GA.columns`, `GA.dots`, `GA.diverge`, `GA.grid`, `GA.splits`, `GA.line` trend lines over time, `GA.timeline` milestones on one track, `GA.shares` width = share of people, height = size of change), the claims filter (`GA.filters`) and the theme toggle.
+- `assets/charts.js`: shared chart helpers (`GA.bars` (with optional dashed reference `lines`), `GA.waffle`, `GA.stack`, `GA.columns`, `GA.dots`, `GA.diverge`, `GA.grid`, `GA.splits`, `GA.line` trend lines over time, `GA.timeline` milestones on one track, `GA.shares` width = share of people, height = size of change), the claims filter (`GA.filters`), the home claims carousel (`GA.carousel`) and the theme toggle.
 - `assets/favicon.svg`: the logo mark (an R with a footnote 1).
 - `templates/topic.html`: the skeleton every new topic starts from.
 - `topics/<slug>/index.html`: one folder per topic, so its URL is `/topics/<slug>/`.
-- `index.html`: homepage (hero illustration, stats, latest topic's claims, topic cards).
+- `index.html`: homepage. Hero, then the topic cards (`.ftopic`, the main call to action), then a claims carousel (`GA.carousel`, one `.slide` per topic), then quieter stats and "How every page works" (`.band.quiet`).
 - `topics/index.html`, `claims/index.html`, `method/index.html`, `about/index.html`: site pages in the top nav (Home, Topics, Claims, Method, About).
 
 ## Rules for every page
@@ -28,7 +28,7 @@ A static website of data-driven explainers on contested topics. Each page checks
    **Bottom line** (`section.band.bottomline#bottom-line`, after the scorecard, linked in the `.subnav`): a one-sentence overall read as the `h2`, a short `.lede` tying the findings together, then three `.bl-grid` columns: *What the data settles*, *Still contested*, *Where it comes down to values*. Footnote every figure. Write the values column as paired framings each side holds (e.g. "rule of law vs. compassion"), never as the site's own view. If the evidence doesn't point to a bottom line, say so.
 9. Keep text tight: 1–2 short paragraphs per section, headings that state the point.
 10. Must work at 360px wide and in both light and dark mode. Check both before finishing.
-11. Add the new topic to `index.html` (topic card, stats, and the latest-topic claims panel), `topics/index.html` and `claims/index.html` (its scorecard rows with footnotes).
+11. Add the new topic to `index.html` (an `.ftopic` card with its verdict `.mix`, a carousel `.slide` with 4 of its claims, and the stats), `topics/index.html` and `claims/index.html` (its scorecard rows with footnotes).
 
 ## Cache busting
 

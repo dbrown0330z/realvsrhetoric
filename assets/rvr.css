@@ -438,3 +438,60 @@ html:has(.subnav){scroll-padding-top:64px}
 .bl-grid h3{margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-ink)}
 .bl-grid ul{margin:0;padding-left:18px;font-size:15px}
 .bl-grid li+li{margin-top:6px}
+/* ---- Home page ---- */
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px;margin-bottom:14px}
+.sec-head h2{margin:0}
+.sec-head .more{font-weight:700;font-size:15px;color:var(--teal-ink);display:inline-flex;align-items:center;min-height:44px}
+/* Topic cards: the main call to action */
+.home-topics{padding-top:8px}
+.feature-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:18px}
+.ftopic{display:flex;flex-direction:column;gap:6px;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:22px 24px;color:var(--ink);text-decoration:none;box-shadow:0 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.ftopic:hover,.ftopic:focus-visible{transform:translateY(-3px);box-shadow:0 7px 0 var(--teal);border-color:var(--teal)}
+.ftopic .kicker{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-ink)}
+.ftopic h3{font-size:clamp(24px,2.6vw,30px);margin:0;letter-spacing:-.01em}
+.ftopic .finding-sm{margin:0;font-size:16px;color:var(--body)}
+.ftopic .meta{font-size:13px;color:var(--mute)}
+.ftopic .go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700}
+.ftopic:hover .go,.ftopic:focus-visible .go{background:var(--teal)}
+.ftopic .mix{margin:6px 0 2px}
+.verdict-key{margin-top:12px;font-size:12px;color:var(--mute)}
+.sw.ink{background:var(--ink)}.sw.dash{background:var(--paper);border:1px dashed var(--mute);box-sizing:border-box}
+.suggest{font-size:14px;color:var(--mute);margin:10px 0 0}
+.suggest a{color:var(--teal-ink);font-weight:700}
+/* Secondary home sections recede */
+.band.quiet{padding-top:28px;padding-bottom:28px}
+.h-quiet{font-size:clamp(18px,2vw,22px);color:var(--body)}
+.stats-quiet{border-top:1px solid var(--rule);padding-top:12px}
+.stats-quiet b{font-size:22px;color:var(--body)}
+.stats-quiet span{font-size:13px}
+.band.quiet .steps li{border-top-width:1px;border-color:var(--rule)}
+.band.quiet .steps h3{font-size:15px;color:var(--body)}
+.band.quiet .steps p{font-size:13px;color:var(--mute)}
+/* Claims carousel */
+.carousel{position:relative}
+.car-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.car-track::-webkit-scrollbar{display:none}
+.car-track:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+.slide{flex:0 0 calc(100% - 56px);scroll-snap-align:start;font-size:14px}
+.slide .panel-head{padding:14px 18px;border-bottom-width:1px}
+.slide .panel-head h3{margin:0;font-size:17px;line-height:1.25;color:var(--body)}
+.slide .panel-head .eyebrow{margin:0 0 2px}
+.slide .panel-head .meta{font-size:12px}
+.slide table.claims{font-size:14px}
+.slide table.claims th{font-size:12px;color:var(--mute)}
+.slide .verdict{font-size:12px}
+.slide .panel-foot{padding:8px 18px;font-size:13px}
+.car-dots{display:flex;justify-content:center;gap:4px;margin-top:10px}
+.car-dots button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.car-dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--rule);border:1px solid var(--mute)}
+.car-dots button[aria-selected="true"]::before{background:var(--ink);border-color:var(--ink);width:22px;border-radius:5px}
+@media(max-width:600px){.slide{flex-basis:calc(100% - 28px)}}
+@media(max-width:600px){
+.slide .scroll{overflow:visible}
+.slide table.claims thead{display:none}
+.slide table.claims,.slide table.claims tbody{display:block}
+.slide table.claims tr{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:4px 10px;padding:10px 16px;border-bottom:1px solid var(--rule)}
+.slide table.claims td{display:block;padding:0!important;border:0}
+.slide table.claims td:nth-child(1){font-weight:700}
+.slide table.claims td:nth-child(3){grid-column:1/-1;color:var(--body)}
+}

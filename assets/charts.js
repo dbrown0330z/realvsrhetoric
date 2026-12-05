@@ -174,6 +174,26 @@
     el(target).innerHTML=`<div class="sh-plot"><b class="sh-zero" style="top:${zero}%"></b>${blocks}${lines}</div><div class="sh-x">${labels}</div>`;
   }
 
+  /* ---- Carousel: a horizontal scroll-snap track of slides that advances on its own.
+     Pauses on hover, focus, touch or a hidden tab; no auto-advance with prefers-reduced-motion. Dots jump to a slide.
+     markup: .carousel#id > .car-track > .slide…, plus an empty .car-dots ---- */
+  function carousel(target,opts={}){
+    const root=el(target); if(!root)return;
+    const track=root.querySelector(".car-track"), slides=[...track.children], dots=root.querySelector(".car-dots");
+    if(slides.length<2){if(dots)dots.hidden=true;return;}
+    let i=0, paused=false;
+    const go=n=>{i=(n+slides.length)%slides.length;track.scrollTo({left:slides[i].offsetLeft-track.offsetLeft,behavior:"smooth"});};
+    if(dots){dots.innerHTML=slides.map((s,n)=>`<button type="button" role="tab" aria-label="${esc(s.getAttribute("aria-label")||"Slide "+(n+1))}"></button>`).join("");
+      [...dots.children].forEach((b,n)=>b.addEventListener("click",()=>go(n)));}
+    const mark=()=>{const x=track.scrollLeft;let best=0;slides.forEach((s,n)=>{if(Math.abs(s.offsetLeft-track.offsetLeft-x)<Math.abs(slides[best].offsetLeft-track.offsetLeft-x))best=n});i=best;
+      if(dots)[...dots.children].forEach((b,n)=>b.setAttribute("aria-selected",n===i));};
+    track.addEventListener("scroll",()=>requestAnimationFrame(mark),{passive:true}); mark();
+    ["mouseenter","focusin","pointerdown"].forEach(e=>root.addEventListener(e,()=>paused=true));
+    ["mouseleave","focusout"].forEach(e=>root.addEventListener(e,()=>paused=false));
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      setInterval(()=>{if(!paused&&!document.hidden)go(i+1)},opts.interval||7000);
+  }
+
   /* ---- Filter table rows with pill buttons.
      <div class="pills" data-filter="tableId"><button data-v="all" aria-pressed="true">All</button><button data-v="sup">…</button></div>
      Rows carry data-v; group-header rows (class "grp") hide when their group is empty. ---- */
@@ -214,7 +234,7 @@
     update();
   }
 
-  window.GA={bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,shares,themeToggle,filters,subnav,esc};
+  window.GA={bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,shares,carousel,themeToggle,filters,subnav,esc};
   const init=()=>{themeToggle();filters();subnav()};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
