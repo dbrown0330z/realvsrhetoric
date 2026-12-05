@@ -7,7 +7,7 @@
 <meta name="description" content="Immigration in the U.S.: what the data says on border crossings, status, benefits, taxes, crime, jobs and reform.">
 <script>try{const t=localStorage.getItem("ga-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/rvr.css?v=20261205h">
+<link rel="stylesheet" href="../../assets/rvr.css?v=20261205i">
 </head>
 <body>
 <header class="site">
@@ -224,10 +224,19 @@
 <div class="card"><h3>Prices</h3><b class="big">Food, housing up</b>
 <div class="bars mini" id="dPrice" role="img" aria-label="Estimated price rises: food +14.5%, housing +6.1%"></div>
 <p class="note">FWD.us (pro-immigration)<sup><a href="#s33">33</a></sup>.</p></div>
-<div class="card"><h3>Population</h3><b class="big">Decline 26 years sooner</b>
+<div class="card wide"><h3>Population</h3><b class="big">From 2030, only immigration keeps the U.S. growing</b>
+<div class="card-split">
+<div>
+<p>Americans are having too few children to replace themselves: CBO projects fertility settling at 1.53 births per woman, below the 2.1 needed. From 2030, deaths outnumber births. Immigration carries growth to a peak of 364M in 2056; without it, the population would start shrinking in 2030<sup><a href="#s34">34</a></sup>.</p>
+</div>
+<div>
 <p class="note mini-t">Years the U.S. keeps growing from 2026</p>
-<div class="bars mini" id="dPop" role="img" aria-label="With immigration at CBO's projected levels, the population grows until 2056. With none, it would shrink from about 2030, when deaths start to outnumber births."></div>
-<p class="note">CBO projects deaths outnumber births from 2030, so after that all growth comes from immigration<sup><a href="#s34">34</a></sup>.</p></div>
+<div class="bars mini" id="dPop" role="img" aria-label="With immigration at CBO's projected levels, the population grows until 2056. With none, it would start shrinking in 2030."></div>
+<p class="note mini-t">Births per woman</p>
+<div class="bars mini" id="dFert" role="img" aria-label="Projected fertility of 1.53 births per woman, below the replacement rate of 2.1"></div>
+</div>
+</div>
+<p class="note">The Demographic Outlook: 2026 to 2056, CBO<sup><a href="#s34">34</a></sup>.</p></div>
 </div>
 <div class="two">
 <div class="card"><h3>Supporters' case</h3><ul>
@@ -338,7 +347,7 @@
 <span><svg class="mark2" width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 18h84a10 10 0 0 1 10 10v50a10 10 0 0 1-10 10H50l-20 18V88H18A10 10 0 0 1 8 78V28a10 10 0 0 1 10-10z"></path><rect class="lo" x="30" y="58" width="14" height="18"></rect><rect class="lo" x="53" y="46" width="14" height="30"></rect><rect class="hi" x="76" y="32" width="14" height="44"></rect></svg>Real vs. Rhetoric · Every figure linked to its source · Corrections welcome</span>
 <nav aria-label="Footer"><a href="../../method/">Method</a><a href="../../about/">About</a><a href="https://github.com/dbrown0330z/realvsrhetoric/issues/new">Report an error</a></nav>
 </div></footer>
-<script src="../../assets/charts.js?v=20261205h"></script>
+<script src="../../assets/charts.js?v=20261205i"></script>
 <script>
 {
 const C=v=>`var(--${v})`;
@@ -381,7 +390,8 @@ GA.bars("dCost",[{label:"One-time removal",value:315,tone:"c",text:"$315B"},{lab
 GA.line("dGdp",[{label:"Peterson",tone:"c",pts:[[2025,0],[2028,-7.4]],labels:["−7.4% by 2028"]},{label:"Penn Wharton",tone:"g",pts:[[2025,0],[2034,-3.3],[2054,-4.9]],show:[1,2]}],{xmin:2025,xmax:2054,ymin:-8,ymax:0,fmt:v=>"−"+Math.abs(v)+"%",xticks:[2025,2034,2054]});
 GA.diverge("dWage",[{label:"Low-skilled legal workers",value:4.7,text:"+4.7%"},{label:"Average worker",value:-1.7,text:"−1.7%"},{label:"High-skilled (63% of workers)",value:-2.8,text:"−2.8%"}],{max:5,pos:"a",neg:"c"});
 GA.bars("dPrice",[{label:"Food",value:14.5,tone:"c",text:"+14.5%"},{label:"Housing",value:6.1,tone:"c",text:"+6.1%"}],{max:16});
-GA.bars("dPop",[{label:"With immigration (CBO)",value:30,tone:"a",text:"until 2056"},{label:"With no immigration",value:4,tone:"c",text:"until ~2030"}],{max:30});
+GA.bars("dFert",[{label:"Projected (CBO)",value:1.53,tone:"c",text:"1.53"}],{max:3,lines:[{value:2.1,label:"Replacement 2.1"}]});
+GA.bars("dPop",[{label:"With immigration (CBO)",value:30,tone:"a",text:"until 2056"},{label:"With no immigration",value:4,tone:"c",text:"until 2030"}],{max:30});
 }
 </script>
 </body>

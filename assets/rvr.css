@@ -396,3 +396,9 @@ html:has(.subnav){scroll-padding-top:64px}
 .card .line{margin:8px 0 4px}
 .card p.mini-t{margin:0 0 2px}
 .card ul.mixkey{padding:0;margin:4px 0 2px;font-size:12px;gap:2px 12px}
+/* A card that spans two columns (use for the last card of a .cards.five row, or a standout fact) */
+@media(min-width:900px){.cards .card.wide{grid-column:span 2}}
+.card-split{display:grid;gap:8px 22px;margin-top:4px}
+@media(min-width:600px){.card-split{grid-template-columns:1fr 1fr}}
+.card .card-split .mini-t{margin-top:4px}
+.bars.mini .bar-ref span:first-child,.bars.mini .bar-ref b{display:none}.bars.mini .bar-ref .t-ref{grid-column:1/-1;grid-row:1}
