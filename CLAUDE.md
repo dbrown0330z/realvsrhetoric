@@ -5,7 +5,7 @@ A static website of data-driven explainers on contested topics. Each page checks
 ## Structure
 
 - `assets/rvr.css`: the only stylesheet. All colours, type, layout, components and the light/dark theme live here.
-- `assets/charts.js`: shared chart helpers (`GA.bars` (with optional dashed reference `lines`), `GA.waffle`, `GA.stack`, `GA.columns`, `GA.dots`, `GA.diverge`, `GA.grid`, `GA.splits`, `GA.line` trend lines over time, `GA.timeline` milestones on one track), the claims filter (`GA.filters`) and the theme toggle.
+- `assets/charts.js`: shared chart helpers (`GA.bars` (with optional dashed reference `lines`), `GA.waffle`, `GA.stack`, `GA.columns`, `GA.dots`, `GA.diverge`, `GA.grid`, `GA.splits`, `GA.line` trend lines over time, `GA.timeline` milestones on one track, `GA.shares` width = share of people, height = size of change), the claims filter (`GA.filters`) and the theme toggle.
 - `assets/favicon.svg`: the logo mark (an R with a footnote 1).
 - `templates/topic.html`: the skeleton every new topic starts from.
 - `topics/<slug>/index.html`: one folder per topic, so its URL is `/topics/<slug>/`.

@@ -7,7 +7,7 @@
 <meta name="description" content="Immigration in the U.S.: what the data says on border crossings, status, benefits, taxes, crime, jobs and reform.">
 <script>try{const t=localStorage.getItem("ga-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/rvr.css?v=20261205j">
+<link rel="stylesheet" href="../../assets/rvr.css?v=20261205k">
 </head>
 <body>
 <header class="site">
@@ -218,9 +218,9 @@
 <ul class="mixkey"><li><span class="sw c"></span> Peterson: 8.3M deported by 2028</li><li><span class="sw g"></span> Penn Wharton: deportations over 10 years</li></ul>
 <div class="line" id="dGdp" role="img" aria-label="GDP compared with no deportations. Peterson Institute: down 7.4% by 2028 if 8.3 million are deported. Penn Wharton: down 3.3% by 2034 and 4.9% by 2054."></div>
 <p class="note">GDP vs. no deportations. Peterson Institute<sup><a href="#s32">32</a></sup>; Penn Wharton<sup><a href="#s31">31</a></sup>.</p></div>
-<div class="card"><h3>U.S. wages</h3><b class="big">Mixed</b>
-<div class="diverge mini" id="dWage" role="img" aria-label="Wage change by 2054: low-skilled legal workers +4.7%, average worker −1.7%, high-skilled workers (63% of workers) −2.8%"></div>
-<p class="note">Wage change by 2054, Penn Wharton<sup><a href="#s31">31</a></sup>.</p></div>
+<div class="card"><h3>U.S. wages</h3><b class="big">Most workers earn less</b>
+<div class="shares" id="dWage" role="img" aria-label="Wage change by 2054 under a 10-year deportation program. High-skilled workers, 63% of the workforce, lose 2.8%. Low-skilled workers, the other 37%, see legal workers' wages rise 4.7%. The average worker loses 1.7%."></div>
+<p class="note">Width = share of workers; height = wage change by 2054. Gain is for legal low-skilled workers. Penn Wharton<sup><a href="#s31">31</a></sup>.</p></div>
 <div class="card"><h3>Prices</h3><b class="big">Food, housing up</b>
 <div class="bars mini" id="dPrice" role="img" aria-label="Estimated price rises: food +14.5%, housing +6.1%"></div>
 <p class="note">FWD.us (pro-immigration)<sup><a href="#s33">33</a></sup>.</p></div>
@@ -345,7 +345,7 @@
 <span><svg class="mark2" width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 18h84a10 10 0 0 1 10 10v50a10 10 0 0 1-10 10H50l-20 18V88H18A10 10 0 0 1 8 78V28a10 10 0 0 1 10-10z"></path><rect class="lo" x="30" y="58" width="14" height="18"></rect><rect class="lo" x="53" y="46" width="14" height="30"></rect><rect class="hi" x="76" y="32" width="14" height="44"></rect></svg>Real vs. Rhetoric · Every figure linked to its source · Corrections welcome</span>
 <nav aria-label="Footer"><a href="../../method/">Method</a><a href="../../about/">About</a><a href="https://github.com/dbrown0330z/realvsrhetoric/issues/new">Report an error</a></nav>
 </div></footer>
-<script src="../../assets/charts.js?v=20261205j"></script>
+<script src="../../assets/charts.js?v=20261205k"></script>
 <script>
 {
 const C=v=>`var(--${v})`;
@@ -386,7 +386,7 @@ GA.diverge("opinionDiverge",[
   {label:"Deport everyone here illegally",value:-19,text:"39–58"}],{max:65,left:"More oppose",right:"More favor",pos:"a",neg:"c"});
 GA.bars("dCost",[{label:"One-time removal",value:315,tone:"c",text:"$315B"},{label:"Deficits, 10 years",value:987,tone:"c",text:"$862–987B"}],{max:1000});
 GA.line("dGdp",[{label:"Peterson",tone:"c",pts:[[2025,0],[2028,-7.4]],labels:["−7.4% by 2028"]},{label:"Penn Wharton",tone:"g",pts:[[2025,0],[2034,-3.3],[2054,-4.9]],show:[1,2]}],{xmin:2025,xmax:2054,ymin:-8,ymax:0,fmt:v=>"−"+Math.abs(v)+"%",xticks:[2025,2034,2054]});
-GA.diverge("dWage",[{label:"Low-skilled legal workers",value:4.7,text:"+4.7%"},{label:"Average worker",value:-1.7,text:"−1.7%"},{label:"High-skilled (63% of workers)",value:-2.8,text:"−2.8%"}],{max:5,pos:"a",neg:"c"});
+GA.shares("dWage",[{label:"High-skilled",share:63,value:-2.8},{label:"Low-skilled",share:37,value:4.7}],{lines:[{value:-1.7,label:"Average −1.7%"}]});
 GA.bars("dPrice",[{label:"Food",value:14.5,tone:"c",text:"+14.5%"},{label:"Housing",value:6.1,tone:"c",text:"+6.1%"}],{max:16});
 GA.timeline("dPop",[{from:2026,to:2030,tone:"a"},{from:2030,to:2056,tone:"c"},{from:2056,to:2060,tone:"g"}],[{at:2030,label:"Deaths pass births. With no immigration, decline starts"},{at:2056,label:"Peak of 364M, then decline even with immigration"}],{from:2026,to:2060});
 }
