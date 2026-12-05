@@ -157,6 +157,23 @@
     el(target).innerHTML=`<div class="tl-track">${track}${ticks}</div><div class="tl-ends"><span>${esc(a)}</span><span>${esc(b)}</span></div><div class="tl-marks">${labels}</div>`;
   }
 
+  /* ---- Width-weighted bars ("who is affected, and by how much"): each block's width is its group's share,
+     its height the size of the change, up from a zero line for gains and down for losses.
+     rows: {label, share (% of total), value, tone, text}  opts: {fmt, lines:[{value, label}]} ---- */
+  function shares(target,rows,opts={}){
+    const fmt=opts.fmt??(v=>(v>0?"+":v<0?"−":"")+Math.abs(v)+"%");
+    const vals=rows.map(r=>r.value).concat((opts.lines||[]).map(l=>l.value));
+    const hi=Math.max(0,...vals), lo=Math.min(0,...vals), span=hi-lo||1;
+    const zero=hi/span*100;
+    const blocks=rows.map(r=>{
+      const h=Math.abs(r.value)/span*100, up=r.value>=0;
+      return `<div class="sh-col" style="flex:${r.share}"><i class="${r.tone||(up?"a":"c")} ${up?"up":"down"}" style="${up?`bottom:${100-zero}%`:`top:${zero}%`};height:${h}%"><em>${esc(r.text??fmt(r.value))}</em></i></div>`;
+    }).join("");
+    const lines=(opts.lines||[]).map(l=>`<span class="ref" style="top:${(hi-l.value)/span*100}%"><em>${esc(l.label)}</em></span>`).join("");
+    const labels=rows.map(r=>`<div style="flex:${r.share}"><b>${esc(r.label)}</b> <span>${esc(r.share)}% of workers</span></div>`).join("");
+    el(target).innerHTML=`<div class="sh-plot"><b class="sh-zero" style="top:${zero}%"></b>${blocks}${lines}</div><div class="sh-x">${labels}</div>`;
+  }
+
   /* ---- Filter table rows with pill buttons.
      <div class="pills" data-filter="tableId"><button data-v="all" aria-pressed="true">All</button><button data-v="sup">…</button></div>
      Rows carry data-v; group-header rows (class "grp") hide when their group is empty. ---- */
@@ -197,7 +214,7 @@
     update();
   }
 
-  window.GA={bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,themeToggle,filters,subnav,esc};
+  window.GA={bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,shares,themeToggle,filters,subnav,esc};
   const init=()=>{themeToggle();filters();subnav()};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
