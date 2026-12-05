@@ -20,7 +20,7 @@ Group the sections into 3–5 parts (for example: who/what, money, safety, choic
 
 ## 4. Build
 - Copy `templates/topic.html` to `topics/<slug>/index.html`.
-- Fill in title, description, nav, hero, parts, sections, scorecard and sources.
+- Fill in title, description, hero (topic name as the title, finding as the subhead), the section menu under the hero, parts, sections, scorecard and sources.
 - Draw charts with `GA.bars`, `GA.waffle` and `GA.stack`. Use only CSS tokens for colour. Add any new reusable component to `assets/rvr.css` or `assets/charts.js`, not to the page.
 - Add the topic to the site pages: a card at the top of the `.topics` grid and updated stats and latest-topic claims panel in `index.html`, a feature block in `topics/index.html`, and its scorecard rows (with verdict chips and footnotes) in `claims/index.html`.
 - Give sources `id="sN"` in order so footnotes can link to them.
