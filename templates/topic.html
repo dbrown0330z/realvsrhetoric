@@ -7,17 +7,17 @@
 <meta name="description" content="ONE-SENTENCE SUMMARY FOR SEARCH AND SHARING">
 <!-- Apply saved theme before paint (prevents a flash of the wrong mode) -->
 <script>try{const t=localStorage.getItem("ga-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/rvr.css">
 </head>
 <body>
 
 <header class="site">
-<a class="brand" href="../../">Real vs. Rhetoric</a>
-<nav class="nav" aria-label="Sections">
-<a href="#part1">PART 1 NAME</a><a href="#part2">PART 2 NAME</a><a href="#part3">PART 3 NAME</a><a href="#part4">PART 4 NAME</a><a href="#scorecard">Scorecard</a>
-</nav>
+<a class="brand" href="../../" aria-label="Real vs. Rhetoric home"><svg class="logo" width="32" height="32" viewBox="0 0 120 120" aria-hidden="true"><rect class="tile" width="120" height="120" rx="22"></rect><text class="r" x="20" y="96">R</text><text class="n" x="80" y="50">1</text></svg><span>Real vs. Rhetoric<sup>1</sup></span></a>
+<nav class="nav" aria-label="Site"><a href="../../">Home</a><a href="../../topics/" aria-current="page">Topics</a><a href="../../claims/">Claims</a><a href="../../method/">Method</a><a href="../../about/">About</a></nav>
 <button class="theme-toggle" type="button">Theme</button>
 </header>
+<nav class="subnav" aria-label="On this page"><b>On this page</b><a href="#part1">PART 1 NAME</a><a href="#part2">PART 2 NAME</a><a href="#part3">PART 3 NAME</a><a href="#part4">PART 4 NAME</a><a href="#scorecard">Scorecard</a><a href="#sources">Sources</a></nav>
 
 <!-- HERO: the finding as the headline, 4 key figures, one picture (waffle, bars or stack) -->
 <section class="band">
@@ -85,35 +85,40 @@
 </div>
 </section>
 
-<!-- SCORECARD: always last before sources. Verdict classes: v-t true, v-f false/misleading, v-m mixed -->
+<!-- SCORECARD: always last before sources. Verdict chips: <span class="verdict sup|part|not|con">: sup = supported / true, part = partly, overstated or misleading, not = not supported / false, con = contested / depends -->
 <section class="band" id="scorecard">
 <div class="wrap">
 <h2>Scorecard: what's real and what's rhetoric</h2>
 <div class="scroll"><table class="score">
 <thead><tr><th>Claim</th><th>Verdict</th><th>Why</th></tr></thead>
 <tbody>
-<tr><td>"A claim people actually make"</td><td class="v-m">Mixed</td><td>One-line reason</td></tr>
+<tr><td>"A claim people actually make"</td><td><span class="verdict con">Mixed</span></td><td>One-line reason</td></tr>
 </tbody></table></div>
 </div>
 </section>
 
-<footer class="band alt">
+<section class="band alt" id="sources">
 <div class="wrap">
 <h2>Sources</h2>
 <p class="note">Compiled MONTH YEAR. Note which sources lean which way.</p>
 <ul class="src">
-<li><a href="https://example.org">Source title (Publisher)</a></li>
+<!-- Number sources in order: id="s1", "s2"… so footnotes elsewhere can link to #sN -->
+<li id="s1"><a href="https://example.org">Source title (Publisher)</a></li>
 </ul>
 </div>
-</footer>
+</section>
 
+<footer class="site-foot"><div class="wrap">
+<span><svg class="mark2" width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 18h84a10 10 0 0 1 10 10v50a10 10 0 0 1-10 10H50l-20 18V88H18A10 10 0 0 1 8 78V28a10 10 0 0 1 10-10z"></path><rect class="lo" x="30" y="58" width="14" height="18"></rect><rect class="lo" x="53" y="46" width="14" height="30"></rect><rect class="hi" x="76" y="32" width="14" height="44"></rect></svg>Real vs. Rhetoric · Every figure linked to its source · Corrections welcome</span>
+<nav aria-label="Footer"><a href="../../method/">Method</a><a href="../../about/">About</a><a href="https://github.com/dbrown0330z/realvsrhetoric/issues/new">Report an error</a></nav>
+</div></footer>
 <script src="../../assets/charts.js"></script>
 <script>
 {
 const C=v=>`var(--${v})`;
 GA.waffle("heroChart","heroLegend",[
   {label:"Group A",pct:80,squares:80,color:C("grey")},
-  {label:"Group B",pct:20,squares:20,color:C("claret")}]);
+  {label:"Group B",pct:20,squares:20,color:C("amber")}]);
 GA.bars("chartA",[
   {label:"Baseline",value:100},
   {label:"Focus item",value:40,tone:"c"}],{fmt:v=>v+"%"});

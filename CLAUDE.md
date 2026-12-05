@@ -5,24 +5,27 @@ A static website of data-driven explainers on contested topics. Each page checks
 ## Structure
 
 - `assets/rvr.css`: the only stylesheet. All colours, type, layout, components and the light/dark theme live here.
-- `assets/charts.js`: shared chart helpers (`GA.bars`, `GA.waffle`, `GA.stack`) and the theme toggle.
+- `assets/charts.js`: shared chart helpers (`GA.bars`, `GA.waffle`, `GA.stack`), the claims filter (`GA.filters`) and the theme toggle.
+- `assets/favicon.svg`: the logo mark (an R with a footnote 1).
 - `templates/topic.html`: the skeleton every new topic starts from.
 - `topics/<slug>/index.html`: one folder per topic, so its URL is `/topics/<slug>/`.
-- `index.html`: homepage with one `.topic` card per page, newest first.
+- `index.html`: homepage (hero illustration, stats, latest topic's claims, topic cards).
+- `topics/index.html`, `claims/index.html`, `method/index.html`, `about/index.html`: site pages in the top nav (Home, Topics, Claims, Method, About).
 
 ## Rules for every page
 
-1. Start from `templates/topic.html`. Link `../../assets/rvr.css` and `../../assets/charts.js`; keep the theme-restore `<script>` in `<head>` and the `.theme-toggle` button in the site bar.
-2. **No page-level `<style>` blocks and no hex colours in pages.** Use the CSS tokens (`var(--teal)`, `var(--claret)`, `var(--grey)`, `var(--teal2)`, `var(--gold)`, `var(--violet)`). If a page needs a new component, add it to `rvr.css` so every page gets it.
-3. Colour meaning is fixed across the site: teal = the subject / positive, claret = the focus or concern, grey = baseline or context. Gold and violet only for extra categories.
+1. Start from `templates/topic.html`. Link `../../assets/rvr.css` and `../../assets/charts.js`; keep the theme-restore `<script>` in `<head>`, the site bar (logo, site nav, `.theme-toggle`), the `.subnav` section menu and the `.site-foot` footer.
+2. **No page-level `<style>` blocks and no hex colours in pages.** Use the CSS tokens (`var(--teal)`, `var(--amber)`, `var(--grey)`, `var(--teal2)`, `var(--gold)`, `var(--violet)`). Inline SVG takes colour from classes in `rvr.css` (`.logo`, `.mark2`, `.illo .f-*`/`.s-*`). If a page needs a new component, add it to `rvr.css` so every page gets it.
+3. Colour meaning is fixed across the site: teal = the subject / evidence / positive, amber = the focus, concern or claim, grey = baseline or context. Gold and violet only for extra categories. The palette is deliberately neutral: never pair red with blue.
+   Verdicts use chips: `<span class="verdict sup|part|not|con">` (supported, partly/overstated/misleading, not supported/false, contested/depends).
 4. Draw charts with `GA.*` helpers. If a new chart type is needed, add it to `charts.js` as a reusable function, using CSS tokens only, so it works in both themes.
 5. Page shape: hero (finding as headline, 4 KPIs, one picture) → 3–5 part banners grouping sections → scorecard → sources.
-6. Every figure needs a source in the Sources list. Label each source's lean (e.g. "left-leaning", "restrictionist", "nonpartisan"). Prefer government data and nonpartisan research.
+6. Every figure needs a source in the Sources list. Give each source `id="sN"` in order so footnotes (`<sup><a href="#s3">3</a></sup>`) can point at it. Label each source's lean (e.g. "left-leaning", "restrictionist", "nonpartisan"). Prefer government data and nonpartisan research.
 7. Compare groups of different sizes with **rates** (per person, per 100,000, share of group), never raw counts.
 8. On contested questions, show both sides' strongest case (`.two` cards) and don't give a verdict of your own beyond what the evidence supports.
 9. Keep text tight: 1–2 short paragraphs per section, headings that state the point.
 10. Must work at 360px wide and in both light and dark mode. Check both before finishing.
-11. Add the new topic's card to `index.html`.
+11. Add the new topic to `index.html` (topic card, stats, and the latest-topic claims panel), `topics/index.html` and `claims/index.html` (its scorecard rows with footnotes).
 
 ## Preview
 

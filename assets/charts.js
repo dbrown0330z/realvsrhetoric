@@ -4,7 +4,7 @@
    and pick up light/dark colours from rvr.css automatically.
 
    Row format for bars:  {label, value, tone, text}
-     tone: "a" (teal, the subject / positive), "c" (claret, the focus / concern), "" (grey baseline)
+     tone: "a" (teal, the subject / positive), "c" (amber, the focus / concern), "" (grey baseline)
      text: optional display text; otherwise fmt(value) is used.
    Colours for waffle/stack: pass CSS tokens like "var(--teal)" — never raw hex. */
 (function(){
@@ -61,6 +61,29 @@
       `<li><span class="sw" style="background:${s.color}"></span><span>${esc(s.label)}</span><b>${esc(s.value)}${esc(s.unit||"")}</b></li>`).join("");
   }
 
-  window.GA={bars,waffle,stack,themeToggle,esc};
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",themeToggle);else themeToggle();
+  /* ---- Filter table rows with pill buttons.
+     <div class="pills" data-filter="tableId"><button data-v="all" aria-pressed="true">All</button><button data-v="sup">…</button></div>
+     Rows carry data-v; group-header rows (class "grp") hide when their group is empty. ---- */
+  function filters(){
+    document.querySelectorAll(".pills[data-filter]").forEach(bar=>{
+      const table=el(bar.dataset.filter);if(!table)return;
+      bar.addEventListener("click",e=>{
+        const b=e.target.closest("button");if(!b)return;
+        bar.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+        const v=b.dataset.v;let shown=0,grp=null,grpCount=0;
+        const close=()=>{if(grp)grp.hidden=grpCount===0};
+        table.querySelectorAll("tbody tr").forEach(tr=>{
+          if(tr.classList.contains("grp")){close();grp=tr;grpCount=0;return}
+          const on=v==="all"||tr.dataset.v===v;tr.hidden=!on;if(on){shown++;grpCount++}
+        });
+        close();
+        const out=document.querySelector(`[data-count="${bar.dataset.filter}"]`);
+        if(out)out.textContent=shown;
+      });
+    });
+  }
+
+  window.GA={bars,waffle,stack,themeToggle,filters,esc};
+  const init=()=>{themeToggle();filters()};
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
