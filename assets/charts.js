@@ -147,6 +147,16 @@
     el(target).innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="presentation">${zero}${body}${ticks}</svg>`;
   }
 
+  /* ---- Timeline: one track across years, split into coloured stretches, with labelled milestones below.
+     segs: {from, to, tone ("a"|"c"|"g")}  marks: {at, label}  opts: {from, to} ---- */
+  function timeline(target,segs,marks,opts={}){
+    const a=opts.from, b=opts.to, pos=v=>(v-a)/(b-a)*100;
+    const track=segs.map(s=>`<i class="${s.tone||""}" style="left:${pos(s.from)}%;width:${pos(s.to)-pos(s.from)}%"></i>`).join("");
+    const ticks=marks.map(m=>`<b style="left:${pos(m.at)}%"></b>`).join("");
+    const labels=marks.map(m=>{const p=pos(m.at);return `<em class="${p<50?"l":"r"}" style="${p<50?`left:${p}%`:`right:${100-p}%`}"><strong>${esc(m.at)}</strong> ${esc(m.label)}</em>`}).join("");
+    el(target).innerHTML=`<div class="tl-track">${track}${ticks}</div><div class="tl-ends"><span>${esc(a)}</span><span>${esc(b)}</span></div><div class="tl-marks">${labels}</div>`;
+  }
+
   /* ---- Filter table rows with pill buttons.
      <div class="pills" data-filter="tableId"><button data-v="all" aria-pressed="true">All</button><button data-v="sup">…</button></div>
      Rows carry data-v; group-header rows (class "grp") hide when their group is empty. ---- */
@@ -187,7 +197,7 @@
     update();
   }
 
-  window.GA={bars,waffle,stack,columns,dots,diverge,grid,splits,line,themeToggle,filters,subnav,esc};
+  window.GA={bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,themeToggle,filters,subnav,esc};
   const init=()=>{themeToggle();filters();subnav()};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();

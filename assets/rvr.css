@@ -396,3 +396,21 @@ html:has(.subnav){scroll-padding-top:64px}
 .card .line{margin:8px 0 4px}
 .card p.mini-t{margin:0 0 2px}
 .card ul.mixkey{padding:0;margin:4px 0 2px;font-size:12px;gap:2px 12px}
+/* A card that spans two columns (use for the last card of a .cards.five row, or a standout fact) */
+@media(min-width:900px){.cards .card.wide{grid-column:span 2}}
+.card-split{display:grid;gap:8px 22px;margin-top:4px}
+@media(min-width:600px){.card-split{grid-template-columns:1fr 1fr}}
+.card .card-split .mini-t{margin-top:4px}
+.bars.mini .bar-ref span:first-child,.bars.mini .bar-ref b{display:none}.bars.mini .bar-ref .t-ref{grid-column:1/-1;grid-row:1}
+/* Timeline (GA.timeline) */
+.tl{margin:10px 0 6px;font-size:13px}
+.tl-track{position:relative;height:16px;background:var(--rule);border-radius:8px}
+.tl-track i{position:absolute;top:0;bottom:0;background:var(--grey)}
+.tl-track i:first-child{border-radius:8px 0 0 8px}.tl-track i:last-child{border-radius:0 8px 8px 0}
+.tl-track i.a{background:var(--teal)}.tl-track i.c{background:var(--amber)}
+.tl-track b{position:absolute;top:-5px;bottom:-5px;border-left:2px solid var(--ink);margin-left:-1px}
+.tl-ends{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:2px}
+.tl-marks{display:flex;justify-content:space-between;gap:14px;margin-top:4px}
+.tl-marks em{font-style:normal;line-height:1.3;max-width:48%}
+.tl-marks em.r{text-align:right}
+.tl-marks strong{display:block;font-weight:800;color:var(--ink)}
