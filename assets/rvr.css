@@ -385,3 +385,14 @@ html:has(.subnav){scroll-padding-top:64px}
 /* .cards.five: five cards as 3 + 2 on desktop instead of 4 + 1 */
 .cards.five{grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
 @media(min-width:900px){.cards.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Trend lines (GA.line) */
+.line svg{display:block;width:100%;height:auto;overflow:visible}
+.line .ln{fill:none;stroke:var(--grey);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.line .ln.a{stroke:var(--teal)}.line .ln.c{stroke:var(--amber)}
+.line .ln-dot{fill:var(--grey)}.line .ln-dot.a{fill:var(--teal)}.line .ln-dot.c{fill:var(--amber)}
+.line .ln-zero{stroke:var(--ink);stroke-width:1.5}
+.line text{font-size:11px;font-family:inherit;fill:var(--mute)}
+.line .ln-v{font-weight:700;fill:var(--body)}
+.card .line{margin:8px 0 4px}
+.card p.mini-t{margin:0 0 2px}
+.card ul.mixkey{padding:0;margin:4px 0 2px;font-size:12px;gap:2px 12px}

@@ -126,6 +126,27 @@
     el(target).innerHTML=key+rows.map(r=>`<div class="sp"><span>${esc(r.label)}</span><div class="sp-t"><i class="c" style="width:${r.value}%"><em>${esc(r.value)}%</em></i><i style="width:${100-r.value}%"><em>${esc(+(100-r.value).toFixed(1))}%</em></i></div></div>`).join("");
   }
 
+  /* ---- Trend lines over time: one or more series on a shared year axis, a zero line, labelled points.
+     series: {label, tone ("a"|"c"|"g"), pts:[[year, value], …], show:[indexes of points to label], labels:[text for each shown point]}
+     opts: {xmin, xmax, ymin, ymax, fmt, xticks:[years]} — values below zero plot downward from the zero line ---- */
+  function line(target,series,opts={}){
+    const W=300,H=110,L=4,R=40,T=10,B=18;
+    const xs=series.flatMap(s=>s.pts.map(p=>p[0])), ys=series.flatMap(s=>s.pts.map(p=>p[1]));
+    const x0=opts.xmin??Math.min(...xs), x1=opts.xmax??Math.max(...xs);
+    const y0=opts.ymin??Math.min(0,...ys), y1=opts.ymax??Math.max(0,...ys);
+    const fmt=opts.fmt??(v=>v);
+    const X=v=>L+(v-x0)/(x1-x0)*(W-L-R), Y=v=>T+(y1-v)/(y1-y0)*(H-T-B);
+    const ticks=(opts.xticks||[x0,x1]).map(t=>`<text class="ln-x" x="${X(t)}" y="${H-3}" text-anchor="${t===x0?"start":t===x1?"end":"middle"}">${esc(t)}</text>`).join("");
+    const zero=`<line class="ln-zero" x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+    const body=series.map(s=>{
+      const pts=s.pts.map(([x,y])=>`${X(x)},${Y(y)}`).join(" ");
+      const show=s.show??[s.pts.length-1];
+      const labels=show.map((i,k)=>{const [x,y]=s.pts[i];return `<circle class="ln-dot ${s.tone||""}" cx="${X(x)}" cy="${Y(y)}" r="3.5"/><text class="ln-v ${s.tone||""}" x="${X(x)+6}" y="${Y(y)+4}">${esc(s.labels?.[k]??fmt(y))}</text>`}).join("");
+      return `<polyline class="ln ${s.tone||""}" points="${pts}"/>${labels}`;
+    }).join("");
+    el(target).innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="presentation">${zero}${body}${ticks}</svg>`;
+  }
+
   /* ---- Filter table rows with pill buttons.
      <div class="pills" data-filter="tableId"><button data-v="all" aria-pressed="true">All</button><button data-v="sup">…</button></div>
      Rows carry data-v; group-header rows (class "grp") hide when their group is empty. ---- */
@@ -166,7 +187,7 @@
     update();
   }
 
-  window.GA={bars,waffle,stack,columns,dots,diverge,grid,splits,themeToggle,filters,subnav,esc};
+  window.GA={bars,waffle,stack,columns,dots,diverge,grid,splits,line,themeToggle,filters,subnav,esc};
   const init=()=>{themeToggle();filters();subnav()};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
