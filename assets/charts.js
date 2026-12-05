@@ -6,7 +6,10 @@
    Row format for bars:  {label, value, tone, text}
      tone: "a" (teal, the subject / positive), "c" (amber, the focus / concern), "" (grey baseline)
      text: optional display text; otherwise fmt(value) is used.
-   Colours for waffle/stack: pass CSS tokens like "var(--teal)" — never raw hex. */
+   Colours for waffle/stack: pass CSS tokens like "var(--teal)" — never raw hex.
+   Other helpers: GA.columns (skyline of many items with reference lines), GA.dots (rank strip),
+   GA.diverge (bars either side of zero). Each topic's hero and part openers should use the
+   strongest of these for the one picture that tells that part's story. */
 (function(){
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const el=x=>typeof x==="string"?document.getElementById(x):x;
@@ -61,6 +64,44 @@
       `<li><span class="sw" style="background:${s.color}"></span><span>${esc(s.label)}</span><b>${esc(s.value)}${esc(s.unit||"")}</b></li>`).join("");
   }
 
+
+  /* ---- Column "skyline": one column per item, optional reference lines and y ticks.
+     rows: {label, value, tone ("a"|"c"|""), tag}  — tag: short text shown under that column (use for 2–5 columns only)
+     opts: {max, fmt, ticks:[values], lines:[{value, label}]} ---- */
+  function columns(target,rows,opts={}){
+    const max=opts.max??Math.max(...rows.map(r=>r.value));
+    const fmt=opts.fmt??(v=>v.toLocaleString());
+    const pct=v=>Math.min(v/max*100,100);
+    const n=rows.length;
+    const ticks=(opts.ticks||[]).map(t=>`<span class="tick" style="bottom:${pct(t)}%"><em>${esc(fmt(t))}</em></span>`).join("");
+    const lines=(opts.lines||[]).map(l=>`<span class="ref" style="bottom:${pct(l.value)}%"><em>${esc(l.label)}</em></span>`).join("");
+    const cols=rows.map(r=>`<i class="${r.tone||""}" style="height:${Math.max(pct(r.value),.5)}%" title="${esc(r.label)}: ${esc(fmt(r.value))}"></i>`).join("");
+    const tags=rows.map((r,i)=>r.tag?`<span style="grid-column:${i+1};justify-self:${i<2?"start":i>n-3?"end":"center"}" class="${r.tone||""}">${esc(r.tag)}</span>`:"").join("");
+    el(target).innerHTML=`<div class="cols-plot">${ticks}<div class="cols-bars" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${cols}</div>${lines}</div><div class="cols-x" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${tags}</div>`;
+  }
+
+  /* ---- Rank strip: one row per item, a dot placed on a 1..N scale, optional shaded band.
+     rows: {label, value (rank), tone, text}  opts: {min:1, max:30, band:[from,to], bandLabel, axis:[left, right]} ---- */
+  function dots(target,rows,opts={}){
+    const lo=opts.min??1, hi=opts.max??30, pos=v=>(v-lo)/(hi-lo)*100;
+    const band=opts.band?`<b class="band-sh" style="left:0;width:${pos(opts.band[1]+.5)}%"></b>`:"";
+    const body=rows.map(r=>`<div class="dot"><span>${esc(r.label)}</span><div class="t">${band}<i class="${r.tone||""}" style="left:${pos(r.value)}%" title="${esc(r.text||"")}: ${esc(r.value)}"></i></div><b class="${r.tone||""}">${esc(r.text??r.value)}</b></div>`).join("");
+    const ax=opts.axis?`<div class="dot dot-ax"><span></span><div class="t-ax"><em>${esc(opts.axis[0])}</em>${opts.bandLabel?`<em class="mid" style="left:${pos(opts.band[1]+.5)/2}%">${esc(opts.bandLabel)}</em>`:""}<em>${esc(opts.axis[1])}</em></div><b></b></div>`:"";
+    el(target).innerHTML=body+ax;
+  }
+
+  /* ---- Two-way bars around zero. Positive values grow right (tone c), negative grow left (tone a).
+     rows: {label, value, text}  opts: {max, fmt, left, right} (left/right: captions for each direction) ---- */
+  function diverge(target,rows,opts={}){
+    const max=opts.max??Math.max(...rows.map(r=>Math.abs(r.value)));
+    const fmt=opts.fmt??(v=>(v>0?"+":v<0?"−":"")+Math.abs(v));
+    const head=(opts.left||opts.right)?`<div class="dv dv-head"><span></span><div class="t"><em>← ${esc(opts.left||"")}</em><em>${esc(opts.right||"")} →</em></div><b></b></div>`:"";
+    el(target).innerHTML=head+rows.map(r=>{
+      const w=Math.abs(r.value)/max*50, side=r.value>=0?`left:50%`:`right:50%`;
+      return `<div class="dv"><span>${esc(r.label)}</span><div class="t"><i class="${r.value>=0?"c":"a"}" style="${side};width:${Math.max(w,.4)}%"></i></div><b>${esc(r.text??fmt(r.value))}</b></div>`;
+    }).join("");
+  }
+
   /* ---- Filter table rows with pill buttons.
      <div class="pills" data-filter="tableId"><button data-v="all" aria-pressed="true">All</button><button data-v="sup">…</button></div>
      Rows carry data-v; group-header rows (class "grp") hide when their group is empty. ---- */
@@ -101,7 +142,7 @@
     update();
   }
 
-  window.GA={bars,waffle,stack,themeToggle,filters,subnav,esc};
+  window.GA={bars,waffle,stack,columns,dots,diverge,themeToggle,filters,subnav,esc};
   const init=()=>{themeToggle();filters();subnav()};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();

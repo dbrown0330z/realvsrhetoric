@@ -18,7 +18,9 @@
 <button class="theme-toggle" type="button">Theme</button>
 </header>
 
-<!-- HERO: the topic name as the title, then the finding as a subhead with 4 key figures beside one picture (waffle, bars or stack) -->
+<!-- HERO: the topic name as the title, then the finding as a subhead with 4 key figures beside ONE STRONG PICTURE.
+     The picture is the single chart that tells the whole story at a glance (e.g. every team/state/group as a GA.columns
+     skyline with the key thresholds drawn in, a waffle of the whole population, a rank strip). Not a minor detail chart. -->
 <header class="band topic-hero" id="top">
 <div class="wrap">
 <p class="eyebrow">Topic · Updated MONTH YEAR</p>
@@ -47,6 +49,17 @@
 
 <!-- PART BANNER: repeat for each of the 3–5 parts -->
 <div class="part" id="part1"><div class="wrap"><h2>1 · PART NAME</h2><span>What this part answers</span></div></div>
+
+<!-- PART OPENER: every part starts with a .lead band: the part's finding as a big statement and its strongest chart
+     (GA.columns, GA.dots, GA.diverge, GA.waffle, GA.bars). Use .wrap alone for a full-width chart, or .wrap.grid2 to pair it with text. -->
+<section class="band lead" id="part1-lead">
+<div class="wrap">
+<h2>The part's finding, stated as a sentence</h2>
+<p class="lede">One or two sentences on how to read the chart.</p>
+<div class="dots" id="leadA" role="img" aria-label="DESCRIBE THE CHART"></div>
+<p class="note">Source, year, and any derived figures.</p>
+</div>
+</section>
 
 <!-- SECTION: text left, chart right. Alternate .band and .band.alt backgrounds. -->
 <section class="band alt" id="section-a">
@@ -124,6 +137,9 @@ const C=v=>`var(--${v})`;
 GA.waffle("heroChart","heroLegend",[
   {label:"Group A",pct:80,squares:80,color:C("grey")},
   {label:"Group B",pct:20,squares:20,color:C("amber")}]);
+GA.dots("leadA",[
+  {label:"Item A",value:3,tone:"a",text:"Item A · 3"},
+  {label:"Item B",value:19,tone:"c",text:"Item B · 19"}],{min:1,max:30,band:[1,10],bandLabel:"Top 10",axis:["1st","30th"]});
 GA.bars("chartA",[
   {label:"Baseline",value:100},
   {label:"Focus item",value:40,tone:"c"}],{fmt:v=>v+"%"});

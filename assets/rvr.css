@@ -277,3 +277,58 @@ html:has(.subnav){scroll-padding-top:64px}
 .subnav .totop{position:sticky;right:0;margin-left:auto;padding-left:18px;color:var(--teal-ink);background:linear-gradient(to right,transparent,var(--paper) 14px)}
 .topic-hero .kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr))}
 @media(max-width:600px){.subnav b{display:none}}
+
+/* ---------- Lead visuals: the hero picture and the chart that opens each part ---------- */
+/* A part opener: big statement + one wide chart, straight after the .part banner */
+.lead{border-bottom:1px solid var(--rule)}
+.lead h2{font-size:clamp(26px,3.6vw,42px);max-width:26ch;margin-bottom:.3em}
+.lead .lede{margin-bottom:18px}
+.lead .grid2{align-items:start}
+.callout{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:10px;background:var(--teal-tint);color:var(--teal-ink);margin:14px 0}
+.callout b.big{font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1;flex:none}
+.callout p{margin:0;color:var(--ink);font-size:15px}
+
+/* GA.columns: skyline chart */
+.cols{margin:8px 0 4px;padding-left:44px}
+.cols-plot{position:relative;height:clamp(220px,32vw,320px);border-bottom:2px solid var(--ink)}
+.cols-bars{position:absolute;inset:0;display:grid;gap:2px;align-items:end}
+.cols-bars i{display:block;background:var(--grey);border-radius:2px 2px 0 0}
+.cols-bars i.a{background:var(--teal)}
+.cols-bars i.c{background:var(--amber)}
+.cols .tick{position:absolute;left:-44px;right:0;border-top:1px solid var(--rule);font-size:12px;color:var(--mute)}
+.cols .tick em{position:absolute;left:0;top:-8px;font-style:normal;font-variant-numeric:tabular-nums}
+.cols .ref{position:absolute;left:0;right:0;border-top:2px dashed var(--ink);z-index:1}
+.cols .ref em{position:absolute;right:0;bottom:3px;font-style:normal;font-size:12px;font-weight:700;background:var(--bg);padding:0 6px;border-radius:4px;white-space:nowrap}
+.alt .cols .ref em{background:var(--paper)}
+.cols-x{display:grid;gap:2px;margin-top:6px;font-size:12px;font-weight:700;min-height:1.4em}
+.cols-x span{white-space:nowrap;color:var(--mute)}
+.cols-x span.a{color:var(--teal-ink)}
+.cols-x span.c{color:var(--amber-ink)}
+@media(max-width:520px){.cols{padding-left:36px}.cols .tick{left:-36px}}
+
+/* GA.dots: rank strip */
+.dots{display:grid;gap:6px;margin:10px 0}
+.dot{display:grid;grid-template-columns:3.2em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px}
+.dot .t{position:relative;height:18px;background:var(--rule);border-radius:9px}
+.dot .band-sh{position:absolute;top:0;bottom:0;background:var(--teal-tint);border-radius:9px 0 0 9px}
+.dot .t i{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--slate);border:2px solid var(--bg)}
+.dot .t i.a{background:var(--teal)}
+.dot .t i.c{background:var(--amber);width:18px;height:18px;margin:-9px 0 0 -9px}
+.dot b{font-weight:600;white-space:nowrap}
+.dot b.c{color:var(--amber-ink)}
+.dot-ax .t-ax{position:relative;display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.dot-ax em{font-style:normal}
+.dot-ax em.mid{position:absolute;transform:translateX(-50%);color:var(--teal-ink);font-weight:700}
+@media(max-width:520px){.dot{grid-template-columns:2.6em minmax(0,1fr) 5.4em;gap:6px;font-size:13px}.dot-ax em.mid{display:none}}
+
+/* GA.diverge: two-way bars */
+.diverge{display:grid;gap:10px;margin:10px 0}
+.dv{display:grid;grid-template-columns:minmax(6em,10em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px}
+.dv .t{position:relative;height:24px;background:linear-gradient(var(--ink),var(--ink)) center/2px 100% no-repeat,var(--rule);border-radius:4px}
+.dv .t i{position:absolute;top:0;bottom:0;background:var(--grey)}
+.dv .t i.a{background:var(--teal);border-radius:4px 0 0 4px}
+.dv .t i.c{background:var(--amber);border-radius:0 4px 4px 0}
+.dv b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dv-head .t{display:flex;justify-content:space-between;background:none;height:auto;font-size:12px;color:var(--mute)}
+.dv-head em{font-style:normal}
+@media(max-width:520px){.dv{grid-template-columns:minmax(0,1fr) 3.4em}.dv .t{grid-column:1/-1;grid-row:2}.dv-head span,.dv-head b{display:none}}

@@ -5,7 +5,7 @@ A static website of data-driven explainers on contested topics. Each page checks
 ## Structure
 
 - `assets/rvr.css`: the only stylesheet. All colours, type, layout, components and the light/dark theme live here.
-- `assets/charts.js`: shared chart helpers (`GA.bars`, `GA.waffle`, `GA.stack`), the claims filter (`GA.filters`) and the theme toggle.
+- `assets/charts.js`: shared chart helpers (`GA.bars`, `GA.waffle`, `GA.stack`, `GA.columns`, `GA.dots`, `GA.diverge`), the claims filter (`GA.filters`) and the theme toggle.
 - `assets/favicon.svg`: the logo mark (an R with a footnote 1).
 - `templates/topic.html`: the skeleton every new topic starts from.
 - `topics/<slug>/index.html`: one folder per topic, so its URL is `/topics/<slug>/`.
@@ -20,6 +20,7 @@ A static website of data-driven explainers on contested topics. Each page checks
    Verdicts use chips: `<span class="verdict sup|part|not|con">` (supported, partly/overstated/misleading, not supported/false, contested/depends).
 4. Draw charts with `GA.*` helpers. If a new chart type is needed, add it to `charts.js` as a reusable function, using CSS tokens only, so it works in both themes.
 5. Page shape: hero (topic name as the `h1.topic-title`, then the finding as `h2.finding` with 4 KPIs beside one picture) → `.subnav` section menu → 3–5 part banners grouping sections → scorecard → sources.
+   **Lead with a strong visual.** The hero picture is the one chart that tells the whole story at a glance, and every part opens with a `.lead` band: the part's finding as a big statement plus its strongest chart. Pick the chart form that shows the story (`GA.columns` skyline, `GA.dots` rank strip, `GA.diverge` two-way bars, `GA.waffle`), not just bars.
 6. Every figure needs a source in the Sources list. Give each source `id="sN"` in order so footnotes (`<sup><a href="#s3">3</a></sup>`) can point at it. Label each source's lean (e.g. "left-leaning", "restrictionist", "nonpartisan"). Prefer government data and nonpartisan research.
 7. Compare groups of different sizes with **rates** (per person, per 100,000, share of group), never raw counts.
 8. On contested questions, show both sides' strongest case (`.two` cards) and don't give a verdict of your own beyond what the evidence supports.
