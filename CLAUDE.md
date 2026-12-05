@@ -14,12 +14,12 @@ A static website of data-driven explainers on contested topics. Each page checks
 
 ## Rules for every page
 
-1. Start from `templates/topic.html`. Link `../../assets/rvr.css` and `../../assets/charts.js`; keep the theme-restore `<script>` in `<head>`, the site bar (logo, site nav, `.theme-toggle`), the `.subnav` section menu and the `.site-foot` footer.
+1. Start from `templates/topic.html`. Link `../../assets/rvr.css` and `../../assets/charts.js`; keep the theme-restore `<script>` in `<head>`, the site bar (logo, site nav, `.theme-toggle`), the `.subnav` section menu (under the hero, sticky, ending with "Return to top") and the `.site-foot` footer.
 2. **No page-level `<style>` blocks and no hex colours in pages.** Use the CSS tokens (`var(--teal)`, `var(--amber)`, `var(--grey)`, `var(--teal2)`, `var(--gold)`, `var(--violet)`). Inline SVG takes colour from classes in `rvr.css` (`.logo`, `.mark2`, `.illo .f-*`/`.s-*`). If a page needs a new component, add it to `rvr.css` so every page gets it.
 3. Colour meaning is fixed across the site: teal = the subject / evidence / positive, amber = the focus, concern or claim, grey = baseline or context. Gold and violet only for extra categories. The palette is deliberately neutral: never pair red with blue.
    Verdicts use chips: `<span class="verdict sup|part|not|con">` (supported, partly/overstated/misleading, not supported/false, contested/depends).
 4. Draw charts with `GA.*` helpers. If a new chart type is needed, add it to `charts.js` as a reusable function, using CSS tokens only, so it works in both themes.
-5. Page shape: hero (finding as headline, 4 KPIs, one picture) → 3–5 part banners grouping sections → scorecard → sources.
+5. Page shape: hero (topic name as the `h1.topic-title`, then the finding as `h2.finding` with 4 KPIs beside one picture) → `.subnav` section menu → 3–5 part banners grouping sections → scorecard → sources.
 6. Every figure needs a source in the Sources list. Give each source `id="sN"` in order so footnotes (`<sup><a href="#s3">3</a></sup>`) can point at it. Label each source's lean (e.g. "left-leaning", "restrictionist", "nonpartisan"). Prefer government data and nonpartisan research.
 7. Compare groups of different sizes with **rates** (per person, per 100,000, share of group), never raw counts.
 8. On contested questions, show both sides' strongest case (`.two` cards) and don't give a verdict of your own beyond what the evidence supports.

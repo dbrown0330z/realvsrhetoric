@@ -17,13 +17,15 @@
 <nav class="nav" aria-label="Site"><a href="../../">Home</a><a href="../../topics/" aria-current="page">Topics</a><a href="../../claims/">Claims</a><a href="../../method/">Method</a><a href="../../about/">About</a></nav>
 <button class="theme-toggle" type="button">Theme</button>
 </header>
-<nav class="subnav" aria-label="On this page"><b>On this page</b><a href="#part1">PART 1 NAME</a><a href="#part2">PART 2 NAME</a><a href="#part3">PART 3 NAME</a><a href="#part4">PART 4 NAME</a><a href="#scorecard">Scorecard</a><a href="#sources">Sources</a></nav>
 
-<!-- HERO: the finding as the headline, 4 key figures, one picture (waffle, bars or stack) -->
-<section class="band">
-<div class="wrap grid2">
+<!-- HERO: the topic name as the title, then the finding as a subhead with 4 key figures beside one picture (waffle, bars or stack) -->
+<header class="band topic-hero" id="top">
+<div class="wrap">
+<p class="eyebrow">Topic · Updated MONTH YEAR</p>
+<h1 class="topic-title">TOPIC NAME</h1>
+<div class="grid2">
 <div>
-<h1>HEADLINE THAT STATES THE FINDING</h1>
+<h2 class="finding">Headline that states the finding</h2>
 <p>Two or three sentences: the honest summary a fair-minded reader would accept.</p>
 <div class="kpis">
 <div class="kpi"><b>00%</b><span>key figure one</span></div>
@@ -38,7 +40,10 @@
 <p class="note wnote">What each square means, and which sources and years it combines.</p>
 </div>
 </div>
-</section>
+</div>
+</header>
+<!-- SECTION MENU: sits under the hero and sticks to the top while scrolling. One link per part, then Scorecard, Sources and Return to top. -->
+<nav class="subnav" aria-label="On this page"><b>On this page</b><a href="#part1">PART 1 NAME</a><a href="#part2">PART 2 NAME</a><a href="#part3">PART 3 NAME</a><a href="#part4">PART 4 NAME</a><a href="#scorecard">Scorecard</a><a href="#sources">Sources</a><a class="totop" href="#top">↑ Return to top</a></nav>
 
 <!-- PART BANNER: repeat for each of the 3–5 parts -->
 <div class="part" id="part1"><div class="wrap"><h2>1 · PART NAME</h2><span>What this part answers</span></div></div>
