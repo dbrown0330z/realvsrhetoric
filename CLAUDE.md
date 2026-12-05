@@ -28,6 +28,10 @@ A static website of data-driven explainers on contested topics. Each page checks
 10. Must work at 360px wide and in both light and dark mode. Check both before finishing.
 11. Add the new topic to `index.html` (topic card, stats, and the latest-topic claims panel), `topics/index.html` and `claims/index.html` (its scorecard rows with footnotes).
 
+## Cache busting
+
+Pages link `rvr.css` and `charts.js` with a version query (`?v=YYYYMMDDx`). Whenever you change either file, bump the version in every page and the template, or returning visitors get the old file with the new HTML and charts break.
+
 ## Preview
 
 `python3 -m http.server 8000` from the repo root, then open http://localhost:8000.
