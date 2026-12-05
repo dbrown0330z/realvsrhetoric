@@ -8,7 +8,7 @@
 <!-- Apply saved theme before paint (prevents a flash of the wrong mode) -->
 <script>try{const t=localStorage.getItem("ga-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/rvr.css?v=20261205k">
+<link rel="stylesheet" href="../../assets/rvr.css?v=20261205l">
 </head>
 <body>
 
@@ -45,7 +45,7 @@
 </div>
 </header>
 <!-- SECTION MENU: sits under the hero and sticks to the top while scrolling. One link per part, then Scorecard, Sources and Return to top. -->
-<nav class="subnav" aria-label="On this page"><b>On this page</b><a href="#part1">PART 1 NAME</a><a href="#part2">PART 2 NAME</a><a href="#part3">PART 3 NAME</a><a href="#part4">PART 4 NAME</a><a href="#scorecard">Scorecard</a><a href="#sources">Sources</a><a class="totop" href="#top">↑ Return to top</a></nav>
+<nav class="subnav" aria-label="On this page"><b>On this page</b><a href="#part1">PART 1 NAME</a><a href="#part2">PART 2 NAME</a><a href="#part3">PART 3 NAME</a><a href="#part4">PART 4 NAME</a><a href="#scorecard">Scorecard</a><a href="#bottom-line">Bottom line</a><a href="#sources">Sources</a><a class="totop" href="#top">↑ Return to top</a></nav>
 
 <!-- PART BANNER: repeat for each of the 3–5 parts -->
 <div class="part" id="part1"><div class="wrap"><h2>1 · PART NAME</h2><span>What this part answers</span></div></div>
@@ -116,6 +116,21 @@
 </div>
 </section>
 
+<!-- BOTTOM LINE: the overall read. h2 = one sentence; lede = 2–4 sentences tying the findings together.
+     Values column = paired framings each side holds, never the site's own view. If there is no clear bottom line, say so. -->
+<section class="band bottomline" id="bottom-line">
+<div class="wrap">
+<p class="eyebrow">Bottom line</p>
+<h2>One sentence: the overall read of the evidence</h2>
+<p class="lede">Two to four sentences tying the findings together.</p>
+<div class="bl-grid">
+<div><h3>What the data settles</h3><ul><li>Finding<sup><a href="#s1">1</a></sup></li></ul></div>
+<div><h3>Still contested</h3><ul><li>Open question<sup><a href="#s1">1</a></sup></li></ul></div>
+<div><h3>Where it comes down to values</h3><ul><li>One value vs. another</li></ul></div>
+</div>
+</div>
+</section>
+
 <section class="band alt" id="sources">
 <div class="wrap">
 <h2>Sources</h2>
@@ -133,7 +148,7 @@
 <span><svg class="mark2" width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 18h84a10 10 0 0 1 10 10v50a10 10 0 0 1-10 10H50l-20 18V88H18A10 10 0 0 1 8 78V28a10 10 0 0 1 10-10z"></path><rect class="lo" x="30" y="58" width="14" height="18"></rect><rect class="lo" x="53" y="46" width="14" height="30"></rect><rect class="hi" x="76" y="32" width="14" height="44"></rect></svg>Real vs. Rhetoric · Every figure linked to its source · Corrections welcome</span>
 <nav aria-label="Footer"><a href="../../method/">Method</a><a href="../../about/">About</a><a href="https://github.com/dbrown0330z/realvsrhetoric/issues/new">Report an error</a></nav>
 </div></footer>
-<script src="../../assets/charts.js?v=20261205k"></script>
+<script src="../../assets/charts.js?v=20261205l"></script>
 <script>
 {
 const C=v=>`var(--${v})`;

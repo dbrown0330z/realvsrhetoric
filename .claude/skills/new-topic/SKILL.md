@@ -16,7 +16,7 @@ List the 6–10 claims people commonly make about the topic, from all sides. The
 - Note where good data doesn't exist, and say so on the page rather than filling the gap.
 
 ## 3. Outline
-Group the sections into 3–5 parts (for example: who/what, money, safety, choices). Choose the hero picture first: the one chart that tells the whole story. Then give each part a `.lead` opener with its finding as a big statement and its strongest chart. For each section, write one heading that states the finding and pick one chart or table. Draft the scorecard: claim, verdict (supported / partly / not supported / contested), one-line reason.
+Group the sections into 3–5 parts (for example: who/what, money, safety, choices). Choose the hero picture first: the one chart that tells the whole story. Then give each part a `.lead` opener with its finding as a big statement and its strongest chart. For each section, write one heading that states the finding and pick one chart or table. Draft the scorecard: claim, verdict (supported / partly / not supported / contested), one-line reason. Then draft the bottom line: one-sentence overall read, what the data settles, what is still contested, and the values trade-offs each side weighs (CLAUDE.md rule 8).
 
 ## 4. Build
 - Copy `templates/topic.html` to `topics/<slug>/index.html`.
