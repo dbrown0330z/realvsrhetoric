@@ -24,6 +24,17 @@ A static website of data-driven explainers on contested topics. Each page checks
 10. Must work at 360px wide and in both light and dark mode. Check both before finishing.
 11. Add the new topic's card to `index.html`.
 
+## Review and publishing (required for every change)
+
+`main` is production. GitHub Pages serves it at https://realvsrhetoric.com, and every push to `main` goes live within about a minute. Nothing reaches `main` without the user's review and an explicit publish.
+
+1. **Branch first.** Before editing anything, `git checkout main && git pull --ff-only`, then create a branch: `topic/<slug>` for a new topic, `edit/<short-name>` for any other change. Never commit or push to `main` directly. Commit on the branch and push it (`git push -u origin <branch>`) as a backup; branches don't affect the live site.
+2. **Review locally.** Start the preview with the `rvr-site` launch config (`.claude/launch.json`, port 8000; or `python3 -m http.server 8000` from the repo root). Check every changed page at full width and at 360px, in light and dark mode, and show the user. Give them the local link (e.g. http://localhost:8000/topics/<slug>/) so they can open it in their own browser too.
+3. **Revise on the same branch** until the user is happy. The user approving the page is not a request to publish.
+4. **Publish only with `/publish`**, and only when the user types it or explicitly says to publish. It merges the branch into `main`, pushes, confirms the live page, and deletes the branch (see `.claude/skills/publish/SKILL.md`).
+
+If several branches are in review at once, keep them separate and publish each on its own.
+
 ## Preview
 
-`python3 -m http.server 8000` from the repo root, then open http://localhost:8000.
+Use the `rvr-site` launch config, or `python3 -m http.server 8000` from the repo root, then open http://localhost:8000.
