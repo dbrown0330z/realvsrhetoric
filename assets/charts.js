@@ -85,11 +85,17 @@
   }
 
   /* ---- Rank strip: one row per item, a dot placed on a 1..N scale, optional shaded band.
-     rows: {label, value (rank), tone, text}  opts: {min:1, max:30, band:[from,to], bandLabel, axis:[left, right]} ---- */
+     rows: {label, value (rank), tone, text, alt, altText}  opts: {min:1, max:30, band:[from,to], bandLabel, axis:[left, right], marker:"star"}
+     alt adds a second, open-circle marker on the same row (e.g. the runner-up); marker:"star" draws the main marker as a star ---- */
   function dots(target,rows,opts={}){
     const lo=opts.min??1, hi=opts.max??30, pos=v=>(v-lo)/(hi-lo)*100;
     const band=opts.band?`<b class="band-sh" style="left:0;width:${pos(opts.band[1]+.5)}%"></b>`:"";
-    const body=rows.map(r=>`<div class="dot"><span>${esc(r.label)}</span><div class="t">${band}<i class="${r.tone||""}" style="left:${pos(r.value)}%" title="${esc(r.text||"")}: ${esc(r.value)}"></i></div><b class="${r.tone||""}">${esc(r.text??r.value)}</b></div>`).join("");
+    const mk=opts.marker==="star"?" star":"";
+    const body=rows.map(r=>{
+      const alt=r.alt!=null?`<i class="ring" style="left:${pos(r.alt)}%" title="${esc(r.altText||"")}"></i>`:"";
+      const txt=r.alt!=null?`<b class="${r.tone||""}"><span>★ ${esc(r.text??r.value)}</span><span class="o">○ ${esc(r.altText??r.alt)}</span></b>`:`<b class="${r.tone||""}">${esc(r.text??r.value)}</b>`;
+      return `<div class="dot"><span>${esc(r.label)}</span><div class="t">${band}${alt}<i class="${(r.tone||"")+mk}" style="left:${pos(r.value)}%" title="${esc(r.text||"")}: ${esc(r.value)}"></i></div>${txt}</div>`;
+    }).join("");
     const ax=opts.axis?`<div class="dot dot-ax"><span></span><div class="t-ax"><em>${esc(opts.axis[0])}</em>${opts.bandLabel?`<em class="mid" style="left:${pos(opts.band[1]+.5)/2}%">${esc(opts.bandLabel)}</em>`:""}<em>${esc(opts.axis[1])}</em></div><b></b></div>`:"";
     el(target).innerHTML=body+ax;
   }
