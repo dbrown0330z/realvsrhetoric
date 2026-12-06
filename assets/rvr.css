@@ -44,6 +44,7 @@ h1{font-size:clamp(32px,5vw,50px)}
 h2{font-size:clamp(23px,2.8vw,30px)}
 h3{font-size:16px;margin:0 0 .3em}
 p{max-width:66ch;margin:.3em 0 .7em}
+p.full{max-width:none}
 a{color:var(--teal)}
 img{max-width:100%}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
