@@ -8,7 +8,7 @@
 <!-- Apply saved theme before paint (prevents a flash of the wrong mode) -->
 <script>try{const t=localStorage.getItem("ga-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/rvr.css?v=20261206l">
+<link rel="stylesheet" href="../../assets/rvr.css?v=20261206m">
 </head>
 <body>
 
@@ -291,12 +291,13 @@
 <div>
 <h2>Wide agreement on some limits; removal would need an amendment</h2>
 <p>Because the Court treats gun ownership as an individual right, banning guns at home would mean repealing or rewriting the Second Amendment: two-thirds of both houses of Congress, then three-quarters of the states, 38 of 50<sup><a href="#s31">31</a></sup>.</p>
-<p>Opinion is nowhere near that. Owners and non-owners split on bans but agree on keeping guns from people with mental illness<sup><a href="#s32">32</a></sup>, and 79% to 92% back background checks on all sales<sup><a href="#s33">33</a></sup>.</p>
+<p>Opinion is nowhere near that. Because non-owners are about two-thirds of adults, majorities back bans on high-capacity magazines and assault-style weapons even though most owners don't; both groups agree on keeping guns from people with mental illness<sup><a href="#s32">32</a></sup>, and 79% to 92% back background checks on all sales<sup><a href="#s33">33</a></sup>.</p>
 </div>
 <div>
-<h3>Support for gun measures: owners vs. non-owners</h3>
-<div class="pair" id="support" role="img" aria-label="Share in favor, gun owners vs. non-owners: bar buyers with mental illness 87% vs. 89%; buying age of 21, 68% vs. 86%; ban big magazines 45% vs. 78%; ban assault weapons 43% vs. 77%; shorter waits 44% vs. 22%; permitless carry 41% vs. 14%"></div>
-<p class="note">Pew, 2023<sup><a href="#s32">32</a></sup>.</p>
+<h3>Support for gun measures, all adults</h3>
+<ul class="mixkey"><li><span class="sw a"></span> All adults</li><li><span class="sw o dot"></span> Gun owners</li><li><span class="sw v dot"></span> Non-owners</li></ul>
+<div class="bars" id="support" role="img" aria-label="Share in favor among all adults, gun owners and non-owners: bar buyers with mental illness 88%, 87%, 89%; buying age of 21, 79%, 68%, 86%; ban big magazines 66%, 45%, 78%; ban assault weapons 64%, 43%, 77%; shorter waits 30%, 44%, 22%; permitless carry 24%, 41%, 14%"></div>
+<p class="note">Pew, 2023<sup><a href="#s32">32</a></sup>. Non-owners are about two-thirds of adults, so the overall figure sits closer to their view<sup><a href="#s7">7</a></sup>.</p>
 </div>
 </div>
 </section>
@@ -428,7 +429,7 @@
 <span><svg class="mark2" width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 18h84a10 10 0 0 1 10 10v50a10 10 0 0 1-10 10H50l-20 18V88H18A10 10 0 0 1 8 78V28a10 10 0 0 1 10-10z"></path><rect class="lo" x="30" y="58" width="14" height="18"></rect><rect class="lo" x="53" y="46" width="14" height="30"></rect><rect class="hi" x="76" y="32" width="14" height="44"></rect></svg>Real vs. Rhetoric · Every figure linked to its source · Corrections welcome</span>
 <nav aria-label="Footer"><a href="../../method/">Method</a><a href="../../about/">About</a><a href="https://github.com/dbrown0330z/realvsrhetoric/issues/new">Report an error</a></nav>
 </div></footer>
-<script src="../../assets/charts.js?v=20261206l"></script>
+<script src="../../assets/charts.js?v=20261206m"></script>
 <script>
 {
 const C=v=>`var(--${v})`;
@@ -501,13 +502,13 @@ GA.bars("awbCols",[
   {label:"Before, 1981–94",value:7.2},
   {label:"During the ban",value:5.3,tone:"a"},
   {label:"After, 2004–17",value:25,tone:"c"}],{max:25});
-GA.pair("support",[
-  {label:"Bar buyers with mental illness",l:87,r:89},
-  {label:"Buying age of 21",l:68,r:86},
-  {label:"Ban big magazines",l:45,r:78},
-  {label:"Ban assault weapons",l:43,r:77},
-  {label:"Shorter waits",l:44,r:22},
-  {label:"Permitless carry",l:41,r:14}],{left:"Gun owners",right:"Non-owners",lmax:100,rmax:100,ltone:"o",rtone:"v",lfmt:v=>v+"%",rfmt:v=>v+"%"});
+GA.bars("support",[
+  {label:"Bar buyers with mental illness",value:88,tone:"a",marks:[{value:87,tone:"o",label:"Owners"},{value:89,tone:"v",label:"Non-owners"}]},
+  {label:"Buying age of 21",value:79,tone:"a",marks:[{value:68,tone:"o",label:"Owners"},{value:86,tone:"v",label:"Non-owners"}]},
+  {label:"Ban big magazines",value:66,tone:"a",marks:[{value:45,tone:"o",label:"Owners"},{value:78,tone:"v",label:"Non-owners"}]},
+  {label:"Ban assault weapons",value:64,tone:"a",marks:[{value:43,tone:"o",label:"Owners"},{value:77,tone:"v",label:"Non-owners"}]},
+  {label:"Shorter waits",value:30,marks:[{value:44,tone:"o",label:"Owners"},{value:22,tone:"v",label:"Non-owners"}]},
+  {label:"Permitless carry",value:24,marks:[{value:41,tone:"o",label:"Owners"},{value:14,tone:"v",label:"Non-owners"}]}],{max:100,fmt:pct,lines:[{value:50,label:"Majority"}]});
 GA.line("partyLine",[
   {label:"Stricter",tone:"c",pts:[[1990,78],[1991,68],[1993,70],[1995,62],[1999,66],[2000,61],[2001,53],[2002,51],[2003,55],[2004,54],[2005,57],[2006,56],[2007,51],[2008,49],[2009,44],[2010,44],[2011,43],[2012.2,58],[2013,49],[2014,47],[2015,55],[2016,55],[2017,60],[2017.5,67],[2018,61],[2019,64],[2020,57],[2021,52],[2021.7,66],[2022,57],[2023,56],[2024,56],[2025,60],[2026,56]],show:[0,16,23,33],labels:["78%","43%","67%","56%"]}],
   {xmin:1990,xmax:2026,ymin:0,ymax:100,xticks:[1990,2026]});
