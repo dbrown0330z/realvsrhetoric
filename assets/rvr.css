@@ -536,6 +536,7 @@ html:has(.subnav){scroll-padding-top:64px}
 .rh-sides div:last-child{border-color:var(--amber)}
 .rh-sides b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
 .rh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5em,1fr));gap:12px;margin-top:18px}
+@media(min-width:900px){.rh-grid:has(>.rh:nth-child(6)){grid-template-columns:repeat(3,1fr)}}
 .rh{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
 .rh q{font-size:17px;font-weight:800;line-height:1.25;color:var(--ink);quotes:"“" "”"}
 .rh .verdict{align-self:flex-start}
