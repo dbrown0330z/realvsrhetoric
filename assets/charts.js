@@ -62,10 +62,13 @@
   }
 
   /* ---- Single stacked bar with key. segs: {label, value, color, unit} ---- */
-  function stack(target,keyTarget,segs){
-    el(target).innerHTML=segs.map(s=>`<i style="background:${s.color};flex:${s.value}" title="${esc(s.label)}: ${esc(s.value)}${esc(s.unit||"")}"></i>`).join("");
+  /* opts: {inline: show each segment's value inside it when wide enough (min %, default 7), lines:[{value, label}] dashed markers at a % of the bar} */
+  function stack(target,keyTarget,segs,opts={}){
+    const tot=segs.reduce((a,s)=>a+s.value,0), min=opts.inline===true?7:opts.inline;
+    const refs=(opts.lines||[]).map(l=>`<span class="sb-ref" style="left:${l.value/tot*100}%"></span>`).join("");
+    el(target).innerHTML=segs.map(s=>`<i style="background:${s.color};flex:${s.value}" title="${esc(s.label)}: ${esc(s.value)}${esc(s.unit||"")}">${min&&s.value/tot*100>=min?`<em>${esc(s.text??s.value+(s.unit||""))}</em>`:""}</i>`).join("")+refs;
     if(keyTarget)el(keyTarget).innerHTML=segs.map(s=>
-      `<li><span class="sw" style="background:${s.color}"></span><span>${esc(s.label)}</span><b>${esc(s.value)}${esc(s.unit||"")}</b></li>`).join("");
+      `<li><span class="sw" style="background:${s.color}"></span><span>${esc(s.label)}</span><b>${esc(s.text??s.value+(s.unit||""))}</b></li>`).join("");
   }
 
 

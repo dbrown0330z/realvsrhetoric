@@ -116,7 +116,10 @@ img{max-width:100%}
 .bar-ref em.l{transform:translateX(-4px)}.bar-ref em.r{transform:translateX(calc(-100% + 4px))}
 @media(max-width:520px){.bars{grid-template-columns:minmax(0,1fr) max-content}.bar .t,.bar-ref .t-ref{grid-column:1/-1;grid-row:2}}
 .stackbar{display:flex;height:44px;border-radius:4px;overflow:hidden;gap:2px;margin:10px 0 8px}
-.stackbar i{display:block;height:100%}
+.stackbar{position:relative}.stackbar i{display:block;height:100%;display:flex;align-items:center;justify-content:center;min-width:0}
+.stackbar i em{font:700 13px var(--font);font-style:normal;color:var(--ink);white-space:nowrap}
+.stackbar .sb-ref{position:absolute;top:-6px;bottom:-6px;border-left:2px dashed var(--ink);z-index:1}
+.sb-zoom{height:18px;margin:-6px 0 -6px;background:color-mix(in srgb,var(--amber) 22%,transparent);clip-path:polygon(var(--from) 0,100% 0,100% 100%,0 100%)}
 .klist{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:6px 18px;font-size:14px;margin:0;padding:0;list-style:none}
 .klist li{display:flex;gap:8px;align-items:baseline}
 .klist b{margin-left:auto;white-space:nowrap}
