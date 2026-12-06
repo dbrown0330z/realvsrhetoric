@@ -44,6 +44,7 @@ h1{font-size:clamp(32px,5vw,50px)}
 h2{font-size:clamp(23px,2.8vw,30px)}
 h3{font-size:16px;margin:0 0 .3em}
 p{max-width:66ch;margin:.3em 0 .7em}
+p.full{max-width:none}
 a{color:var(--teal)}
 img{max-width:100%}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
@@ -529,8 +530,12 @@ html:has(.subnav){scroll-padding-top:64px}
 .milestones li::after{content:"";position:absolute;top:0;left:0;width:13px;height:13px;border-radius:50%;background:var(--grey)}
 .milestones li.a::after{background:var(--teal)}.milestones li.c::after{background:var(--amber)}
 .milestones b{display:block;font-size:20px;font-weight:800;color:var(--ink)}
+.milestones .ms-sub{font-weight:700;color:var(--ink)}
+.milestones ul{margin:6px 0 0;padding-left:1.1em;list-style:disc}
+.milestones ul li{padding:0;margin:3px 0}
+.milestones ul li::before,.milestones ul li::after{display:none}
 .milestones.two-up{grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:14px 32px;font-size:15px;line-height:1.5}
-@media(max-width:600px){.milestones{grid-template-columns:1fr;gap:10px}.milestones li{padding:0 0 0 26px}.milestones li::before{top:6px;bottom:-16px;left:5px;right:auto;border-top:0;border-left:3px solid var(--rule)}.milestones li:last-child::before{display:none}.milestones b{display:inline;font-size:16px;margin-right:6px}}
+@media(max-width:600px){.milestones{grid-template-columns:1fr;gap:10px}.milestones li{padding:0 0 0 26px}.milestones li::before{top:6px;bottom:-16px;left:5px;right:auto;border-top:0;border-left:3px solid var(--rule)}.milestones li:last-child::before{display:none}.milestones b{display:inline;font-size:16px;margin-right:6px}.milestones ul li{padding:0}}
 /* The rhetoric: the high-level frame right under the section menu. What each side says, then the big claims as cards
    (quote, verdict chip, one-line read, link to the part that checks it). No figures here, so no footnotes. */
 .rhetoric{background:var(--bg)}
