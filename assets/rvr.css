@@ -547,3 +547,20 @@ html:has(.subnav){scroll-padding-top:64px}
 @media(max-width:520px){.dots.ws .dot{grid-template-columns:2.6em minmax(0,1fr) 0}}
 .sw.star{background:var(--teal);border-radius:0;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 .sw.ring{background:transparent;border:2px solid var(--ink);border-radius:50%;box-sizing:border-box}
+/* Definitions list: short glossary of terms or acronyms under a paragraph */
+.defs{list-style:none;padding:0;margin:6px 0 12px;display:grid;gap:4px;font-size:15px}
+.defs b{color:var(--ink)}
+/* Stack key split under the bar: first item (left segment) on the left, the rest stacked on the right.
+   Set the column split to match the bar with style="--l:57fr;--r:43fr" */
+.klist.split{grid-template-columns:var(--l,1fr) var(--r,1fr);gap:4px 14px;margin-top:8px}
+.klist.split li{grid-column:2}
+.klist.split li:first-child{grid-column:1;grid-row:1/span 6;align-self:start}
+@media(max-width:520px){.klist.split{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);font-size:13px}}
+/* Donut: one share of a whole as a ring with the share in the middle. <div class="donut-row"><div class="donut" style="--p:67"><b>~2/3</b></div><p>…</p></div>
+   --p = the highlighted share in % (amber); the rest is grey */
+.donut-row{display:flex;gap:16px;align-items:center;margin:14px 0 4px}
+.donut{flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--amber) calc(var(--p)*1%),var(--grey) 0);position:relative}
+.donut::before{content:"";position:absolute;inset:16px;border-radius:50%;background:var(--bg)}
+.donut b{position:relative;font-size:20px;font-weight:800;color:var(--ink)}
+.donut-row p{margin:0;font-size:15px}
+.donut.a{background:conic-gradient(var(--teal) calc(var(--p)*1%),var(--grey) 0)}
