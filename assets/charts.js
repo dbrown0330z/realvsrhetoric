@@ -42,7 +42,7 @@
   }
 
   /* ---- Horizontal bars on one scale.
-     rows: {label, value, tone ("a"|"c"|""), text}  opts: {max, fmt, lines:[{value, label}]} — lines draw dashed reference markers ---- */
+     rows: {label, value, tone ("a"|"c"|""), text, marks:[{value, tone ("o"|"v"|…), label}] dots on the same scale, e.g. subgroup values}  opts: {max, fmt, lines:[{value, label}]} — lines draw dashed reference markers ---- */
   function bars(target,rows,opts={}){
     const max=opts.max??Math.max(...rows.map(r=>r.value));
     const fmt=opts.fmt??(v=>v.toLocaleString());
@@ -50,7 +50,7 @@
     const refs=lines.map(l=>`<span class="ref" style="left:${pos(l.value)}%"></span>`).join("");
     const head=lines.length?`<div class="bar bar-ref"><span></span><div class="t-ref">${lines.map(l=>`<em class="${pos(l.value)<15?"l":pos(l.value)>85?"r":""}" style="left:${pos(l.value)}%">${esc(l.label)}</em>`).join("")}</div><b></b></div>`:"";
     el(target).innerHTML=head+rows.map(r=>
-      `<div class="bar"><span>${esc(r.label)}</span><div class="t"><i class="${r.tone||""}" style="width:${Math.max(pos(r.value),.4)}%"></i>${refs}</div><b>${esc(r.text??fmt(r.value))}</b></div>`
+      `<div class="bar"><span>${esc(r.label)}</span><div class="t"><i class="${r.tone||""}" style="width:${Math.max(pos(r.value),.4)}%"></i>${refs}${(r.marks||[]).map(m=>`<span class="mk ${m.tone||""}" style="left:${pos(m.value)}%" title="${esc(m.label||"")}: ${esc(m.value)}"></span>`).join("")}</div><b>${esc(r.text??fmt(r.value))}</b></div>`
     ).join("");
   }
 

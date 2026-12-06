@@ -110,6 +110,8 @@ img{max-width:100%}
 .bar .t i.c{background:var(--amber)}
 .bar b{white-space:nowrap;font-variant-numeric:tabular-nums}
 /* Reference line (opts.lines): a dashed marker through every track, labelled above the first row. Never draw a reference value as a bar. */
+.bar .t .mk{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);background:var(--grey);border:2px solid var(--bg);z-index:2}.bar .t .mk.o{background:var(--gold)}.bar .t .mk.v{background:var(--violet)}
+.sw.dot{border-radius:50%}
 .bar .t .ref{position:absolute;top:-8px;bottom:-8px;border-left:2px dashed var(--ink);z-index:1}
 .bar-ref .t-ref{position:relative;height:16px}
 .bar-ref em{position:absolute;bottom:0;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:700;white-space:nowrap}
