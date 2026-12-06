@@ -190,7 +190,7 @@
     const w=(v,m)=>Math.max(Math.min(v/m*100,100),.6);
     const head=(opts.left||opts.right)?`<div class="pr pr-head"><em>${esc(opts.left||"")} ←</em><span></span><em>→ ${esc(opts.right||"")}</em></div>`:"";
     el(target).innerHTML=head+rows.map(r=>
-      `<div class="pr${r.hi?" hi":""}"><div class="pt l"><b>${esc(r.lt??lf(r.l))}</b><div class="pk"><i class="a" style="width:${w(r.l,lmax)}%"></i></div></div><span>${esc(r.label)}</span><div class="pt r"><div class="pk"><i class="${r.tone||"c"}" style="width:${w(r.r,rmax)}%"></i></div><b>${esc(r.rt??rf(r.r))}</b></div></div>`
+      `<div class="pr${r.hi?" hi":""}"><div class="pt l"><b>${esc(r.lt??lf(r.l))}</b><div class="pk"><i class="${opts.ltone||"a"}" style="width:${w(r.l,lmax)}%"></i></div></div><span>${esc(r.label)}</span><div class="pt r"><div class="pk"><i class="${r.tone||opts.rtone||"c"}" style="width:${w(r.r,rmax)}%"></i></div><b>${esc(r.rt??rf(r.r))}</b></div></div>`
     ).join("");
   }
 

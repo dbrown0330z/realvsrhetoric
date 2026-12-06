@@ -230,7 +230,7 @@ sup a{text-decoration:none;font-weight:700;padding:0 1px}
 .mix .sup{background:var(--teal)} .mix .part{background:var(--amber)} .mix .not{background:var(--ink)} .mix .con{background:var(--paper);border:1px dashed var(--mute);box-sizing:border-box}
 .mixkey{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--body);margin:0;padding:0;list-style:none}
 .mixkey .sw{display:inline-block}
-.sw.a{background:var(--teal)}.sw.c{background:var(--amber)}.sw.g{background:var(--grey)}.sw.v{background:var(--violet)}
+.sw.a{background:var(--teal)}.sw.c{background:var(--amber)}.sw.g{background:var(--grey)}.sw.v{background:var(--violet)}.sw.o{background:var(--gold)}
 /* Spacing for a sub-heading that follows other content inside a section */
 .sub-h{margin-top:22px}
 .toc{list-style:none;margin:0;padding:0}
@@ -388,8 +388,8 @@ html:has(.subnav){scroll-padding-top:64px}
 /* Trend lines (GA.line) */
 .line svg{display:block;width:100%;height:auto;overflow:visible}
 .line .ln{fill:none;stroke:var(--grey);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
-.line .ln.a{stroke:var(--teal)}.line .ln.c{stroke:var(--amber)}.line .ln.v{stroke:var(--violet)}
-.line .ln-dot{fill:var(--grey)}.line .ln-dot.a{fill:var(--teal)}.line .ln-dot.c{fill:var(--amber)}.line .ln-dot.v{fill:var(--violet)}
+.line .ln.a{stroke:var(--teal)}.line .ln.c{stroke:var(--amber)}.line .ln.v{stroke:var(--violet)}.line .ln.o{stroke:var(--gold)}
+.line .ln-dot{fill:var(--grey)}.line .ln-dot.a{fill:var(--teal)}.line .ln-dot.c{fill:var(--amber)}.line .ln-dot.v{fill:var(--violet)}.line .ln-dot.o{fill:var(--gold)}
 .line .ln-zero{stroke:var(--ink);stroke-width:1.5}
 .line text{font-size:11px;font-family:inherit;fill:var(--mute)}
 .line .ln-v{font-weight:700;fill:var(--body)}
@@ -512,7 +512,7 @@ html:has(.subnav){scroll-padding-top:64px}
 .pk{height:18px;background:var(--rule);border-radius:4px;display:flex;overflow:hidden}
 .pt.l .pk{justify-content:flex-end}
 .pk i{display:block;height:100%;background:var(--grey)}
-.pk i.a{background:var(--teal)}.pk i.c{background:var(--amber)}
+.pk i.a{background:var(--teal)}.pk i.c{background:var(--amber)}.pk i.v{background:var(--violet)}.pk i.o{background:var(--gold)}
 .pr-head{font-size:12px;color:var(--mute)}.pr-head em{font-style:normal}.pr-head em:first-child{text-align:right}
 @media(max-width:520px){.pr{grid-template-columns:minmax(0,1fr) 5.2em minmax(0,1fr);gap:5px;font-size:12px}.pt.l{grid-template-columns:2.6em minmax(0,1fr)}.pt.r{grid-template-columns:minmax(0,1fr) 2.6em}.pt b{font-size:11px}.pr.hi .pt b{font-size:12px}}
 /* Milestones: an ordered list of dated events on one track (static HTML: ol.milestones > li > b(year) + text) */
