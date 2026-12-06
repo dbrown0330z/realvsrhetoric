@@ -550,3 +550,9 @@ html:has(.subnav){scroll-padding-top:64px}
 /* Definitions list: short glossary of terms or acronyms under a paragraph */
 .defs{list-style:none;padding:0;margin:6px 0 12px;display:grid;gap:4px;font-size:15px}
 .defs b{color:var(--ink)}
+/* Stack key split under the bar: first item (left segment) on the left, the rest stacked on the right.
+   Set the column split to match the bar with style="--l:57fr;--r:43fr" */
+.klist.split{grid-template-columns:var(--l,1fr) var(--r,1fr);gap:4px 14px;margin-top:8px}
+.klist.split li{grid-column:2}
+.klist.split li:first-child{grid-column:1;grid-row:1/span 6;align-self:start}
+@media(max-width:520px){.klist.split{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);font-size:13px}}
