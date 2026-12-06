@@ -8,7 +8,7 @@
 <!-- Apply saved theme before paint (prevents a flash of the wrong mode) -->
 <script>try{const t=localStorage.getItem("ga-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/rvr.css?v=20261206g">
+<link rel="stylesheet" href="../../assets/rvr.css?v=20261206h">
 </head>
 <body>
 
@@ -102,24 +102,15 @@
 <h2>Six in ten U.S. gun deaths are suicides, not homicides</h2>
 <p class="lede">Each square is 1% of the 44,447 gun deaths in 2024: 27,593 suicides and 15,364 homicides. Guns were used in 57% of all suicides and 76% of all homicides<sup><a href="#s3">3</a></sup>.</p>
 <p class="note">Other: accidents, police shootings and undetermined intent. CDC data via Pew<sup><a href="#s3">3</a></sup>.</p>
-</div>
-<div>
-<div class="waffle" id="typeWaffle" role="img" aria-label="100 squares representing 2024 gun deaths: 62 suicides, 35 homicides, 3 other"></div>
-<div class="legend" id="typeLegend"></div>
-</div>
-</div>
-</section>
-
-<section class="band alt" id="trend">
-<div class="wrap grid2">
-<div>
-<h2>Gun homicides are falling; gun suicides are near a record</h2>
+<h3 class="sub-h">Gun homicides are falling; gun suicides are near a record</h3>
 <p>Gun homicides peaked at 20,958 in 2021 and fell 27% to 15,364 in 2024. The gun suicide rate, 7.6 per 100,000, is about level with its 1977 record of 7.7<sup><a href="#s3">3</a></sup>.</p>
 <p>Mass shootings draw the most attention but are about 1% of gun deaths: 510 people died in 2024 in shootings where four or more were shot, or 23 under the FBI's narrower "active shooter" definition<sup><a href="#s3">3</a></sup>. Guns have been the leading cause of death for children aged 1–17 for five years running<sup><a href="#s7">7</a></sup>.</p>
 </div>
 <div>
-<h3>Gun deaths per 100,000 people, 1968–2024</h3>
-<ul class="mixkey"><li><span class="sw c"></span> Suicide</li><li><span class="sw g"></span> Homicide</li></ul>
+<div class="waffle" id="typeWaffle" role="img" aria-label="100 squares representing 2024 gun deaths: 62 suicides, 35 homicides, 3 other"></div>
+<div class="legend" id="typeLegend"></div>
+<h3 class="sub-h">Gun deaths per 100,000 people, 1968–2024</h3>
+<ul class="mixkey"><li><span class="sw c"></span> Suicide</li><li><span class="sw v"></span> Homicide</li></ul>
 <div class="line" id="trendLine" role="img" aria-label="Gun suicide rate per 100,000: 6.3 in 1968, 7.7 in 1977, 5.9 in 2000, 7.6 in 2024. Gun homicide rate: 5.2 in 1968, 7.2 in 1974, 3.5 in 2014, 6.7 in 2021, 4.7 in 2024."></div>
 <p class="note">Age-adjusted; 1968–78 include explosives. CDC data via Pew<sup><a href="#s3">3</a></sup>.</p>
 </div>
@@ -375,7 +366,7 @@
 <span><svg class="mark2" width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 18h84a10 10 0 0 1 10 10v50a10 10 0 0 1-10 10H50l-20 18V88H18A10 10 0 0 1 8 78V28a10 10 0 0 1 10-10z"></path><rect class="lo" x="30" y="58" width="14" height="18"></rect><rect class="lo" x="53" y="46" width="14" height="30"></rect><rect class="hi" x="76" y="32" width="14" height="44"></rect></svg>Real vs. Rhetoric · Every figure linked to its source · Corrections welcome</span>
 <nav aria-label="Footer"><a href="../../method/">Method</a><a href="../../about/">About</a><a href="https://github.com/dbrown0330z/realvsrhetoric/issues/new">Report an error</a></nav>
 </div></footer>
-<script src="../../assets/charts.js?v=20261206g"></script>
+<script src="../../assets/charts.js?v=20261206h"></script>
 <script>
 {
 const C=v=>`var(--${v})`;
@@ -412,7 +403,7 @@ GA.waffle("typeWaffle","typeLegend",[
   {label:"Other",pct:3,squares:3,color:C("grey")}]);
 GA.line("trendLine",[
   {label:"Suicide",tone:"c",pts:[[1968,6.3],[1974,7.3],[1977,7.7],[1980,7.0],[1993,7.4],[2000,5.9],[2010,6.1],[2014,6.4],[2021,7.5],[2024,7.6]],show:[9]},
-  {label:"Homicide",tone:"g",pts:[[1968,5.2],[1974,7.2],[1977,5.9],[1980,6.6],[1993,6.8],[2000,3.8],[2010,3.6],[2014,3.5],[2021,6.7],[2024,4.7]],show:[9]}],
+  {label:"Homicide",tone:"v",pts:[[1968,5.2],[1974,7.2],[1977,5.9],[1980,6.6],[1993,6.8],[2000,3.8],[2010,3.6],[2014,3.5],[2021,6.7],[2024,4.7]],show:[9]}],
   {xmin:1968,xmax:2024,ymin:0,ymax:8,xticks:[1968,1993,2024]});
 GA.diverge("ruralDv",[
   {label:"All gun deaths",value:37},
