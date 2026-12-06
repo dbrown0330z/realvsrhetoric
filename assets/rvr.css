@@ -547,3 +547,6 @@ html:has(.subnav){scroll-padding-top:64px}
 @media(max-width:520px){.dots.ws .dot{grid-template-columns:2.6em minmax(0,1fr) 0}}
 .sw.star{background:var(--teal);border-radius:0;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 .sw.ring{background:transparent;border:2px solid var(--ink);border-radius:50%;box-sizing:border-box}
+/* Definitions list: short glossary of terms or acronyms under a paragraph */
+.defs{list-style:none;padding:0;margin:6px 0 12px;display:grid;gap:4px;font-size:15px}
+.defs b{color:var(--ink)}
