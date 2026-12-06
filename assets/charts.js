@@ -174,6 +174,20 @@
     el(target).innerHTML=`<div class="sh-plot"><b class="sh-zero" style="top:${zero}%"></b>${blocks}${lines}</div><div class="sh-x">${labels}</div>`;
   }
 
+  /* ---- Paired bars ("butterfly"): one row per item, a left measure growing left and a right measure growing right,
+     each on its own scale, with the label in the middle. Use to set two measures side by side (e.g. guns vs. deaths).
+     rows: {label, l, r, hi (bold row), lt, rt (text overrides), tone ("g" to grey out the right bar)}
+     opts: {left, right (captions), lmax, rmax, lfmt, rfmt} ---- */
+  function pair(target,rows,opts={}){
+    const lmax=opts.lmax??Math.max(...rows.map(r=>r.l)), rmax=opts.rmax??Math.max(...rows.map(r=>r.r));
+    const lf=opts.lfmt??(v=>v.toLocaleString()), rf=opts.rfmt??(v=>v.toLocaleString());
+    const w=(v,m)=>Math.max(Math.min(v/m*100,100),.6);
+    const head=(opts.left||opts.right)?`<div class="pr pr-head"><em>${esc(opts.left||"")} ←</em><span></span><em>→ ${esc(opts.right||"")}</em></div>`:"";
+    el(target).innerHTML=head+rows.map(r=>
+      `<div class="pr${r.hi?" hi":""}"><div class="pt l"><b>${esc(r.lt??lf(r.l))}</b><div class="pk"><i class="a" style="width:${w(r.l,lmax)}%"></i></div></div><span>${esc(r.label)}</span><div class="pt r"><div class="pk"><i class="${r.tone||"c"}" style="width:${w(r.r,rmax)}%"></i></div><b>${esc(r.rt??rf(r.r))}</b></div></div>`
+    ).join("");
+  }
+
   /* ---- Carousel: a horizontal scroll-snap track of slides that advances on its own.
      Pauses on hover, focus, touch or a hidden tab; no auto-advance with prefers-reduced-motion. Dots jump to a slide.
      markup: .carousel#id > .car-track > .slide…, plus an empty .car-dots ---- */
@@ -234,7 +248,7 @@
     update();
   }
 
-  window.GA={bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,shares,carousel,themeToggle,filters,subnav,esc};
+  window.GA={pair,bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,shares,carousel,themeToggle,filters,subnav,esc};
   const init=()=>{themeToggle();filters();subnav()};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
