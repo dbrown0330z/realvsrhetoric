@@ -56,7 +56,11 @@ img{max-width:100%}
 .band{padding:clamp(26px,3.6vw,48px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .alt{background:var(--paper)}
-.note{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);max-width:none}
+/* Explanatory points: body text as short scannable bullets, one fact per line */
+ul.pts{max-width:66ch;margin:.4em 0 .9em;padding-left:1.15em}
+ul.pts li{margin:.35em 0;padding-left:.15em}
+ul.pts li::marker{color:var(--teal)}
 .scroll{overflow-x:auto}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:start}
 @media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}

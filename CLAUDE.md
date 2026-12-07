@@ -28,7 +28,7 @@ A static website of data-driven explainers on contested topics. Each page checks
 7. Compare groups of different sizes with **rates** (per person, per 100,000, share of group), never raw counts.
 8. On contested questions, show both sides' strongest case (`.two` cards) and don't give a verdict of your own beyond what the evidence supports.
    **Bottom line** (`section.band.bottomline#bottom-line`, after the scorecard, linked in the `.subnav`): a one-sentence overall read as the `h2`, a short `.lede` tying the findings together, then three `.bl-grid` columns: *What the data settles*, *Still contested*, *Where it comes down to values*. Footnote every figure. Write the values column as paired framings each side holds (e.g. "rule of law vs. compassion"), never as the site's own view. If the evidence doesn't point to a bottom line, say so.
-9. Keep text tight: 1–2 short paragraphs per section, headings that state the point.
+9. Keep text tight and scannable: headings that state the point, then explanatory text as bullets (`<ul class="pts">`, one fact per bullet, each bullet with its own footnote), not blocks of prose. Keep a `<p>` only for a single framing sentence; the `.lede`, the rhetoric cards and the bottom-line `.lede` stay prose. Chart notes, source lines and other footnote-style text use `p.note`, which runs the full width of its column (no `ch` limit), so long notes don't stack up or leave one-word widows.
 10. Must work at 360px wide and in both light and dark mode. Check both before finishing.
 11. Add the new topic to `index.html` (an `.ftopic` card with its verdict `.mix`, a carousel `.slide` with 4 of its claims, and the stats), `topics/index.html` and `claims/index.html` (its scorecard rows with footnotes).
 

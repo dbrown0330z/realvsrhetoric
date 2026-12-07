@@ -27,6 +27,12 @@ Group the sections into 3–5 parts (for example: who/what, money, safety, choic
 - Add the topic to the site pages: a card at the top of the `.topics` grid and updated stats and latest-topic claims panel in `index.html`, a feature block in `topics/index.html`, and its scorecard rows (with verdict chips and footnotes) in `claims/index.html`.
 - Footnote every figure (KPIs, text, chart notes, tables, scorecard) with `<sup><a href="#sN">N</a></sup>`, numbered by first appearance, and end each source with a `<span class="lean">` tag (CLAUDE.md rule 6). The MLB page is the reference.
 
+## House style (details in CLAUDE.md)
+- Verdicts: one five-step scale, `verdict t|mt|dep|mn|nt` = True / Mostly true / Depends / Mostly not true / Not true. No other labels; nuance goes in the Why cell. Depends only for real splits.
+- Claims: word them the way people actually say them. The scorecard holds every claim (6–10) in part order; the 4–6 rhetoric cards are its most-heard claims, one per part where possible, from both sides, with the exact same wording and verdict.
+- Text: explanatory text as `ul.pts` bullets, one fact and one footnote per bullet; `p.note` for chart notes and source lines, full column width.
+- Long lists of places (states, countries) go in a full-width "View as a list" (`details.listview`, `table.sortable`), sorted by the page's main measure, with a peer filter where comparing like with like matters.
+
 ## 5. Check
 - Every number on the page has a footnote, and every source has a lean tag.
 - Run `python3 -m http.server 8000` and check the page at about 360px and full width, in light and dark mode (use the toggle).
