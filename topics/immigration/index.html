@@ -264,11 +264,11 @@
 <h3>If ICE held 100 people</h3>
 <div class="stackbar" id="iceBar" role="img" aria-label="Of 100 people held: about 71 with no criminal conviction, 29 with a conviction"></div>
 <p class="note">ICE detention data via TRAC, July 2026<sup><a href="#s29">29</a></sup>.</p>
-<h3 class="mt">Of those with a record, what it was for</h3>
-<p class="note">Per 100 ICE arrestees with a criminal record, January 2025 to January 2026, by most serious offense</p>
-<ul class="mixkey"><li><span class="sw c"></span> Violent offense</li><li><span class="sw g"></span> Other offense</li></ul>
-<div class="bars" id="iceOffenses" role="img" aria-label="Per 100 ICE arrestees with a record: 49.9 immigration and other offenses; 18.2 assault; 12.7 drunk driving; 9.6 drugs; 2.6 weapons; 2.3 sexual assault; 2.1 burglary; 1.1 robbery; 0.9 homicide; 0.5 kidnapping"></div>
-<p class="note">Internal DHS counts for about 393,000 arrests, reported by CBS News<sup><a href="#s32">32</a></sup>; shares are our calculation across the offense categories (arson, under 0.2, not shown). Records include pending charges as well as convictions, and these are arrests rather than people held, so they show the mix of offenses, not an exact split of the 29 above. About 39 in 100 of all arrestees had no criminal record.</p>
+<h3 class="mt">What criminal records were for</h3>
+<p class="note">Mix of offenses among ICE arrestees with a record, per 100, January 2025 to January 2026, by most serious offense</p>
+<div class="stackbar" id="iceMix" role="img" aria-label="Of every 100 ICE arrestees with a record: 50 immigration and other offenses, 23 violent, 13 drunk driving, 10 drugs, 5 property and weapons"></div>
+<ul class="klist" id="iceMixKey"></ul>
+<p class="note">Internal DHS counts for about 393,000 arrests, reported by CBS News<sup><a href="#s32">32</a></sup>; groups and shares are our calculation. Violent: assault, sexual assault, robbery, homicide, kidnapping. This is a different dataset from the bar above: it counts arrests, not people held, and includes pending charges, so it shows the mix of offenses rather than splitting the 29. No published data breaks down the people held this way.</p>
 </div>
 </div>
 </section>
@@ -402,7 +402,7 @@
 <section class="band quiet" id="changes"><div class="wrap">
 <h2>What changed</h2>
 <ol class="changelog">
-<li><time datetime="2026-12-07">December 7, 2026</time><ul><li>ICE detention: the 100-square grid became a single bar, and a new chart breaks down ICE arrestees with a criminal record by most serious offense (DHS figures via CBS News). The Cato violent-conviction figure is now dated correctly (bookings from October to mid-November 2025, not FY2025).</li><li>Verdicts moved to the site's single five-step scale (True, Mostly true, Depends, Mostly not true, Not true), replacing labels such as Partly, Overstated and Contested. No figures changed; each claim's note explains the shading.</li><li>The claim cards at the top now use the same wording and verdicts as the scorecard.</li></ul></li>
+<li><time datetime="2026-12-07">December 7, 2026</time><ul><li>ICE detention: the 100-square grid became a single bar, and a new bar shows the mix of offenses among ICE arrestees with a criminal record (DHS figures via CBS News). The Cato violent-conviction figure is now dated correctly (bookings from October to mid-November 2025, not FY2025).</li><li>Verdicts moved to the site's single five-step scale (True, Mostly true, Depends, Mostly not true, Not true), replacing labels such as Partly, Overstated and Contested. No figures changed; each claim's note explains the shading.</li><li>The claim cards at the top now use the same wording and verdicts as the scorecard.</li></ul></li>
 </ol>
 <p class="note">First published December 6, 2026.</p>
 </div></section>
@@ -492,8 +492,12 @@ GA.bars("crimeCols",[["Violent felonies","under 50%",48],["Drug felonies","40%",
 GA.stack("iceBar",null,[
   {label:"No criminal conviction",value:70.6,color:C("teal"),text:"71 no conviction"},
   {label:"Has a conviction",value:29.4,color:C("amber"),text:"29 conviction"}],{inline:true});
-GA.bars("iceOffenses",[["Immigration and other offenses", 49.9, "g"], ["Assault", 18.2, "c"], ["Drunk driving", 12.7, "g"], ["Drugs", 9.6, "g"], ["Weapons", 2.6, "g"], ["Sexual assault", 2.3, "c"], ["Burglary", 2.1, "g"], ["Robbery", 1.1, "c"], ["Homicide", 0.9, "c"], ["Kidnapping", 0.5, "c"]]
-  .map(([l,v,t])=>({label:l,value:v,tone:t,text:v>=10?String(Math.round(v)):String(v)})),{max:60});
+GA.stack("iceMix","iceMixKey",[
+  {label:"Immigration and other offenses",value:50,color:C("grey"),text:"50"},
+  {label:"Violent",value:23,color:C("amber"),text:"23"},
+  {label:"Drunk driving",value:13,color:"color-mix(in srgb, var(--amber) 55%, var(--paper))",text:"13"},
+  {label:"Drugs",value:10,color:"color-mix(in srgb, var(--amber) 35%, var(--paper))",text:"10"},
+  {label:"Property and weapons",value:5,color:"color-mix(in srgb, var(--amber) 20%, var(--paper))",text:"5"}],{inline:6});
 GA.diverge("opinionDiverge",[
   {label:"Citizenship if brought as children",value:63,text:"81–18"},
   {label:"Immigration is good for the U.S.",value:52,text:"73–21"},
