@@ -657,3 +657,4 @@ table.sortable th button{all:unset;cursor:pointer;display:inline-flex;gap:4px;al
 table.sortable th button::after{content:"↕";opacity:.4;font-size:11px}
 table.sortable th[aria-sort=descending] button::after{content:"↓";opacity:1}
 table.sortable th[aria-sort=ascending] button::after{content:"↑";opacity:1}
+.wrap.grid2 + .wrap{margin-top:32px}
