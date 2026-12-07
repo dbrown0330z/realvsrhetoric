@@ -670,12 +670,10 @@ table.sortable th button::after{content:"↕";opacity:.4;font-size:11px}
 table.sortable th[aria-sort=descending] button::after{content:"↓";opacity:1}
 table.sortable th[aria-sort=ascending] button::after{content:"↑";opacity:1}
 .wrap.grid2 + .wrap{margin-top:32px}
-.world-stack{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start;margin-top:38px}
-.world-stack .gmap.mini{margin:0;max-width:none}
-.world-stack .waffle{max-width:none;gap:3px;margin:0}
-.world-stack .legend{margin:12px 0 0}
+.world-stack{margin-top:38px}
+.world-stack .gmap.mini{margin:0 0 18px;max-width:none}
+.world-stack h4{margin:0;font-size:14px}
 @media(max-width:760px){.world-stack{margin-top:24px}}
-@media(max-width:520px){.world-stack{grid-template-columns:1fr;gap:16px}.world-stack .gmap.mini,.world-stack .waffle,.world-stack .legend{max-width:260px}}
 .ring-key{border-collapse:collapse;font-size:14px;flex:1}
 .ring-key th{font-size:12px;font-weight:600;color:var(--mute);text-align:left;padding:0 10px 6px 0;border-bottom:1px solid var(--rule)}
 .ring-key td{padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
