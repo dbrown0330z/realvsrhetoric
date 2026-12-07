@@ -266,6 +266,10 @@
         const b=e.target.closest("button");if(!b)return;
         bar.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
         const v=b.dataset.v;let shown=0,grp=null,grpCount=0;
+        if(table.tagName!=="TABLE"){ /* any list: filter children by space-separated data-tags */
+          table.querySelectorAll("[data-tags]").forEach(it=>{const on=v==="all"||it.dataset.tags.split(" ").includes(v);it.hidden=!on;if(on)shown++});
+          const out=document.querySelector(`[data-count="${bar.dataset.filter}"]`);if(out)out.textContent=shown;return;
+        }
         const close=()=>{if(grp)grp.hidden=grpCount===0};
         table.querySelectorAll("tbody tr").forEach(tr=>{
           if(tr.classList.contains("grp")){close();grp=tr;grpCount=0;return}

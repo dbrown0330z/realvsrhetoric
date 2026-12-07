@@ -34,6 +34,7 @@ A static website of data-driven explainers on contested topics. Each page checks
 
 ## Dates and updates
 
+- Every topic has one tag (`US Policy` or `Sports` for now; add new ones as needed): the hero `.pagemeta` eyebrow, the home `.ftopic` kicker, and on `topics/index.html` a `.ttag` in the eyebrow plus `data-tags="us-policy"` on its `<article>`. Add a pill to the Topics filter bar when a new tag appears.
 - Topic heroes carry a `.pagemeta` row: eyebrow, **Published** full date (`<time datetime="2026-12-06">December 6, 2026</time>`, never changes) and the `.share-slot`. Listings use the same full date (`index.html` `.ftopic` kicker, `topics/index.html` eyebrow, home "last updated" stat).
 - When a released page changes a figure, chart, verdict or claim: add `<span class="upd-tag">Updated</span>` with the new date and a "What changed" link (`#changes`) to the hero `.pagemeta`, put the same Updated tag and date wherever the topic is listed, and add a dated entry at the top of `section#changes` (just above Sources; see the template). Typo fixes don't count.
 

@@ -7,7 +7,7 @@
 <meta name="description" content="Every Real vs. Rhetoric explainer: contested topics broken down by the numbers.">
 <script>try{const t=localStorage.getItem("ga-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/rvr.css?v=20261207c">
+<link rel="stylesheet" href="../assets/rvr.css?v=20261207d">
 </head>
 <body>
 <header class="site">
@@ -18,9 +18,11 @@
 <main>
 <section class="band pagehead"><div class="wrap"><p class="eyebrow">Topics</p><h1>Contested topics, broken down by the numbers</h1><p class="lede">Each topic is a long-form explainer: the claims people hear most, the data behind them, the questions where reasonable people still differ, and a scorecard at the end.</p></div></section>
 <section class="band"><div class="wrap">
-<article class="panel feature">
+<div class="pills" role="group" aria-label="Filter topics by tag" data-filter="topicList"><button type="button" data-v="all" aria-pressed="true">All topics</button><button type="button" data-v="us-policy" aria-pressed="false">US Policy</button><button type="button" data-v="sports" aria-pressed="false">Sports</button></div>
+<div class="topic-list" id="topicList">
+<article class="panel feature" data-tags="us-policy">
 <div>
-<p class="eyebrow">Guns · December 6, 2026</p>
+<p class="eyebrow"><span class="ttag">US Policy</span> Guns · December 6, 2026</p>
 <h2><a href="../topics/gun-control/" style="color:inherit;text-decoration:none">Guns in America: more guns than people, and most gun deaths are suicides</a></h2>
 <p>Ownership and deaths vs. the world, rural vs. urban, the Second Amendment, why people own guns, and what removing them would take.</p>
 <h3 style="margin-top:18px">How its 8 claims scored</h3>
@@ -30,17 +32,17 @@
 </div>
 <div><h3>What's inside</h3>
 <ol class="toc">
-<li><b>1</b><div><b>America vs. the world</b><span>Guns per person and gun deaths compared with other countries</span></div></li>
-<li><b>2</b><div><b>Who dies, and where</b><span>Suicide vs. homicide, the trend, rural vs. urban and the states</span></div></li>
-<li><b>3</b><div><b>The right</b><span>Where the Second Amendment came from and how courts read it</span></div></li>
-<li><b>4</b><div><b>The need</b><span>Why people own guns and how often they're used in defense</span></div></li>
-<li><b>5</b><div><b>If guns were removed</b><span>What it would take, and what Australia and New Zealand saw</span></div></li>
+<li><b>1</b><div><b>How big</b><span>Guns and gun deaths vs. other countries, and who owns them</span></div></li>
+<li><b>2</b><div><b>Who dies</b><span>Suicide vs. homicide, rural vs. urban, the states, and fear vs. risk</span></div></li>
+<li><b>3</b><div><b>The guns</b><span>What Americans own, assault-style rifles and the 1994 ban</span></div></li>
+<li><b>4</b><div><b>Rights and reasons</b><span>The Second Amendment, protection, and the risk of a gun at home</span></div></li>
+<li><b>5</b><div><b>Choices</b><span>Where opinion stands, and what removing guns would take</span></div></li>
 </ol>
 <p class="note">Sources include CDC data via Pew, the Small Arms Survey, Gallup, court opinions and peer-reviewed studies, each labeled.</p></div>
 </article>
-<article class="panel feature" style="margin-top:24px">
+<article class="panel feature" data-tags="sports">
 <div>
-<p class="eyebrow">MLB salary cap · December 6, 2026</p>
+<p class="eyebrow"><span class="ttag">Sports</span> MLB salary cap · December 6, 2026</p>
 <h2><a href="../topics/mlb-salary-cap/" style="color:inherit;text-decoration:none">A cap would close baseball's spending gap. Whether it would spread titles is less certain.</a></h2>
 <p>Payroll gaps, what money buys, what a cap and a floor would change, and the 2026 lockout.</p>
 <h3 style="margin-top:18px">How its 9 claims scored</h3>
@@ -56,9 +58,9 @@
 </ol>
 <p class="note">Sources include AP, Baseball America, Spotrac and Over The Cap, plus MLB and the players' union, each labeled.</p></div>
 </article>
-<article class="panel feature" style="margin-top:24px">
+<article class="panel feature" data-tags="us-policy">
 <div>
-<p class="eyebrow">Immigration · December 6, 2026</p>
+<p class="eyebrow"><span class="ttag">US Policy</span> Immigration · December 6, 2026</p>
 <h2><a href="../topics/immigration/" style="color:inherit;text-decoration:none">U.S. immigration: smaller, more legal and more tangled than the slogans</a></h2>
 <p>Border numbers, who's here and why, benefits, taxes, crime, jobs, mass deportation and reform.</p>
 <h3 style="margin-top:18px">How its 9 claims scored</h3>
@@ -75,6 +77,7 @@
 </ol>
 <p class="note">Sources include CBO, Census, Pew and the National Academies, plus groups that favor more and less immigration, each labeled.</p></div>
 </article>
+</div>
 <h2 style="margin-top:40px">Coming up</h2>
 <div class="topics">
 <a class="topic soon" href="https://github.com/dbrown0330z/realvsrhetoric/issues/new"><span class="kicker">In progress</span><h3>More topics on the way</h3><p>New explainers are added as the research is finished and checked.</p></a>
@@ -86,6 +89,6 @@
 <span><svg class="mark2" width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 18h84a10 10 0 0 1 10 10v50a10 10 0 0 1-10 10H50l-20 18V88H18A10 10 0 0 1 8 78V28a10 10 0 0 1 10-10z"></path><rect class="lo" x="30" y="58" width="14" height="18"></rect><rect class="lo" x="53" y="46" width="14" height="30"></rect><rect class="hi" x="76" y="32" width="14" height="44"></rect></svg>Real vs. Rhetoric · Every figure linked to its source · Corrections welcome</span>
 <nav aria-label="Footer"><a href="../method/">Method</a><a href="../about/">About</a><a href="https://github.com/dbrown0330z/realvsrhetoric/issues/new">Report an error</a></nav>
 </div></footer>
-<script src="../assets/charts.js?v=20261207c"></script>
+<script src="../assets/charts.js?v=20261207d"></script>
 </body>
 </html>
