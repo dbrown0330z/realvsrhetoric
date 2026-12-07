@@ -8,7 +8,7 @@
 <!-- Apply saved theme before paint (prevents a flash of the wrong mode) -->
 <script>try{const t=localStorage.getItem("ga-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/rvr.css?v=20261207n">
+<link rel="stylesheet" href="../../assets/rvr.css?v=20261207q">
 </head>
 <body>
 
@@ -73,14 +73,14 @@
 <div>
 <p class="eyebrow">Around the world</p>
 <h2>Nearly half the world's civilian guns are in American hands</h2>
-<p class="lede">Each square is 1% of the 857 million guns civilians held worldwide in 2017. The U.S. holds about 46 of them: 393 million guns, or 120 per 100 people, more than twice any other country<sup><a href="#s1">1</a></sup>.</p>
+<p class="lede">Civilians held 857 million guns worldwide in 2017. The U.S. held about 46% of them: 393 million guns, or 120 per 100 people, more than twice any other country<sup><a href="#s1">1</a></sup>.</p>
 <p>Deaths follow: the U.S. gun homicide rate is about 19 times France's and 77 times Germany's<sup><a href="#s5">5</a></sup>, and the U.S. ranks 16th of 204 countries for all gun deaths<sup><a href="#s6">6</a></sup>.</p>
 <p class="note">Share is our calculation: 393.3 million ÷ 857 million<sup><a href="#s1">1</a></sup>. No global count has been published since.</p>
 </div>
 <div class="world-stack">
 <div class="gmap mini" id="worldMini" aria-hidden="true"></div>
-<div class="waffle" id="worldWaffle" role="img" aria-label="100 squares representing the world's civilian guns: about 46 in the United States, 54 in the rest of the world"></div>
-<div class="legend" id="worldLegend"></div>
+<h4>Share of the world's civilian guns, 2017</h4>
+<div class="stackbar" id="worldBar" role="img" aria-label="Of the world's civilian guns: about 46% in the United States, 54% in the rest of the world"></div>
 </div>
 </div>
 <details class="listview">
@@ -714,8 +714,8 @@
 <span><svg class="mark2" width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 18h84a10 10 0 0 1 10 10v50a10 10 0 0 1-10 10H50l-20 18V88H18A10 10 0 0 1 8 78V28a10 10 0 0 1 10-10z"></path><rect class="lo" x="30" y="58" width="14" height="18"></rect><rect class="lo" x="53" y="46" width="14" height="30"></rect><rect class="hi" x="76" y="32" width="14" height="44"></rect></svg>Real vs. Rhetoric · Every figure linked to its source · Corrections welcome</span>
 <nav aria-label="Footer"><a href="../../method/">Method</a><a href="../../about/">About</a><a href="https://github.com/dbrown0330z/realvsrhetoric/issues/new">Report an error</a></nav>
 </div></footer>
-<script src="../../assets/maps.js?v=20261207n"></script>
-<script src="../../assets/charts.js?v=20261207n"></script>
+<script src="../../assets/maps.js?v=20261207q"></script>
+<script src="../../assets/charts.js?v=20261207q"></script>
 <script>
 {
 const C=v=>`var(--${v})`;
@@ -807,9 +807,9 @@ GA.line("partyLine",[
   {label:"Stricter",tone:"c",pts:[[1990,78],[1991,68],[1993,70],[1995,62],[1999,66],[2000,61],[2001,53],[2002,51],[2003,55],[2004,54],[2005,57],[2006,56],[2007,51],[2008,49],[2009,44],[2010,44],[2011,43],[2012.2,58],[2013,49],[2014,47],[2015,55],[2016,55],[2017,60],[2017.5,67],[2018,61],[2019,64],[2020,57],[2021,52],[2021.7,66],[2022,57],[2023,56],[2024,56],[2025,60],[2026,56]],show:[0,16,23,33],labels:["78%","43%","67%","56%"]}],
   {xmin:1990,xmax:2026,ymin:0,ymax:100,xticks:[1990,2026]});
 GA.map("worldMini","world",{"United States of America":1},{base:C("grey"),buckets:[{max:2,color:C("amber")}]});
-GA.waffle("worldWaffle","worldLegend",[
-  {label:"United States",pct:46,squares:46,color:C("amber")},
-  {label:"Rest of the world",pct:54,squares:54,color:C("grey")}]);
+GA.stack("worldBar",null,[
+  {label:"United States",value:46,color:C("amber"),unit:"%",text:"United States ~46%"},
+  {label:"Rest of the world",value:54,color:C("grey"),unit:"%",text:"Rest of the world ~54%"}],{inline:true});
 GA.map("usMap","us",{"New Jersey":8.9,"Massachusetts":9.0,"Hawaii":9.1,"California":16.3,"New York":14.5,"Connecticut":18.8,"Maryland":16.7,"Rhode Island":13.9,"Illinois":22.6,"Washington":32.1,"Virginia":35.3,"Delaware":38.7,"Colorado":37.9,"Nevada":32.9,"Oregon":41.4,"Pennsylvania":40.2,"Minnesota":39.1,"Michigan":38.9,"New Mexico":35.9,"Florida":28.8,"North Carolina":37.1,"Wisconsin":47.1,"Nebraska":39.2,"Vermont":50.3,"Texas":35.5,"Ohio":41.9,"Georgia":37.7,"Arizona":36.0,"Indiana":42.4,"South Carolina":45.0,"Utah":39.7,"New Hampshire":46.3,"Tennessee":46.9,"Iowa":38.5,"Maine":47.7,"Kansas":42.3,"Alabama":52.8,"Louisiana":52.3,"Kentucky":52.5,"Missouri":52.8,"Mississippi":54.1,"Oklahoma":54.9,"Arkansas":51.8,"Idaho":57.8,"West Virginia":60.0,"South Dakota":55.0,"North Dakota":53.3,"Alaska":57.2,"Montana":65.0,"Wyoming":60.7},{legend:"usKey",unit:"%",buckets:[
   {max:20,color:"color-mix(in srgb, var(--amber) 15%, var(--paper))",label:"Under 20%"},
   {max:35,color:"color-mix(in srgb, var(--amber) 40%, var(--paper))",label:"20–35%"},
