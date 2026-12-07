@@ -41,6 +41,45 @@
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>document.querySelectorAll(".theme-toggle").forEach(paint));
   }
 
+  /* ---- Share menu: auto-added before the theme toggle on every page. Copy link, email (opens the reader's own mail app), and the device share sheet where supported ---- */
+  function share(){
+    const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+    document.querySelectorAll(".theme-toggle").forEach(tog=>{
+      if(tog.previousElementSibling&&tog.previousElementSibling.classList.contains("share"))return;
+      const url=location.origin+location.pathname, title=document.title;
+      const desc=(document.querySelector('meta[name="description"]')||{}).content||"";
+      const body=(desc?desc+"\n\n":"")+url+"\n\nFrom Real vs. Rhetoric: data on divisive topics, every figure footnoted.";
+      const mail="mailto:?subject="+encodeURIComponent(title)+"&body="+encodeURIComponent(body);
+      const wrap=document.createElement("div");wrap.className="share";
+      wrap.innerHTML='<button class="share-btn" type="button" aria-haspopup="true" aria-expanded="false">'+icon+'<span class="lbl">Share</span></button>'+
+        '<div class="share-menu" role="menu" hidden>'+
+        '<button type="button" role="menuitem" data-act="copy">Copy link</button>'+
+        '<a role="menuitem" href="'+esc(mail)+'">Send by email</a>'+
+        (navigator.share?'<button type="button" role="menuitem" data-act="native">More options…</button>':"")+
+        '</div>';
+      tog.before(wrap);
+      const btn=wrap.querySelector(".share-btn"), menu=wrap.querySelector(".share-menu");
+      btn.setAttribute("aria-label","Share this page");
+      const open=v=>{menu.hidden=!v;btn.setAttribute("aria-expanded",v)};
+      btn.addEventListener("click",e=>{e.stopPropagation();open(menu.hidden)});
+      document.addEventListener("click",e=>{if(!wrap.contains(e.target))open(false)});
+      wrap.addEventListener("keydown",e=>{if(e.key==="Escape"){open(false);btn.focus()}});
+      menu.addEventListener("click",async e=>{
+        const t=e.target.closest("[data-act]");if(!t)return;
+        if(t.dataset.act==="copy"){
+          let ok=false;
+          try{await navigator.clipboard.writeText(url);ok=true}catch(err){
+            const ta=document.createElement("textarea");ta.value=url;document.body.append(ta);ta.select();
+            try{ok=document.execCommand("copy")}catch(e2){}ta.remove();}
+          t.textContent=ok?"Link copied ✓":url;
+          setTimeout(()=>{t.textContent="Copy link";open(false)},1600);
+        }else if(t.dataset.act==="native"){
+          open(false);try{await navigator.share({title,text:desc,url})}catch(err){}
+        }
+      });
+    });
+  }
+
   /* ---- Horizontal bars on one scale.
      rows: {label, value, tone ("a"|"c"|""), text, marks:[{value, tone ("o"|"v"|…), label}] dots on the same scale, e.g. subgroup values}  opts: {max, fmt, lines:[{value, label}]} — lines draw dashed reference markers ---- */
   function bars(target,rows,opts={}){
@@ -257,7 +296,7 @@
     update();
   }
 
-  window.GA={pair,bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,shares,carousel,themeToggle,filters,subnav,esc};
-  const init=()=>{themeToggle();filters();subnav()};
+  window.GA={pair,bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,shares,carousel,themeToggle,share,filters,subnav,esc};
+  const init=()=>{share();themeToggle();filters();subnav()};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
