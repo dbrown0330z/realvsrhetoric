@@ -679,3 +679,4 @@ table.sortable th[aria-sort=ascending] button::after{content:"↑";opacity:1}
 .ring-key td{padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
 .ring-key td+td,.ring-key th+th{text-align:right}
 .ring-key td .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+h3.mt{margin-top:32px}
