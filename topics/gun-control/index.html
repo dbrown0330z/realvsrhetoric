@@ -8,7 +8,7 @@
 <!-- Apply saved theme before paint (prevents a flash of the wrong mode) -->
 <script>try{const t=localStorage.getItem("ga-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/rvr.css?v=20261207m">
+<link rel="stylesheet" href="../../assets/rvr.css?v=20261207n">
 </head>
 <body>
 
@@ -76,9 +76,9 @@
 <p class="lede">Each square is 1% of the 857 million guns civilians held worldwide in 2017. The U.S. holds about 46 of them: 393 million guns, or 120 per 100 people, more than twice any other country<sup><a href="#s1">1</a></sup>.</p>
 <p>Deaths follow: the U.S. gun homicide rate is about 19 times France's and 77 times Germany's<sup><a href="#s5">5</a></sup>, and the U.S. ranks 16th of 204 countries for all gun deaths<sup><a href="#s6">6</a></sup>.</p>
 <p class="note">Share is our calculation: 393.3 million ÷ 857 million<sup><a href="#s1">1</a></sup>. No global count has been published since.</p>
-<div class="gmap mini left" id="worldMini" aria-hidden="true"></div>
 </div>
-<div>
+<div class="world-stack">
+<div class="gmap mini" id="worldMini" aria-hidden="true"></div>
 <div class="waffle" id="worldWaffle" role="img" aria-label="100 squares representing the world's civilian guns: about 46 in the United States, 54 in the rest of the world"></div>
 <div class="legend" id="worldLegend"></div>
 </div>
@@ -261,13 +261,18 @@
 <div>
 <h3>2 in 100 adults own 39 in 100 guns</h3>
 <div class="tm-stack">
-<h4>People: 100 U.S. adults</h4>
-<ul class="klist"><li><span class="sw" style="background:var(--rule)"></span><span>No gun</span></li><li><span class="sw" style="background:color-mix(in srgb, var(--amber) 40%, var(--paper))"></span><span>Own 1–2 guns</span></li><li><span class="sw" style="background:color-mix(in srgb, var(--amber) 70%, var(--paper))"></span><span>Own 3–9</span></li><li><span class="sw" style="background:var(--amber)"></span><span>Own 10+</span></li></ul>
-<div class="treemap" id="tmPeople" role="img" aria-label="Of 100 adults: 78 own no gun, about 11 own 1 or 2, about 10 own 3 to 9, about 2 own 10 or more"></div>
-<h4>Guns: who holds the 100 guns</h4>
+<h4>People: out of every 100 U.S. adults</h4>
+<div class="stackbar" id="ownBar" role="img" aria-label="Of 100 adults: 78 own no gun, about 11 own 1 or 2, about 10 own 3 to 9, about 2 own 10 or more"></div>
+<h4>Guns: out of every 100 U.S. guns</h4>
 <div class="ring-row">
 <div class="ring" id="dnGuns" role="img" aria-label="Of 100 guns: 14 belong to owners of 1 or 2, 47 to owners of 3 to 9, 39 to owners of 10 or more"></div>
-<ul class="klist"><li><span class="sw" style="background:color-mix(in srgb, var(--teal) 30%, var(--paper))"></span><span>14 guns: the 11 adults who own 1–2</span></li><li><span class="sw" style="background:color-mix(in srgb, var(--teal) 60%, var(--paper))"></span><span>47 guns: the 10 who own 3–9</span></li><li><span class="sw" style="background:var(--teal)"></span><span>39 guns: the 2 who own 10+</span></li></ul>
+<table class="ring-key">
+<thead><tr><th>Owners who have</th><th>Adults</th><th>Guns</th></tr></thead>
+<tbody>
+<tr><td>1–2 guns</td><td><span class="sw" style="background:color-mix(in srgb, var(--amber) 40%, var(--paper))"></span>11</td><td><span class="sw" style="background:color-mix(in srgb, var(--teal) 30%, var(--paper))"></span><b>14</b></td></tr>
+<tr><td>3–9 guns</td><td><span class="sw" style="background:color-mix(in srgb, var(--amber) 70%, var(--paper))"></span>10</td><td><span class="sw" style="background:color-mix(in srgb, var(--teal) 60%, var(--paper))"></span><b>47</b></td></tr>
+<tr><td>10+ guns</td><td><span class="sw" style="background:var(--amber)"></span>2</td><td><span class="sw" style="background:var(--teal)"></span><b>39</b></td></tr>
+</tbody></table>
 </div>
 </div>
 <p class="note">2015 National Firearms Survey<sup><a href="#s13">13</a></sup>. Adult shares are our calculation: 22% of adults × each group's share of owners.</p>
@@ -709,8 +714,8 @@
 <span><svg class="mark2" width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 18h84a10 10 0 0 1 10 10v50a10 10 0 0 1-10 10H50l-20 18V88H18A10 10 0 0 1 8 78V28a10 10 0 0 1 10-10z"></path><rect class="lo" x="30" y="58" width="14" height="18"></rect><rect class="lo" x="53" y="46" width="14" height="30"></rect><rect class="hi" x="76" y="32" width="14" height="44"></rect></svg>Real vs. Rhetoric · Every figure linked to its source · Corrections welcome</span>
 <nav aria-label="Footer"><a href="../../method/">Method</a><a href="../../about/">About</a><a href="https://github.com/dbrown0330z/realvsrhetoric/issues/new">Report an error</a></nav>
 </div></footer>
-<script src="../../assets/maps.js?v=20261207m"></script>
-<script src="../../assets/charts.js?v=20261207m"></script>
+<script src="../../assets/maps.js?v=20261207n"></script>
+<script src="../../assets/charts.js?v=20261207n"></script>
 <script>
 {
 const C=v=>`var(--${v})`;
@@ -810,11 +815,11 @@ GA.map("usMap","us",{"New Jersey":8.9,"Massachusetts":9.0,"Hawaii":9.1,"Californ
   {max:35,color:"color-mix(in srgb, var(--amber) 40%, var(--paper))",label:"20–35%"},
   {max:50,color:"color-mix(in srgb, var(--amber) 70%, var(--paper))",label:"35–50%"},
   {max:100,color:"var(--amber)",label:"Over 50%"}]});
-GA.treemap("tmPeople",[
-  {label:"No gun",value:78,color:"var(--rule)",text:"78"},
-  {label:"1–2 guns",value:10.6,color:"color-mix(in srgb, var(--amber) 40%, var(--paper))",text:"11"},
-  {label:"3–9 guns",value:9.7,color:"color-mix(in srgb, var(--amber) 70%, var(--paper))",text:"10"},
-  {label:"10+ guns",value:1.8,color:C("amber"),text:"2"}],{aspect:3.2});
+GA.stack("ownBar",null,[
+  {label:"No gun",value:78,color:"var(--rule)",text:"78 own no gun"},
+  {label:"Own 1–2 guns",value:10.6,color:"color-mix(in srgb, var(--amber) 40%, var(--paper))",text:"11"},
+  {label:"Own 3–9",value:9.7,color:"color-mix(in srgb, var(--amber) 70%, var(--paper))",text:"10"},
+  {label:"Own 10+",value:1.8,color:C("amber"),text:"2"}],{inline:6});
 GA.donut("dnGuns",[
   {label:"Owners of 1–2 (11 adults)",value:14,color:"color-mix(in srgb, var(--teal) 30%, var(--paper))",text:"14"},
   {label:"Owners of 3–9 (10 adults)",value:47,color:"color-mix(in srgb, var(--teal) 60%, var(--paper))",text:"47"},
