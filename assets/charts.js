@@ -80,6 +80,35 @@
     });
   }
 
+  /* ---- Choropleth map from assets/maps.js (load it before charts.js on pages that use maps).
+     key: "world" | "us". values: {name: number} (names as in maps.js). opts: {buckets:[{max, color, label}], fmt, unit, legend: id, mark: {name: true} outlined, noData: label} ---- */
+  function map(target,key,values,opts={}){
+    const M=(window.GA_MAPS||{})[key];if(!M)return;
+    const b=opts.buckets||[], fmt=opts.fmt||(v=>v), pick=v=>b.find(x=>v<=x.max)||b[b.length-1];
+    const paths=Object.entries(M.d).map(([n,d])=>{
+      const v=values[n], has=v!=null, bk=has?pick(v):null;
+      return `<path d="${d}" style="fill:${has?bk.color:"var(--rule)"}" class="${opts.mark&&opts.mark[n]?"mk":""}"><title>${esc(n)}: ${has?esc(fmt(v))+(opts.unit||""):"no data"}</title></path>`;
+    }).join("");
+    el(target).innerHTML=`<svg viewBox="0 0 ${M.w} ${M.h}" role="presentation">${paths}</svg>`;
+    if(opts.legend)el(opts.legend).innerHTML=b.map(x=>`<li><span class="sw" style="background:${x.color}"></span>${esc(x.label)}</li>`).join("")+(opts.noData?`<li><span class="sw" style="background:var(--rule)"></span>${esc(opts.noData)}</li>`:"");
+  }
+
+  /* ---- Treemap: area = value. items: {label, value, color, text, sub}. Squarified into a box; labels show when the block is big enough ---- */
+  function treemap(target,items,opts={}){
+    const W=100,H=opts.aspect?100/opts.aspect:100, tot=items.reduce((a,i)=>a+i.value,0);
+    const list=items.filter(i=>i.value>0).map(i=>({...i,a:i.value/tot*W*H})).sort((x,y)=>y.a-x.a);
+    const out=[];let x=0,y=0,w=W,h=H,row=[];
+    const worst=(r,side)=>{const s=r.reduce((a,i)=>a+i.a,0),mx=Math.max(...r.map(i=>i.a)),mn=Math.min(...r.map(i=>i.a));return Math.max(side*side*mx/(s*s),(s*s)/(side*side*mn))};
+    const lay=r=>{const s=r.reduce((a,i)=>a+i.a,0);
+      if(w>=h){const cw=s/h;let cy=y;r.forEach(i=>{const ch=i.a/cw;out.push({...i,x,y:cy,w:cw,h:ch});cy+=ch});x+=cw;w-=cw}
+      else{const rh=s/w;let cx=x;r.forEach(i=>{const cw=i.a/rh;out.push({...i,x:cx,y,w:cw,h:rh});cx+=cw});y+=rh;h-=rh}};
+    list.forEach(i=>{const side=Math.min(w,h);if(!row.length||worst([...row,i],side)<=worst(row,side))row.push(i);else{lay(row);row=[i]}});
+    if(row.length)lay(row);
+    el(target).innerHTML=out.map(r=>{const hp=r.h/H*100,big=r.w>14&&hp>14,mid=!big&&r.w>4&&hp>6;
+      return `<div class="tm-cell${mid?" sm":""}" style="left:${r.x}%;top:${hp?r.y/H*100:0}%;width:${r.w}%;height:${hp}%;background:${r.color}" title="${esc(r.label)}: ${esc(r.text??r.value)}">${big?`<b>${esc(r.text??r.value)}</b><span>${esc(r.label)}</span>`:mid?`<b>${esc(r.text??r.value)}</b>`:""}</div>`}).join("");
+    el(target).style.aspectRatio=opts.aspect||1;
+  }
+
   /* ---- Horizontal bars on one scale.
      rows: {label, value, tone ("a"|"c"|""), text, marks:[{value, tone ("o"|"v"|…), label}] dots on the same scale, e.g. subgroup values}  opts: {max, fmt, lines:[{value, label}]} — lines draw dashed reference markers ---- */
   function bars(target,rows,opts={}){
@@ -300,7 +329,7 @@
     update();
   }
 
-  window.GA={pair,bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,shares,carousel,themeToggle,share,filters,subnav,esc};
+  window.GA={pair,bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,shares,carousel,themeToggle,share,filters,subnav,map,treemap,esc};
   const init=()=>{share();themeToggle();filters();subnav()};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();

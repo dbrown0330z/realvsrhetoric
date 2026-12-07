@@ -611,3 +611,17 @@ html:has(.subnav){scroll-padding-top:64px}
 .ttag{flex:none;display:inline-block;padding:2px 9px;border-radius:10px;border:1px solid currentColor;font-size:11px;letter-spacing:.08em;line-height:1.4}
 .topic-list{display:grid;gap:24px}
 .topic-list [hidden]{display:none}
+
+/* Maps (GA.map) and treemaps (GA.treemap) */
+.gmap svg{display:block;width:100%;height:auto}
+.gmap path{stroke:var(--bg);stroke-width:.6;vector-effect:non-scaling-stroke}
+.gmap path.mk{stroke:var(--ink);stroke-width:1.6}
+.gmap path:hover{opacity:.8}
+.treemap{position:relative;width:100%;border-radius:8px;overflow:hidden;background:var(--rule)}
+.tm-cell{position:absolute;box-sizing:border-box;border:2px solid var(--bg);padding:8px 10px;overflow:hidden;color:var(--ink);display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.25}
+.tm-cell b{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.tm-cell.sm{padding:4px 3px;align-items:center}
+.tm-cell.sm b{font-size:15px}
+.tm-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tm-pair h4{margin:0 0 6px;font-size:14px}
+@media (max-width:560px){.tm-pair{grid-template-columns:1fr}}
