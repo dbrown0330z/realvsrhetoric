@@ -8,7 +8,7 @@
 <!-- Apply saved theme before paint (prevents a flash of the wrong mode) -->
 <script>try{const t=localStorage.getItem("ga-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/rvr.css?v=20261207h">
+<link rel="stylesheet" href="../../assets/rvr.css?v=20261207i">
 </head>
 <body>
 
@@ -65,7 +65,7 @@
 <div><b>Those who oppose X say</b>Their core argument in one sentence.</div>
 </div>
 <div class="rh-grid">
-<div class="rh"><q>A big claim people actually make</q><span class="verdict part">Partly</span><p>One-line read, no figures.</p><a href="#part1">Checked in part 1 →</a></div>
+<div class="rh"><q>A big claim people actually make</q><span class="verdict mt">Mostly true</span><p>One-line read, no figures.</p><a href="#part1">Checked in part 1 →</a></div>
 </div>
 </div>
 </section>
@@ -127,14 +127,14 @@
 </div>
 </section>
 
-<!-- SCORECARD: always last before sources. Verdict chips: <span class="verdict sup|part|not|con">: sup = supported / true, part = partly, overstated or misleading, not = not supported / false, con = contested / depends -->
+<!-- SCORECARD: always last before sources. Verdict chips, one five-step scale on every page: <span class="verdict t|mt|dep|mn|nt"> = True / Mostly true / Depends / Mostly not true / Not true. Use Depends only for real splits (evidence points both ways, or it turns on what you count); the Why cell explains the shading. -->
 <section class="band" id="scorecard">
 <div class="wrap">
 <h2>Scorecard: what's real and what's rhetoric</h2>
 <div class="scroll"><table class="score">
 <thead><tr><th>Claim</th><th>Verdict</th><th>Why</th></tr></thead>
 <tbody>
-<tr><td>"A claim people actually make"</td><td><span class="verdict con">Mixed</span></td><td>One-line reason<sup><a href="#s1">1</a></sup></td></tr>
+<tr><td>"A claim people actually make"</td><td><span class="verdict dep">Depends</span></td><td>One-line reason<sup><a href="#s1">1</a></sup></td></tr>
 </tbody></table></div>
 </div>
 </section>
@@ -181,7 +181,7 @@
 <span><svg class="mark2" width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 18h84a10 10 0 0 1 10 10v50a10 10 0 0 1-10 10H50l-20 18V88H18A10 10 0 0 1 8 78V28a10 10 0 0 1 10-10z"></path><rect class="lo" x="30" y="58" width="14" height="18"></rect><rect class="lo" x="53" y="46" width="14" height="30"></rect><rect class="hi" x="76" y="32" width="14" height="44"></rect></svg>Real vs. Rhetoric · Every figure linked to its source · Corrections welcome</span>
 <nav aria-label="Footer"><a href="../../method/">Method</a><a href="../../about/">About</a><a href="https://github.com/dbrown0330z/realvsrhetoric/issues/new">Report an error</a></nav>
 </div></footer>
-<script src="../../assets/charts.js?v=20261207h"></script>
+<script src="../../assets/charts.js?v=20261207i"></script>
 <script>
 {
 const C=v=>`var(--${v})`;
