@@ -80,6 +80,62 @@
     });
   }
 
+  /* ---- Choropleth map from assets/maps.js (load it before charts.js on pages that use maps).
+     key: "world" | "us". values: {name: number} (names as in maps.js). opts: {buckets:[{max, color, label}], fmt, unit, legend: id, mark: {name: true} outlined, noData: label} ---- */
+  function map(target,key,values,opts={}){
+    const M=(window.GA_MAPS||{})[key];if(!M)return;
+    const b=opts.buckets||[], fmt=opts.fmt||(v=>v), pick=v=>b.find(x=>v<=x.max)||b[b.length-1];
+    const paths=Object.entries(M.d).map(([n,d])=>{
+      const v=values[n], has=v!=null, bk=has?pick(v):null;
+      return `<path d="${d}" style="fill:${has?bk.color:"var(--rule)"}" class="${opts.mark&&opts.mark[n]?"mk":""}"><title>${esc(n)}: ${has?esc(fmt(v))+(opts.unit||""):"no data"}</title></path>`;
+    }).join("");
+    el(target).innerHTML=`<svg viewBox="0 0 ${M.w} ${M.h}" role="presentation">${paths}</svg>`;
+    if(opts.legend)el(opts.legend).innerHTML=b.map(x=>`<li><span class="sw" style="background:${x.color}"></span>${esc(x.label)}</li>`).join("")+(opts.noData?`<li><span class="sw" style="background:var(--rule)"></span>${esc(opts.noData)}</li>`:"");
+  }
+
+  /* ---- Treemap: area = value. items: {label, value, color, text, sub}. Squarified into a box; labels show when the block is big enough ---- */
+  function treemap(target,items,opts={}){ /* opts: {aspect, slice: one row of columns in the given order instead of squarified} */
+    const W=100,H=opts.aspect?100/opts.aspect:100, tot=items.reduce((a,i)=>a+i.value,0);
+    const list=items.filter(i=>i.value>0).map(i=>({...i,a:i.value/tot*W*H})).sort((x,y)=>y.a-x.a);
+    const out=[];let x=0,y=0,w=W,h=H,row=[];
+    const worst=(r,side)=>{const s=r.reduce((a,i)=>a+i.a,0),mx=Math.max(...r.map(i=>i.a)),mn=Math.min(...r.map(i=>i.a));return Math.max(side*side*mx/(s*s),(s*s)/(side*side*mn))};
+    const lay=r=>{const s=r.reduce((a,i)=>a+i.a,0);
+      if(w>=h){const cw=s/h;let cy=y;r.forEach(i=>{const ch=i.a/cw;out.push({...i,x,y:cy,w:cw,h:ch});cy+=ch});x+=cw;w-=cw}
+      else{const rh=s/w;let cx=x;r.forEach(i=>{const cw=i.a/rh;out.push({...i,x:cx,y,w:cw,h:rh});cx+=cw});y+=rh;h-=rh}};
+    if(opts.slice){let cx=0;items.filter(i=>i.value>0).forEach(i=>{const cw=i.value/tot*W;out.push({...i,x:cx,y:0,w:cw,h:H});cx+=cw})}
+    else{list.forEach(i=>{const side=Math.min(w,h);if(!row.length||worst([...row,i],side)<=worst(row,side))row.push(i);else{lay(row);row=[i]}});
+    if(row.length)lay(row);}
+    el(target).innerHTML=out.map(r=>{const hp=r.h/H*100,big=r.w>16&&hp>14,mid=!big&&r.w>4&&hp>6;
+      return `<div class="tm-cell${mid?" sm":""}" style="left:${r.x}%;top:${hp?r.y/H*100:0}%;width:${r.w}%;height:${hp}%;background:${r.color}" title="${esc(r.label)}: ${esc(r.text??r.value)}">${big?`<b>${esc(r.text??r.value)}</b><span>${esc(r.label)}</span>`:mid?`<b>${esc(r.text??r.value)}</b>`:""}</div>`}).join("");
+    el(target).style.aspectRatio=opts.aspect||1;
+    return out.map(r=>({...r,y:r.y/H*100,h:r.h/H*100}));
+  }
+
+  /* ---- Zoom funnel joining a treemap's highlighted cells (items with zoom:true) to the chart below,
+     showing the second chart is a close-up of that slice. cells: GA.treemap()'s return value ---- */
+  function zoom(target,cells,label){
+    const z=cells.filter(c=>c.zoom);if(!z.length)return;
+    const x0=Math.min(...z.map(c=>c.x)),x1=Math.max(...z.map(c=>c.x+c.w));
+    el(target).innerHTML=`<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><polygon points="${x0},0 ${x1},0 100,10 0,10"/></svg>${label?`<span>${esc(label)}</span>`:""}`;
+  }
+
+  /* ---- Sortable tables: click a header of table.sortable to sort by that column (cells' data-sort, else text) ---- */
+  function sortable(){
+    document.querySelectorAll("table.sortable").forEach(t=>{
+      t.querySelectorAll("thead tr:first-child th").forEach((th,i)=>{
+        const b=document.createElement("button");b.type="button";b.innerHTML=th.innerHTML;th.innerHTML="";th.appendChild(b);
+        b.addEventListener("click",e=>{if(e.target.closest("a"))return;
+          const asc=th.getAttribute("aria-sort")==="descending";
+          t.querySelectorAll("thead th").forEach(x=>x.removeAttribute("aria-sort"));th.setAttribute("aria-sort",asc?"ascending":"descending");
+          const val=td=>{const v=td.dataset.sort??td.textContent.trim();return isNaN(parseFloat(v))?v:parseFloat(v)};
+          const body=t.tBodies[0],rows=[...body.rows];
+          rows.sort((a,c)=>{const x=val(a.cells[i]),y=val(c.cells[i]);const d=typeof x==="number"&&typeof y==="number"?x-y:String(x).localeCompare(String(y));return asc?d:-d});
+          rows.forEach(r=>body.appendChild(r));
+        });
+      });
+    });
+  }
+
   /* ---- Horizontal bars on one scale.
      rows: {label, value, tone ("a"|"c"|""), text, marks:[{value, tone ("o"|"v"|…), label}] dots on the same scale, e.g. subgroup values}  opts: {max, fmt, lines:[{value, label}]} — lines draw dashed reference markers ---- */
   function bars(target,rows,opts={}){
@@ -279,6 +335,7 @@
         const out=document.querySelector(`[data-count="${bar.dataset.filter}"]`);
         if(out)out.textContent=shown;
       });
+      const on=bar.querySelector('button[aria-pressed="true"]');if(on&&on.dataset.v!=="all")on.click();
     });
   }
 
@@ -300,7 +357,7 @@
     update();
   }
 
-  window.GA={pair,bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,shares,carousel,themeToggle,share,filters,subnav,esc};
-  const init=()=>{share();themeToggle();filters();subnav()};
+  window.GA={pair,bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,shares,carousel,themeToggle,share,filters,subnav,map,treemap,zoom,sortable,esc};
+  const init=()=>{share();themeToggle();filters();sortable();subnav()};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
