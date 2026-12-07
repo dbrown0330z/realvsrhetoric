@@ -111,6 +111,16 @@
     return out.map(r=>({...r,y:r.y/H*100,h:r.h/H*100}));
   }
 
+  /* ---- Donut (CSS .ring, in .ring-row beside a .klist): share of a whole. items: {label, value, color, text, on (text colour token, default ink)}.
+     opts: {center: big middle number, sub: line under it}. Segment numbers sit on the ring ---- */
+  function donut(target,items,opts={}){
+    const tot=items.reduce((a,i)=>a+i.value,0),R=40,SW=18;let acc=0;
+    const segs=items.map(i=>{const f=i.value/tot,a0=acc;acc+=f;const mid=(a0+f/2)*2*Math.PI-Math.PI/2;
+      return `<circle r="${R}" cx="50" cy="50" pathLength="100" stroke="${i.color}" stroke-width="${SW}" stroke-dasharray="${(f*100-.6).toFixed(2)} ${(100-f*100+.6).toFixed(2)}" stroke-dashoffset="${(-a0*100).toFixed(2)}" transform="rotate(-90 50 50)"><title>${esc(i.label)}: ${esc(i.text??i.value)}</title></circle>`+
+        (f>.06?`<text x="${(50+R*Math.cos(mid)).toFixed(2)}" y="${(50+R*Math.sin(mid)).toFixed(2)}" class="dn-n" style="fill:${i.on||"var(--ink)"}">${esc(i.text??i.value)}</text>`:"")}).join("");
+    el(target).innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">${segs}${opts.center?`<text x="50" y="${opts.sub?49:53}" class="dn-c">${esc(opts.center)}</text>`:""}${opts.sub?`<text x="50" y="59" class="dn-s">${esc(opts.sub)}</text>`:""}</svg>`;
+  }
+
   /* ---- Zoom funnel joining a treemap's highlighted cells (items with zoom:true) to the chart below,
      showing the second chart is a close-up of that slice. cells: GA.treemap()'s return value ---- */
   function zoom(target,cells,label){
@@ -357,7 +367,7 @@
     update();
   }
 
-  window.GA={pair,bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,shares,carousel,themeToggle,share,filters,subnav,map,treemap,zoom,sortable,esc};
+  window.GA={pair,bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,shares,carousel,themeToggle,share,filters,subnav,map,treemap,zoom,donut,sortable,esc};
   const init=()=>{share();themeToggle();filters();sortable();subnav()};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
