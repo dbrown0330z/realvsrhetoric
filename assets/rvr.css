@@ -617,11 +617,13 @@ html:has(.subnav){scroll-padding-top:64px}
 .gmap path{stroke:var(--bg);stroke-width:.6;vector-effect:non-scaling-stroke}
 .gmap path.mk{stroke:var(--ink);stroke-width:1.6}
 .gmap path:hover{opacity:.8}
+.gmap.mini{max-width:400px;margin:0 0 12px auto}
+.gmap.mini path{stroke-width:.3}
 .treemap{position:relative;width:100%;border-radius:8px;overflow:hidden;background:var(--rule)}
 .tm-cell{position:absolute;box-sizing:border-box;border:2px solid var(--bg);padding:8px 10px;overflow:hidden;color:var(--ink);display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.25}
 .tm-cell b{font-size:22px;font-weight:800;letter-spacing:-.02em}
 .tm-cell.sm{padding:4px 3px;align-items:center}
-.tm-cell.sm b{font-size:15px}
+.tm-cell.sm b{font-size:22px}
 
 /* Treemap close-up: a funnel from the highlighted slice of one treemap to the treemap below (GA.zoom) */
 .tm-stack{margin-top:12px}
