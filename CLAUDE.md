@@ -5,7 +5,7 @@ A static website of data-driven explainers on contested topics. Each page checks
 ## Structure
 
 - `assets/rvr.css`: the only stylesheet. All colours, type, layout, components and the light/dark theme live here.
-- `assets/charts.js`: shared chart helpers (`GA.bars` (with optional dashed reference `lines`), `GA.waffle`, `GA.stack`, `GA.columns`, `GA.dots`, `GA.diverge`, `GA.grid`, `GA.splits`, `GA.line` trend lines over time, `GA.timeline` milestones on one track, `GA.shares` width = share of people, height = size of change, `GA.pair` two measures side by side per row, e.g. guns vs. deaths by country). Dated events use static `<ol class="milestones">` (one `<li>` per date, `<b>` year), the claims filter (`GA.filters`), the home claims carousel (`GA.carousel`), the theme toggle and the Share menu (`GA.share`, added automatically before `.theme-toggle` on every page: copy link, email via the reader's own mail app, device share sheet on phones).
+- `assets/charts.js`: shared chart helpers (`GA.bars` (with optional dashed reference `lines`), `GA.waffle`, `GA.stack`, `GA.columns`, `GA.dots`, `GA.diverge`, `GA.grid`, `GA.splits`, `GA.line` trend lines over time, `GA.timeline` milestones on one track, `GA.shares` width = share of people, height = size of change, `GA.pair` two measures side by side per row, e.g. guns vs. deaths by country). Dated events use static `<ol class="milestones">` (one `<li>` per date, `<b>` year), the claims filter (`GA.filters`), the home claims carousel (`GA.carousel`), the theme toggle and the Share menu (`GA.share`, fills each `.share-slot` in a topic hero: copy link, email via the reader's own mail app, device share sheet on phones).
 - `assets/favicon.svg`: the logo mark (an R with a footnote 1).
 - `templates/topic.html`: the skeleton every new topic starts from.
 - `topics/<slug>/index.html`: one folder per topic, so its URL is `/topics/<slug>/`.
@@ -31,6 +31,11 @@ A static website of data-driven explainers on contested topics. Each page checks
 9. Keep text tight: 1–2 short paragraphs per section, headings that state the point.
 10. Must work at 360px wide and in both light and dark mode. Check both before finishing.
 11. Add the new topic to `index.html` (an `.ftopic` card with its verdict `.mix`, a carousel `.slide` with 4 of its claims, and the stats), `topics/index.html` and `claims/index.html` (its scorecard rows with footnotes).
+
+## Dates and updates
+
+- Topic heroes carry a `.pagemeta` row: eyebrow, **Published** full date (`<time datetime="2026-12-06">December 6, 2026</time>`, never changes) and the `.share-slot`. Listings use the same full date (`index.html` `.ftopic` kicker, `topics/index.html` eyebrow, home "last updated" stat).
+- When a released page changes a figure, chart, verdict or claim: add `<span class="upd-tag">Updated</span>` with the new date and a "What changed" link (`#changes`) to the hero `.pagemeta`, put the same Updated tag and date wherever the topic is listed, and add a dated entry at the top of `section#changes` (just above Sources; see the template). Typo fixes don't count.
 
 ## Cache busting
 

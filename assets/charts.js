@@ -41,23 +41,23 @@
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>document.querySelectorAll(".theme-toggle").forEach(paint));
   }
 
-  /* ---- Share menu: auto-added before the theme toggle on every page. Copy link, email (opens the reader's own mail app), and the device share sheet where supported ---- */
+  /* ---- Share menu: fills each .share-slot (topic page heroes). Copy link, email (opens the reader's own mail app), and the device share sheet where supported ---- */
   function share(){
     const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
-    document.querySelectorAll(".theme-toggle").forEach(tog=>{
-      if(tog.previousElementSibling&&tog.previousElementSibling.classList.contains("share"))return;
+    document.querySelectorAll(".share-slot").forEach(slot=>{
+      if(slot.querySelector(".share"))return;
       const url=location.origin+location.pathname, title=document.title;
       const desc=(document.querySelector('meta[name="description"]')||{}).content||"";
       const body=(desc?desc+"\n\n":"")+url+"\n\nFrom Real vs. Rhetoric: data on divisive topics, every figure footnoted.";
       const mail="mailto:?subject="+encodeURIComponent(title)+"&body="+encodeURIComponent(body);
       const wrap=document.createElement("div");wrap.className="share";
-      wrap.innerHTML='<button class="share-btn" type="button" aria-haspopup="true" aria-expanded="false">'+icon+'<span class="lbl">Share</span></button>'+
+      wrap.innerHTML='<button class="share-btn" type="button" aria-haspopup="true" aria-expanded="false">'+icon+'<span class="lbl">Share this topic</span></button>'+
         '<div class="share-menu" role="menu" hidden>'+
         '<button type="button" role="menuitem" data-act="copy">Copy link</button>'+
         '<a role="menuitem" href="'+esc(mail)+'">Send by email</a>'+
         (navigator.share?'<button type="button" role="menuitem" data-act="native">More options…</button>':"")+
         '</div>';
-      tog.before(wrap);
+      slot.append(wrap);
       const btn=wrap.querySelector(".share-btn"), menu=wrap.querySelector(".share-menu");
       btn.setAttribute("aria-label","Share this page");
       const open=v=>{menu.hidden=!v;btn.setAttribute("aria-expanded",v)};
