@@ -8,7 +8,7 @@
 <!-- Apply saved theme before paint (prevents a flash of the wrong mode) -->
 <script>try{const t=localStorage.getItem("ga-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/rvr.css?v=20261207g">
+<link rel="stylesheet" href="../../assets/rvr.css?v=20261207h">
 </head>
 <body>
 
@@ -68,18 +68,25 @@
 
 <section class="band lead" id="world-lead">
 <div class="wrap">
+<div class="grid2">
+<div>
 <p class="eyebrow">Around the world</p>
 <h2>Nearly half the world's civilian guns are in American hands</h2>
-<p class="lede">Civilians held about 857 million guns worldwide in 2017; 393 million of them, about 46%, were in the U.S.<sup><a href="#s1">1</a></sup> That is 120 guns per 100 people, more than twice any other country.</p>
-<h3>Civilian guns per 100 people, 2017</h3>
-<ul class="mixkey" id="worldKey"></ul>
-<div class="gmap" id="worldMap" role="img" aria-label="World map of civilian guns per 100 people in 2017. The United States, at 120, is the only country above 60; most of Europe, Canada and Australia fall between 10 and 40; most of Asia and Africa are under 10."></div>
-<p class="note">Small Arms Survey estimates<sup><a href="#s5">5</a></sup>; the U.K. shows England and Wales. No global count has been published since 2017. Deaths don't simply follow guns: Mexico has a ninth as many guns per person as the U.S. and four times the gun homicide rate (chart at top)<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup>.</p>
+<p class="lede">Each square is 1% of the 857 million guns civilians held worldwide in 2017. The U.S. holds about 46 of them: 393 million guns, or 120 per 100 people, more than twice any other country<sup><a href="#s1">1</a></sup>.</p>
+<p>Deaths follow: the U.S. gun homicide rate is about 19 times France's and 77 times Germany's<sup><a href="#s5">5</a></sup>, and the U.S. ranks 16th of 204 countries for all gun deaths<sup><a href="#s6">6</a></sup>. But guns alone don't explain it: Mexico has a ninth as many guns per person and four times the gun homicide rate (chart at top)<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup>.</p>
+<p class="note">Share is our calculation: 393.3 million ÷ 857 million<sup><a href="#s1">1</a></sup>. No global count has been published since.</p>
+</div>
+<div>
+<div class="gmap mini" id="worldMini" aria-hidden="true"></div>
+<div class="waffle" id="worldWaffle" role="img" aria-label="100 squares representing the world's civilian guns: about 46 in the United States, 54 in the rest of the world"></div>
+<div class="legend" id="worldLegend"></div>
+</div>
+</div>
 <details class="listview">
 <summary>View as a list</summary>
 <div class="pills" role="group" aria-label="Which countries" data-filter="worldList"><button type="button" data-v="peer" aria-pressed="true">Peer countries</button><button type="button" data-v="all" aria-pressed="false">All countries (71)</button></div>
 <div class="scroll"><table class="sortable" id="worldList">
-<thead><tr><th>Country</th><th>Guns per 100 people, 2017<sup><a href="#s5">5</a></sup></th><th>Gun homicides per 100,000 (year)<sup><a href="#s2">2</a></sup></th></tr></thead>
+<thead><tr><th>Country</th><th>Guns per 100 people, 2017<sup><a href="#s7">7</a></sup></th><th>Gun homicides per 100,000 (year)<sup><a href="#s2">2</a></sup></th></tr></thead>
 <tbody>
 <tr data-v="peer" class="us"><td>United States</td><td data-sort="120.5">120.5</td><td data-sort="4.4213">4.4 <small>2023</small></td></tr>
 <tr><td>Serbia</td><td data-sort="39.1">39.1</td><td data-sort="0.3839">0.38 <small>2023</small></td></tr>
@@ -153,7 +160,7 @@
 <tr data-v="peer"><td>Japan</td><td data-sort="0.3">0.3</td><td data-sort="0.0032">0.00 <small>2019</small></td></tr>
 <tr data-v="peer"><td>South Korea</td><td data-sort="0.2">0.2</td><td data-sort="0.0000">0 <small>2021</small></td></tr>
 </tbody></table></div>
-<p class="note">Peer countries: wealthy democracies. All countries: the 71 with both a gun estimate and a UN gun homicide rate from 2015 or later, leaving out places under 1 million people, where a handful of killings swings the rate. Gun suicides aren't counted the same way across countries, so they're left out. U.K. guns are for England and Wales. Click a column to sort.</p>
+<p class="note">Peer countries: wealthy democracies. All countries: the 71 with both a gun estimate and a UN gun homicide rate from 2015 or later, leaving out places under 1 million people, where a handful of killings swings the rate. Gun suicides aren't counted the same way across countries, so they're left out. Guns: Small Arms Survey estimates; U.K. guns are for England and Wales. Click a column to sort.</p>
 </details>
 </div>
 </section>
@@ -163,74 +170,76 @@
 <div>
 <p class="eyebrow">Inside the U.S.</p>
 <h2>Gun ownership runs from 9% in New Jersey to 65% in Montana</h2>
-<p>Share of adults living in a household with a gun, by state. Ownership is highest in the rural Mountain West, the South and Appalachia, and lowest in the dense Northeast, California and Hawaii<sup><a href="#s6">6</a></sup>.</p>
-<p>Nationally, about a third of adults personally own a gun<sup><a href="#s7">7</a></sup>, and 47% of rural adults do, against 20% in cities<sup><a href="#s4">4</a></sup>.</p>
+<p>Share of adults living in a household with a gun, by state. Ownership is highest in the rural Mountain West, the South and Appalachia, and lowest in the dense Northeast, California and Hawaii<sup><a href="#s8">8</a></sup>.</p>
+<p>Nationally, about a third of adults personally own a gun<sup><a href="#s9">9</a></sup>, and 47% of rural adults do, against 20% in cities<sup><a href="#s4">4</a></sup>.</p>
 </div>
 <div>
 <h3>Adults in a household with a gun, by state, 2016</h3>
 <ul class="mixkey" id="usKey"></ul>
 <div class="gmap" id="usMap" role="img" aria-label="U.S. map of household gun ownership by state in 2016: over 50% in Montana, Wyoming, West Virginia, Idaho, Alaska and much of the South and Plains; under 20% in New Jersey, Massachusetts, Hawaii, New York, Rhode Island, California, Maryland and Connecticut"></div>
-<p class="note">RAND state estimates, 2016, the latest available<sup><a href="#s6">6</a></sup>.</p>
+<p class="note">RAND state estimates, 2016, the latest available<sup><a href="#s8">8</a></sup>.</p>
+</div>
+</div>
+<div class="wrap">
 <details class="listview">
 <summary>View as a list</summary>
 <div class="scroll"><table class="sortable" id="stateList">
-<thead><tr><th>State</th><th>Homes with a gun, 2016<sup><a href="#s6">6</a></sup></th><th aria-sort="descending">Gun deaths per 100k, 2024<sup><a href="#s3">3</a></sup></th><th>Permit­less carry<sup><a href="#s8">8</a></sup></th></tr>
+<thead><tr><th>State</th><th aria-sort="descending">Homes with a gun, 2016<sup><a href="#s8">8</a></sup></th><th>Gun deaths per 100k, 2024<sup><a href="#s3">3</a></sup></th><th>Permit­less carry<sup><a href="#s10">10</a></sup></th></tr>
 <tr class="us"><td>United States</td><td>—</td><td>12.8</td><td>29 of 50</td></tr></thead>
 <tbody>
-<tr><td>Mississippi</td><td data-sort="54.1">54%</td><td data-sort="28.0">28.0</td><td>Yes</td></tr>
-<tr><td>New Mexico</td><td data-sort="35.9">36%</td><td data-sort="26.6">26.6</td><td>No</td></tr>
-<tr><td>Alaska</td><td data-sort="57.2">57%</td><td data-sort="24.4">24.4</td><td>Yes</td></tr>
-<tr><td>Alabama</td><td data-sort="52.8">53%</td><td data-sort="23.7">23.7</td><td>Yes</td></tr>
+<tr><td>Montana</td><td data-sort="65.0">65%</td><td data-sort="20.2">20.2</td><td>Yes</td></tr>
 <tr><td>Wyoming</td><td data-sort="60.7">61%</td><td data-sort="23.4">23.4</td><td>Yes</td></tr>
+<tr><td>West Virginia</td><td data-sort="60.0">60%</td><td data-sort="15.3">15.3</td><td>Yes</td></tr>
+<tr><td>Idaho</td><td data-sort="57.8">58%</td><td data-sort="15.9">15.9</td><td>Yes</td></tr>
+<tr><td>Alaska</td><td data-sort="57.2">57%</td><td data-sort="24.4">24.4</td><td>Yes</td></tr>
+<tr><td>South Dakota</td><td data-sort="55.0">55%</td><td data-sort="17.3">17.3</td><td>Yes</td></tr>
+<tr><td>Oklahoma</td><td data-sort="54.9">55%</td><td data-sort="19.1">19.1</td><td>Yes</td></tr>
+<tr><td>Mississippi</td><td data-sort="54.1">54%</td><td data-sort="28.0">28.0</td><td>Yes</td></tr>
+<tr><td>North Dakota</td><td data-sort="53.3">53%</td><td data-sort="12.2">12.2</td><td>Yes</td></tr>
+<tr><td>Alabama</td><td data-sort="52.8">53%</td><td data-sort="23.7">23.7</td><td>Yes</td></tr>
+<tr><td>Missouri</td><td data-sort="52.8">53%</td><td data-sort="19.6">19.6</td><td>Yes</td></tr>
+<tr><td>Kentucky</td><td data-sort="52.5">52%</td><td data-sort="18.5">18.5</td><td>Yes</td></tr>
 <tr><td>Louisiana</td><td data-sort="52.3">52%</td><td data-sort="22.9">22.9</td><td>Yes</td></tr>
 <tr><td>Arkansas</td><td data-sort="51.8">52%</td><td data-sort="20.6">20.6</td><td>Yes</td></tr>
-<tr><td>Montana</td><td data-sort="65.0">65%</td><td data-sort="20.2">20.2</td><td>Yes</td></tr>
+<tr><td>Vermont</td><td data-sort="50.3">50%</td><td data-sort="10.6">10.6</td><td>Yes</td></tr>
+<tr><td>Maine</td><td data-sort="47.7">48%</td><td data-sort="11.9">11.9</td><td>Yes</td></tr>
+<tr><td>Wisconsin</td><td data-sort="47.1">47%</td><td data-sort="12.1">12.1</td><td>No</td></tr>
 <tr><td>Tennessee</td><td data-sort="46.9">47%</td><td data-sort="19.8">19.8</td><td>Yes</td></tr>
-<tr><td>Missouri</td><td data-sort="52.8">53%</td><td data-sort="19.6">19.6</td><td>Yes</td></tr>
+<tr><td>New Hampshire</td><td data-sort="46.3">46%</td><td data-sort="10.2">10.2</td><td>Yes</td></tr>
 <tr><td>South Carolina</td><td data-sort="45.0">45%</td><td data-sort="19.5">19.5</td><td>Yes</td></tr>
-<tr><td>Oklahoma</td><td data-sort="54.9">55%</td><td data-sort="19.1">19.1</td><td>Yes</td></tr>
-<tr><td>Kentucky</td><td data-sort="52.5">52%</td><td data-sort="18.5">18.5</td><td>Yes</td></tr>
-<tr><td>Georgia</td><td data-sort="37.7">38%</td><td data-sort="17.6">17.6</td><td>Yes</td></tr>
-<tr><td>South Dakota</td><td data-sort="55.0">55%</td><td data-sort="17.3">17.3</td><td>Yes</td></tr>
-<tr><td>Nevada</td><td data-sort="32.9">33%</td><td data-sort="17.2">17.2</td><td>No</td></tr>
 <tr><td>Indiana</td><td data-sort="42.4">42%</td><td data-sort="17.2">17.2</td><td>Yes</td></tr>
-<tr><td>Arizona</td><td data-sort="36.0">36%</td><td data-sort="16.9">16.9</td><td>Yes</td></tr>
-<tr><td>North Carolina</td><td data-sort="37.1">37%</td><td data-sort="16.3">16.3</td><td>No</td></tr>
-<tr><td>Idaho</td><td data-sort="57.8">58%</td><td data-sort="15.9">15.9</td><td>Yes</td></tr>
-<tr><td>Colorado</td><td data-sort="37.9">38%</td><td data-sort="15.3">15.3</td><td>No</td></tr>
-<tr><td>West Virginia</td><td data-sort="60.0">60%</td><td data-sort="15.3">15.3</td><td>Yes</td></tr>
 <tr><td>Kansas</td><td data-sort="42.3">42%</td><td data-sort="15.2">15.2</td><td>Yes</td></tr>
 <tr><td>Ohio</td><td data-sort="41.9">42%</td><td data-sort="14.6">14.6</td><td>Yes</td></tr>
 <tr><td>Oregon</td><td data-sort="41.4">41%</td><td data-sort="14.2">14.2</td><td>No</td></tr>
-<tr><td>Texas</td><td data-sort="35.5">36%</td><td data-sort="13.9">13.9</td><td>Yes</td></tr>
-<tr><td>Utah</td><td data-sort="39.7">40%</td><td data-sort="13.3">13.3</td><td>Yes</td></tr>
-<tr><td>Virginia</td><td data-sort="35.3">35%</td><td data-sort="12.8">12.8</td><td>No</td></tr>
-<tr><td>Florida</td><td data-sort="28.8">29%</td><td data-sort="12.7">12.7</td><td>Yes</td></tr>
-<tr><td>Illinois</td><td data-sort="22.6">23%</td><td data-sort="12.4">12.4</td><td>No</td></tr>
-<tr><td>North Dakota</td><td data-sort="53.3">53%</td><td data-sort="12.2">12.2</td><td>Yes</td></tr>
-<tr><td>Wisconsin</td><td data-sort="47.1">47%</td><td data-sort="12.1">12.1</td><td>No</td></tr>
 <tr><td>Pennsylvania</td><td data-sort="40.2">40%</td><td data-sort="11.9">11.9</td><td>No</td></tr>
+<tr><td>Utah</td><td data-sort="39.7">40%</td><td data-sort="13.3">13.3</td><td>Yes</td></tr>
+<tr><td>Nebraska</td><td data-sort="39.2">39%</td><td data-sort="10.9">10.9</td><td>Yes</td></tr>
+<tr><td>Minnesota</td><td data-sort="39.1">39%</td><td data-sort="9.8">9.8</td><td>No</td></tr>
 <tr><td>Michigan</td><td data-sort="38.9">39%</td><td data-sort="11.9">11.9</td><td>No</td></tr>
-<tr><td>Maine</td><td data-sort="47.7">48%</td><td data-sort="11.9">11.9</td><td>Yes</td></tr>
 <tr><td>Delaware</td><td data-sort="38.7">39%</td><td data-sort="11.8">11.8</td><td>No</td></tr>
 <tr><td>Iowa</td><td data-sort="38.5">38%</td><td data-sort="11.8">11.8</td><td>Yes</td></tr>
-<tr><td>Maryland</td><td data-sort="16.7">17%</td><td data-sort="11.6">11.6</td><td>No</td></tr>
+<tr><td>Colorado</td><td data-sort="37.9">38%</td><td data-sort="15.3">15.3</td><td>No</td></tr>
+<tr><td>Georgia</td><td data-sort="37.7">38%</td><td data-sort="17.6">17.6</td><td>Yes</td></tr>
+<tr><td>North Carolina</td><td data-sort="37.1">37%</td><td data-sort="16.3">16.3</td><td>No</td></tr>
+<tr><td>Arizona</td><td data-sort="36.0">36%</td><td data-sort="16.9">16.9</td><td>Yes</td></tr>
+<tr><td>New Mexico</td><td data-sort="35.9">36%</td><td data-sort="26.6">26.6</td><td>No</td></tr>
+<tr><td>Texas</td><td data-sort="35.5">36%</td><td data-sort="13.9">13.9</td><td>Yes</td></tr>
+<tr><td>Virginia</td><td data-sort="35.3">35%</td><td data-sort="12.8">12.8</td><td>No</td></tr>
+<tr><td>Nevada</td><td data-sort="32.9">33%</td><td data-sort="17.2">17.2</td><td>No</td></tr>
 <tr><td>Washington</td><td data-sort="32.1">32%</td><td data-sort="11.0">11.0</td><td>No</td></tr>
-<tr><td>Nebraska</td><td data-sort="39.2">39%</td><td data-sort="10.9">10.9</td><td>Yes</td></tr>
-<tr><td>Vermont</td><td data-sort="50.3">50%</td><td data-sort="10.6">10.6</td><td>Yes</td></tr>
-<tr><td>New Hampshire</td><td data-sort="46.3">46%</td><td data-sort="10.2">10.2</td><td>Yes</td></tr>
-<tr><td>Minnesota</td><td data-sort="39.1">39%</td><td data-sort="9.8">9.8</td><td>No</td></tr>
-<tr><td>California</td><td data-sort="16.3">16%</td><td data-sort="7.0">7.0</td><td>No</td></tr>
+<tr><td>Florida</td><td data-sort="28.8">29%</td><td data-sort="12.7">12.7</td><td>Yes</td></tr>
+<tr><td>Illinois</td><td data-sort="22.6">23%</td><td data-sort="12.4">12.4</td><td>No</td></tr>
 <tr><td>Connecticut</td><td data-sort="18.8">19%</td><td data-sort="5.8">5.8</td><td>No</td></tr>
-<tr><td>Rhode Island</td><td data-sort="13.9">14%</td><td data-sort="4.6">4.6</td><td>No</td></tr>
+<tr><td>Maryland</td><td data-sort="16.7">17%</td><td data-sort="11.6">11.6</td><td>No</td></tr>
+<tr><td>California</td><td data-sort="16.3">16%</td><td data-sort="7.0">7.0</td><td>No</td></tr>
 <tr><td>New York</td><td data-sort="14.5">14%</td><td data-sort="4.4">4.4</td><td>No</td></tr>
-<tr><td>New Jersey</td><td data-sort="8.9">9%</td><td data-sort="4.0">4.0</td><td>No</td></tr>
-<tr><td>Massachusetts</td><td data-sort="9.0">9%</td><td data-sort="3.8">3.8</td><td>No</td></tr>
+<tr><td>Rhode Island</td><td data-sort="13.9">14%</td><td data-sort="4.6">4.6</td><td>No</td></tr>
 <tr><td>Hawaii</td><td data-sort="9.1">9%</td><td data-sort="3.7">3.7</td><td>No</td></tr>
+<tr><td>Massachusetts</td><td data-sort="9.0">9%</td><td data-sort="3.8">3.8</td><td>No</td></tr>
+<tr><td>New Jersey</td><td data-sort="8.9">9%</td><td data-sort="4.0">4.0</td><td>No</td></tr>
 </tbody></table></div>
 <p class="note">Gun deaths include suicides, homicides and accidents, age-adjusted. Permitless carry: states where adults can carry a concealed handgun without a permit, as of 2025. Click a column to sort.</p>
 </details>
-</div>
 </div>
 </section>
 
@@ -238,9 +247,9 @@
 <div class="wrap grid2">
 <div>
 <h2>More guns than people, but a few owners hold most of them</h2>
-<p>About 22% of adults owned a gun in 2015. Owners average about 5 guns, but the typical owner has 2<sup><a href="#s9">9</a></sup>.</p>
-<p><b>The top 3% of adults, averaging 17 guns each, own half of all U.S. guns.</b><sup><a href="#s9">9</a></sup><sup><a href="#s10">10</a></sup></p>
-<p>Who are they? Collectors, serious hunters, instructors, gunsmiths and people preparing for disaster, and many inherit guns. They are more likely than other owners to say they own guns for protection<sup><a href="#s10">10</a></sup>. So "120 guns per 100 people" mostly describes how many guns there are, not how many people are armed.</p>
+<p>About 22% of adults owned a gun in 2015. Owners average about 5 guns, but the typical owner has 2<sup><a href="#s11">11</a></sup>.</p>
+<p><b>The top 3% of adults, averaging 17 guns each, own half of all U.S. guns.</b><sup><a href="#s11">11</a></sup><sup><a href="#s12">12</a></sup></p>
+<p>Who are they? Collectors, serious hunters, instructors, gunsmiths and people preparing for disaster, and many inherit guns. They are more likely than other owners to say they own guns for protection<sup><a href="#s12">12</a></sup>. So "120 guns per 100 people" mostly describes how many guns there are, not how many people are armed.</p>
 </div>
 <div>
 <h3>2 in 100 adults own 39 in 100 guns</h3>
@@ -252,7 +261,7 @@
 <h4>All 100 guns belong to those 22 owners</h4>
 <div class="treemap" id="tmGuns" role="img" aria-label="Close-up of the 22 owners, sized by the guns they hold. Of 100 guns: 14 belong to owners of 1 or 2, 47 to owners of 3 to 9, 39 to owners of 10 or more"></div>
 </div>
-<p class="note">2015 National Firearms Survey<sup><a href="#s11">11</a></sup>. Adult shares are our calculation: 22% of adults × each group's share of owners.</p>
+<p class="note">2015 National Firearms Survey<sup><a href="#s13">13</a></sup>. Adult shares are our calculation: 22% of adults × each group's share of owners.</p>
 </div>
 </div>
 </section>
@@ -262,27 +271,27 @@
 <section class="band lead" id="right-lead">
 <div class="wrap">
 <h2>A 1791 guarantee, read as a personal right only since 2008</h2>
-<p class="lede">"A well regulated Militia, being necessary to the security of a free State, the right of the people to keep and bear Arms, shall not be infringed."<sup><a href="#s12">12</a></sup></p>
+<p class="lede">"A well regulated Militia, being necessary to the security of a free State, the right of the people to keep and bear Arms, shall not be infringed."<sup><a href="#s14">14</a></sup></p>
 <ol class="milestones two-up" aria-label="Two key dates for the right to bear arms">
 <li class="c"><b>1791</b> <span class="ms-sub">The Second Amendment is adopted</span><ul>
-<li>Founders feared a standing army; citizen militias were the check<sup><a href="#s13">13</a></sup></li>
-<li>Madison: "the advantage of being armed" lets states resist Washington<sup><a href="#s13">13</a></sup></li>
-<li>For most of the 1900s, courts tied the right to militia service<sup><a href="#s12">12</a></sup></li>
+<li>Founders feared a standing army; citizen militias were the check<sup><a href="#s15">15</a></sup></li>
+<li>Madison: "the advantage of being armed" lets states resist Washington<sup><a href="#s15">15</a></sup></li>
+<li>For most of the 1900s, courts tied the right to militia service<sup><a href="#s14">14</a></sup></li>
 </ul></li>
 <li class="a"><b>2008</b> <span class="ms-sub"><i>D.C. v. Heller</i>, 5–4</span><ul>
-<li>Struck down D.C.'s ban on handguns in the home<sup><a href="#s14">14</a></sup></li>
-<li>A personal right to a gun for self-defense, militia or not<sup><a href="#s14">14</a></sup></li>
-<li>"Not unlimited": limits for felons, the mentally ill and schools stand<sup><a href="#s14">14</a></sup></li>
-<li>Later extended to the states (2010) and to carrying in public (2022)<sup><a href="#s12">12</a></sup><sup><a href="#s15">15</a></sup></li>
+<li>Struck down D.C.'s ban on handguns in the home<sup><a href="#s16">16</a></sup></li>
+<li>A personal right to a gun for self-defense, militia or not<sup><a href="#s16">16</a></sup></li>
+<li>"Not unlimited": limits for felons, the mentally ill and schools stand<sup><a href="#s16">16</a></sup></li>
+<li>Later extended to the states (2010) and to carrying in public (2022)<sup><a href="#s14">14</a></sup><sup><a href="#s17">17</a></sup></li>
 </ul></li>
 </ol>
-<p class="full"><b>Today</b>, only 3 national constitutions guarantee a right to bear arms: the U.S., Mexico and Guatemala<sup><a href="#s16">16</a></sup>.</p>
+<p class="full"><b>Today</b>, only 3 national constitutions guarantee a right to bear arms: the U.S., Mexico and Guatemala<sup><a href="#s18">18</a></sup>.</p>
 <div class="two">
 <div class="card"><h3>The militia reading</h3><ul>
-<li>The "well regulated Militia" clause limits the right; the four <i>Heller</i> dissenters agreed<sup><a href="#s14">14</a></sup>.</li>
+<li>The "well regulated Militia" clause limits the right; the four <i>Heller</i> dissenters agreed<sup><a href="#s16">16</a></sup>.</li>
 </ul></div>
 <div class="card"><h3>The individual reading</h3><ul>
-<li>"The people" means individuals, as in the First and Fourth Amendments; <i>Heller</i> made it law<sup><a href="#s14">14</a></sup>.</li>
+<li>"The people" means individuals, as in the First and Fourth Amendments; <i>Heller</i> made it law<sup><a href="#s16">16</a></sup>.</li>
 </ul></div>
 </div>
 </div>
@@ -294,8 +303,8 @@
 <div class="wrap grid2">
 <div>
 <h2>Protection is the top reason; defensive use is rarer than gun crime</h2>
-<p>72% of owners name protection as a major reason<sup><a href="#s4">4</a></sup>. The federal crime victim survey counts about 65,000 defensive gun uses a year. Private surveys that ask about any defensive use, including threats that never became crimes, find far more, though estimates vary widely<sup><a href="#s17">17</a></sup>.</p>
-<p>For scale: guns are used in about 454,000 nonfatal violent crimes a year, roughly 7 for every defensive use the federal survey finds (our calculation)<sup><a href="#s18">18</a></sup>.</p>
+<p>72% of owners name protection as a major reason<sup><a href="#s4">4</a></sup>. The federal crime victim survey counts about 65,000 defensive gun uses a year. Private surveys that ask about any defensive use, including threats that never became crimes, find far more, though estimates vary widely<sup><a href="#s19">19</a></sup>.</p>
+<p>For scale: guns are used in about 454,000 nonfatal violent crimes a year, roughly 7 for every defensive use the federal survey finds (our calculation)<sup><a href="#s20">20</a></sup>.</p>
 </div>
 <div>
 <h3>Major reasons for owning a gun</h3>
@@ -303,7 +312,7 @@
 <p class="note">Pew, 2023 survey of gun owners; owners could pick more than one<sup><a href="#s4">4</a></sup>.</p>
 <h3 class="sub-h">Per year, U.S.</h3>
 <div class="bars" id="dguBars" role="img" aria-label="Per year: about 454,000 nonfatal violent crimes with a gun, about 65,000 defensive gun uses in the federal survey, 44,447 gun deaths"></div>
-<p class="note">Gun crimes: 2018–2022 average, BJS<sup><a href="#s18">18</a></sup>. Defensive uses: federal victim survey, McDowall et al.<sup><a href="#s17">17</a></sup>. Deaths: 2024, CDC via Pew<sup><a href="#s3">3</a></sup>.</p>
+<p class="note">Gun crimes: 2018–2022 average, BJS<sup><a href="#s20">20</a></sup>. Defensive uses: federal victim survey, McDowall et al.<sup><a href="#s19">19</a></sup>. Deaths: 2024, CDC via Pew<sup><a href="#s3">3</a></sup>.</p>
 </div>
 </div>
 </section>
@@ -312,25 +321,25 @@
 <div class="wrap grid2">
 <div>
 <h2>Does a gun make a household safer?</h2>
-<p>Two large California studies followed 26 million adults for 12 years. Handgun owners had nearly 4 times the suicide rate of neighbors without one<sup><a href="#s19">19</a></sup>. People living with a handgun owner were 2.3 times as likely to be killed, and 7 times as likely to be shot at home by a partner; 84% of those victims were women<sup><a href="#s20">20</a></sup>.</p>
+<p>Two large California studies followed 26 million adults for 12 years. Handgun owners had nearly 4 times the suicide rate of neighbors without one<sup><a href="#s21">21</a></sup>. People living with a handgun owner were 2.3 times as likely to be killed, and 7 times as likely to be shot at home by a partner; 84% of those victims were women<sup><a href="#s22">22</a></sup>.</p>
 <p>The studies compare owners with similar neighbors, so they show raised odds, though they can't rule out every difference between the two groups.</p>
 </div>
 <div>
 <h3>Risk of death vs. similar homes without a handgun</h3>
 <div class="bars" id="homeRisk" role="img" aria-label="Compared with similar homes without a handgun: suicide about 4 times; gun suicide among men 8 times; homicide of people living with an owner 2.3 times; shot at home by a partner 7 times"></div>
-<p class="note">California, 2004–2016. Owners: suicide<sup><a href="#s19">19</a></sup>; gun suicide was 35 times higher for women. People living with an owner: homicide<sup><a href="#s20">20</a></sup>.</p>
+<p class="note">California, 2004–2016. Owners: suicide<sup><a href="#s21">21</a></sup>; gun suicide was 35 times higher for women. People living with an owner: homicide<sup><a href="#s22">22</a></sup>.</p>
 </div>
 </div>
 <div class="wrap">
 <div class="two">
 <div class="card"><h3>The case for owning</h3><ul>
-<li>Self-defense is the "central component" of the right the Court recognized<sup><a href="#s12">12</a></sup>, and 72% of owners cite protection<sup><a href="#s4">4</a></sup>.</li>
-<li>Guns are used defensively tens of thousands to millions of times a year, depending on the survey<sup><a href="#s17">17</a></sup>.</li>
+<li>Self-defense is the "central component" of the right the Court recognized<sup><a href="#s14">14</a></sup>, and 72% of owners cite protection<sup><a href="#s4">4</a></sup>.</li>
+<li>Guns are used defensively tens of thousands to millions of times a year, depending on the survey<sup><a href="#s19">19</a></sup>.</li>
 <li>About a third of owners hunt and a third shoot for sport<sup><a href="#s4">4</a></sup>.</li>
 </ul></div>
 <div class="card"><h3>The case for caution</h3><ul>
-<li>The risk falls on the household itself: suicide, and partner violence against the people living with the gun (chart)<sup><a href="#s19">19</a></sup><sup><a href="#s20">20</a></sup>.</li>
-<li>Suicide is the largest share of U.S. gun deaths<sup><a href="#s3">3</a></sup>, and most rural suicides involve a gun<sup><a href="#s21">21</a></sup>.</li>
+<li>The risk falls on the household itself: suicide, and partner violence against the people living with the gun (chart)<sup><a href="#s21">21</a></sup><sup><a href="#s22">22</a></sup>.</li>
+<li>Suicide is the largest share of U.S. gun deaths<sup><a href="#s3">3</a></sup>, and most rural suicides involve a gun<sup><a href="#s23">23</a></sup>.</li>
 </ul></div>
 </div>
 </div>
@@ -349,7 +358,7 @@
 <div class="line spark" id="trendLine" role="img" aria-label="Gun suicide rate per 100,000: 6.3 in 1968, 7.7 in 1977, 5.9 in 2000, 7.6 in 2024. Gun homicide rate: 5.2 in 1968, 7.2 in 1974, 3.5 in 2014, 6.7 in 2021, 4.7 in 2024."></div>
 <p class="note">Gun deaths per 100,000, 1968–2024, age-adjusted; 1968–78 include explosives. CDC data via Pew<sup><a href="#s3">3</a></sup>.</p>
 <p>Gun homicides peaked at 20,958 in 2021 and fell 27% to 15,364 in 2024. The gun suicide rate, 7.6 per 100,000, is about level with its 1977 record of 7.7<sup><a href="#s3">3</a></sup>.</p>
-<p>Mass shootings draw the most attention but are about 1% of gun deaths: 510 people died in 2024 in shootings where four or more were shot, or 23 under the FBI's narrower "active shooter" definition<sup><a href="#s3">3</a></sup>. Guns have been the leading cause of death for children aged 1–17 for five years running<sup><a href="#s21">21</a></sup>.</p>
+<p>Mass shootings draw the most attention but are about 1% of gun deaths: 510 people died in 2024 in shootings where four or more were shot, or 23 under the FBI's narrower "active shooter" definition<sup><a href="#s3">3</a></sup>. Guns have been the leading cause of death for children aged 1–17 for five years running<sup><a href="#s23">23</a></sup>.</p>
 </div>
 <div>
 <div class="waffle" id="typeWaffle" role="img" aria-label="100 squares representing 2024 gun deaths: 62 suicides, 35 homicides, 3 other"></div>
@@ -362,13 +371,13 @@
 <div class="wrap grid2">
 <div>
 <h2>Rural America has more gun deaths; big cities have more gun homicide</h2>
-<p>Ownership tracks place: 47% of rural adults own a gun, against 30% in suburbs and 20% in cities<sup><a href="#s4">4</a></sup>. In 2011–2020 the most rural counties had a 37% higher gun death rate than the biggest cities, driven by suicide, which ran 76% higher. Gun homicide ran 46% lower<sup><a href="#s22">22</a></sup>.</p>
-<p>So the two places face different gun problems. In rural counties, 64% of suicides involve a gun<sup><a href="#s21">21</a></sup>; in big cities, the burden falls more on homicide.</p>
+<p>Ownership tracks place: 47% of rural adults own a gun, against 30% in suburbs and 20% in cities<sup><a href="#s4">4</a></sup>. In 2011–2020 the most rural counties had a 37% higher gun death rate than the biggest cities, driven by suicide, which ran 76% higher. Gun homicide ran 46% lower<sup><a href="#s24">24</a></sup>.</p>
+<p>So the two places face different gun problems. In rural counties, 64% of suicides involve a gun<sup><a href="#s23">23</a></sup>; in big cities, the burden falls more on homicide.</p>
 </div>
 <div>
 <h3>Rural vs. urban America</h3>
 <div class="diverge" id="ruralDv" role="img" aria-label="Rural compared with urban: gun ownership 135% higher, all gun deaths 37% higher, gun suicide 76% higher, gun homicide 46% lower"></div>
-<p class="note">Ownership: rural vs. urban adults, 47% vs. 20%, Pew 2023<sup><a href="#s4">4</a></sup>; the gap is our calculation. Deaths: most rural vs. most urban counties, adjusted rate gap, 2011–2020<sup><a href="#s22">22</a></sup>.</p>
+<p class="note">Ownership: rural vs. urban adults, 47% vs. 20%, Pew 2023<sup><a href="#s4">4</a></sup>; the gap is our calculation. Deaths: most rural vs. most urban counties, adjusted rate gap, 2011–2020<sup><a href="#s24">24</a></sup>.</p>
 </div>
 </div>
 </section>
@@ -378,8 +387,8 @@
 <div>
 <h2>State gun death rates vary eightfold, tracking both laws and ownership</h2>
 <p>Mississippi had 28.0 gun deaths per 100,000 in 2024; Hawaii had 3.7<sup><a href="#s3">3</a></sup>. The highest-rate states are largely rural, Southern and Western. The lowest are dense Northeastern states and Hawaii.</p>
-<p>The five highest-rate states have weak gun laws and high ownership; the five lowest have strong laws and low ownership<sup><a href="#s23">23</a></sup>. But laws, ownership, rurality and poverty move together, so the link alone can't show that laws cause the gap.</p>
-<p>Studies of specific laws are a better test. RAND's review finds the strongest evidence that safe-storage (child-access) laws and age minimums cut youth deaths, and that loose concealed-carry and stand-your-ground laws may raise homicides. For most other policies the evidence is limited<sup><a href="#s24">24</a></sup>.</p>
+<p>The five highest-rate states have weak gun laws and high ownership; the five lowest have strong laws and low ownership<sup><a href="#s25">25</a></sup>. But laws, ownership, rurality and poverty move together, so the link alone can't show that laws cause the gap.</p>
+<p>Studies of specific laws are a better test. RAND's review finds the strongest evidence that safe-storage (child-access) laws and age minimums cut youth deaths, and that loose concealed-carry and stand-your-ground laws may raise homicides. For most other policies the evidence is limited<sup><a href="#s26">26</a></sup>.</p>
 </div>
 <div>
 <h3>Gun deaths per 100,000, highest and lowest states, 2024</h3>
@@ -393,14 +402,14 @@
 <div class="wrap grid2">
 <div>
 <h2>Mass shootings drive the fear, but are about 1% of gun deaths</h2>
-<p>A public shooting can strike anyone, anywhere, so it shapes how safe people feel far beyond its numbers. 79% of adults say the chance of a mass shooting causes them stress, and a third avoid some places or events<sup><a href="#s25">25</a></sup>. 59% of teachers worry about a shooting at their school, and 23% had a gun lockdown in a single year<sup><a href="#s26">26</a></sup>.</p>
-<p>Shootings where four or more people are shot killed 510 people in 2024, about 1% of gun deaths; the FBI's narrower active-shooter count was 23<sup><a href="#s3">3</a></sup>. The same fear pulls both ways: 71% of owners say owning a gun makes people safer, against 37% of non-owners<sup><a href="#s27">27</a></sup>.</p>
+<p>A public shooting can strike anyone, anywhere, so it shapes how safe people feel far beyond its numbers. 79% of adults say the chance of a mass shooting causes them stress, and a third avoid some places or events<sup><a href="#s27">27</a></sup>. 59% of teachers worry about a shooting at their school, and 23% had a gun lockdown in a single year<sup><a href="#s28">28</a></sup>.</p>
+<p>Shootings where four or more people are shot killed 510 people in 2024, about 1% of gun deaths; the FBI's narrower active-shooter count was 23<sup><a href="#s3">3</a></sup>. The same fear pulls both ways: 71% of owners say owning a gun makes people safer, against 37% of non-owners<sup><a href="#s29">29</a></sup>.</p>
 </div>
 <div>
 <h3>How people feel vs. where gun deaths happen</h3>
 <ul class="mixkey"><li><span class="sw c"></span> Share of people</li><li><span class="sw a"></span> Share of 2024 gun deaths</li></ul>
 <div class="bars" id="fearBars" role="img" aria-label="79% of adults stressed by the chance of a mass shooting; 62% of parents worry their child could be a victim; 33% of adults avoid places or events; mass shootings with four or more shot were 1.1% of gun deaths; active-shooter attacks under 0.1%"></div>
-<p class="note">Adults and parents: APA survey, 2019<sup><a href="#s25">25</a></sup>. Deaths: 510 and 23 of 44,447, our calculation<sup><a href="#s3">3</a></sup>.</p>
+<p class="note">Adults and parents: APA survey, 2019<sup><a href="#s27">27</a></sup>. Deaths: 510 and 23 of 44,447, our calculation<sup><a href="#s3">3</a></sup>.</p>
 </div>
 </div>
 </section>
@@ -411,12 +420,12 @@
 <div class="wrap grid2">
 <div>
 <h2>Assault-style rifles: rare in gun murders, common in mass shootings</h2>
-<p class="lede">About 32 million AR-style rifles have been sold since 1990<sup><a href="#s28">28</a></sup>, and about 1 in 5 gun owners has one<sup><a href="#s29">29</a></sup>. Rifles of any kind are used in about 3% of gun murders<sup><a href="#s30">30</a></sup>, yet assault weapons appear in a large and rising share of public mass shootings<sup><a href="#s31">31</a></sup>.</p>
+<p class="lede">About 32 million AR-style rifles have been sold since 1990<sup><a href="#s30">30</a></sup>, and about 1 in 5 gun owners has one<sup><a href="#s31">31</a></sup>. Rifles of any kind are used in about 3% of gun murders<sup><a href="#s32">32</a></sup>, yet assault weapons appear in a large and rising share of public mass shootings<sup><a href="#s33">33</a></sup>.</p>
 </div>
 <div>
 <h3>Where assault-style rifles show up</h3>
 <div class="bars" id="awBars" role="img" aria-label="Gun owners who own an AR-style rifle 19%; gun murders with any rifle 3%; public mass shootings with an assault weapon: 28% since 1966, 59% in 2020 to 2023"></div>
-<p class="note">Owners: Washington Post-Ipsos, 2022 survey; share is our calculation (399 of 2,104)<sup><a href="#s29">29</a></sup>. Murders: FBI, 2020, via Pew<sup><a href="#s30">30</a></sup>. Mass shootings: four or more killed in public, Violence Project, via The Trace<sup><a href="#s31">31</a></sup>.</p>
+<p class="note">Owners: Washington Post-Ipsos, 2022 survey; share is our calculation (399 of 2,104)<sup><a href="#s31">31</a></sup>. Murders: FBI, 2020, via Pew<sup><a href="#s32">32</a></sup>. Mass shootings: four or more killed in public, Violence Project, via The Trace<sup><a href="#s33">33</a></sup>.</p>
 </div>
 </div>
 </section>
@@ -425,12 +434,12 @@
 <div class="wrap grid2">
 <div>
 <h2>Handguns are the most owned, and they do most of the killing</h2>
-<p>Most owners have a handgun, and handguns are used in a majority of gun murders. Rifles and shotguns are nearly as widely owned but used in few murders. In more than a third of cases, police don't record the type<sup><a href="#s32">32</a></sup><sup><a href="#s30">30</a></sup>.</p>
+<p>Most owners have a handgun, and handguns are used in a majority of gun murders. Rifles and shotguns are nearly as widely owned but used in few murders. In more than a third of cases, police don't record the type<sup><a href="#s34">34</a></sup><sup><a href="#s32">32</a></sup>.</p>
 </div>
 <div>
 <h3>Share of owners who have one vs. share of gun murders</h3>
 <div class="pair" id="typesPair" role="img" aria-label="Handguns: owned by 72% of gun owners, used in 59% of gun murders. Rifles: 62% and 3%. Shotguns: 54% and 1%."></div>
-<p class="note">Owners: Pew, 2017<sup><a href="#s32">32</a></sup>. Murders: FBI, 2020, via Pew; 36% type not recorded<sup><a href="#s30">30</a></sup>.</p>
+<p class="note">Owners: Pew, 2017<sup><a href="#s34">34</a></sup>. Murders: FBI, 2020, via Pew; 36% type not recorded<sup><a href="#s32">32</a></sup>.</p>
 </div>
 </div>
 </section>
@@ -439,23 +448,23 @@
 <div class="wrap grid2">
 <div>
 <h2>The 1994–2004 ban: mass-shooting deaths fell during it and rose after</h2>
-<p>The federal ban covered new assault weapons and magazines over 10 rounds, with older ones grandfathered. One peer-reviewed study found mass-shooting deaths averaged 5.3 a year during the ban, against 7.2 before and 25 after it expired, though it can't prove the ban caused the change<sup><a href="#s33">33</a></sup>.</p>
-<p>The Justice Department-funded review found mixed results: crimes with assault weapons fell, but use of other guns with large magazines held steady or rose. Its author estimates magazine limits could cut mass-shooting deaths by up to 11–15%<sup><a href="#s34">34</a></sup>. RAND rates the evidence on mass shootings as limited<sup><a href="#s23">23</a></sup>.</p>
+<p>The federal ban covered new assault weapons and magazines over 10 rounds, with older ones grandfathered. One peer-reviewed study found mass-shooting deaths averaged 5.3 a year during the ban, against 7.2 before and 25 after it expired, though it can't prove the ban caused the change<sup><a href="#s35">35</a></sup>.</p>
+<p>The Justice Department-funded review found mixed results: crimes with assault weapons fell, but use of other guns with large magazines held steady or rose. Its author estimates magazine limits could cut mass-shooting deaths by up to 11–15%<sup><a href="#s36">36</a></sup>. RAND rates the evidence on mass shootings as limited<sup><a href="#s25">25</a></sup>.</p>
 </div>
 <div>
 <h3>Mass-shooting deaths per year</h3>
 <div class="bars" id="awbCols" role="img" aria-label="Average mass-shooting deaths per year: before the ban 7.2, during the ban 5.3, after it expired 25"></div>
-<p class="note">Averages for 1981–1994, 1994–2004 and 2004–2017, from the study's authors<sup><a href="#s33">33</a></sup>.</p>
+<p class="note">Averages for 1981–1994, 1994–2004 and 2004–2017, from the study's authors<sup><a href="#s35">35</a></sup>.</p>
 </div>
 </div>
 <div class="wrap two">
 <div class="card"><h3>Supporters say</h3><ul>
-<li>These rifles and big magazines let one shooter kill more people quickly, and they recur in the deadliest attacks<sup><a href="#s31">31</a></sup>.</li>
-<li>Deaths were lower while the ban was in force<sup><a href="#s33">33</a></sup>.</li>
+<li>These rifles and big magazines let one shooter kill more people quickly, and they recur in the deadliest attacks<sup><a href="#s33">33</a></sup>.</li>
+<li>Deaths were lower while the ban was in force<sup><a href="#s35">35</a></sup>.</li>
 </ul></div>
 <div class="card"><h3>Skeptics say</h3><ul>
-<li>Rifles of any kind are about 3% of gun murders; handguns are the main problem<sup><a href="#s30">30</a></sup>.</li>
-<li>Tens of millions are already owned legally<sup><a href="#s28">28</a></sup>, and the federal review couldn't show a clear effect<sup><a href="#s34">34</a></sup>.</li>
+<li>Rifles of any kind are about 3% of gun murders; handguns are the main problem<sup><a href="#s32">32</a></sup>.</li>
+<li>Tens of millions are already owned legally<sup><a href="#s30">30</a></sup>, and the federal review couldn't show a clear effect<sup><a href="#s36">36</a></sup>.</li>
 </ul></div>
 </div>
 </section>
@@ -466,14 +475,14 @@
 <div class="wrap grid2">
 <div>
 <h2>How guns became a political flashpoint</h2>
-<p>The NRA helped write the 1934 and 1938 federal gun laws and backed the 1968 Gun Control Act. In 1977 a hard-line faction took over and set out to oppose all gun control; in 1980 the group made its first presidential endorsement<sup><a href="#s35">35</a></sup>.</p>
-<p>Overall support for stricter laws has swung from 78% in 1990 to 43% in 2011 and back to 56%, jumping after mass shootings such as Sandy Hook, Parkland and Uvalde, then fading. Underneath, views have sorted by politics: the gap between the two sides grew from 17 points in 2001 to 73 in 2026<sup><a href="#s7">7</a></sup>.</p>
-<p>Fear of new laws moves sales too: about 3 million extra guns were sold in the four months after Sandy Hook, with "buy gun" searches spiking when the president called for new laws<sup><a href="#s36">36</a></sup>.</p>
+<p>The NRA helped write the 1934 and 1938 federal gun laws and backed the 1968 Gun Control Act. In 1977 a hard-line faction took over and set out to oppose all gun control; in 1980 the group made its first presidential endorsement<sup><a href="#s37">37</a></sup>.</p>
+<p>Overall support for stricter laws has swung from 78% in 1990 to 43% in 2011 and back to 56%, jumping after mass shootings such as Sandy Hook, Parkland and Uvalde, then fading. Underneath, views have sorted by politics: the gap between the two sides grew from 17 points in 2001 to 73 in 2026<sup><a href="#s9">9</a></sup>.</p>
+<p>Fear of new laws moves sales too: about 3 million extra guns were sold in the four months after Sandy Hook, with "buy gun" searches spiking when the president called for new laws<sup><a href="#s38">38</a></sup>.</p>
 </div>
 <div>
 <h3>Want stricter gun sale laws, all adults</h3>
 <div class="line" id="partyLine" role="img" aria-label="Share wanting stricter gun sale laws: 78% in 1990, 43% in 2011, 58% after Sandy Hook, 67% after Parkland, 66% after Uvalde, 56% in 2026"></div>
-<p class="note">Gallup, 1990–2026<sup><a href="#s7">7</a></sup>.</p>
+<p class="note">Gallup, 1990–2026<sup><a href="#s9">9</a></sup>.</p>
 </div>
 </div>
 </section>
@@ -482,14 +491,14 @@
 <div class="wrap grid2">
 <div>
 <h2>Wide agreement on some limits; removal would need an amendment</h2>
-<p>Because the Court treats gun ownership as an individual right, banning guns at home would mean repealing or rewriting the Second Amendment: two-thirds of both houses of Congress, then three-quarters of the states, 38 of 50<sup><a href="#s37">37</a></sup>.</p>
-<p>Opinion is nowhere near that. Because non-owners are about two-thirds of adults, majorities back bans on high-capacity magazines and assault-style weapons even though most owners don't; both groups agree on keeping guns from people with mental illness<sup><a href="#s38">38</a></sup>, and 79% to 92% back background checks on all sales<sup><a href="#s39">39</a></sup>.</p>
+<p>Because the Court treats gun ownership as an individual right, banning guns at home would mean repealing or rewriting the Second Amendment: two-thirds of both houses of Congress, then three-quarters of the states, 38 of 50<sup><a href="#s39">39</a></sup>.</p>
+<p>Opinion is nowhere near that. Because non-owners are about two-thirds of adults, majorities back bans on high-capacity magazines and assault-style weapons even though most owners don't; both groups agree on keeping guns from people with mental illness<sup><a href="#s40">40</a></sup>, and 79% to 92% back background checks on all sales<sup><a href="#s41">41</a></sup>.</p>
 </div>
 <div>
 <h3>Support for gun measures, all adults</h3>
 <ul class="mixkey"><li><span class="sw a"></span> All adults</li><li><span class="sw o dot"></span> Gun owners</li><li><span class="sw v dot"></span> Non-owners</li></ul>
 <div class="bars" id="support" role="img" aria-label="Share in favor among all adults, gun owners and non-owners: bar buyers with mental illness 88%, 87%, 89%; buying age of 21, 79%, 68%, 86%; ban big magazines 66%, 45%, 78%; ban assault weapons 64%, 43%, 77%; shorter waits 30%, 44%, 22%; permitless carry 24%, 41%, 14%"></div>
-<p class="note">Pew, 2023<sup><a href="#s38">38</a></sup>. Non-owners are about two-thirds of adults, so the overall figure sits closer to their view<sup><a href="#s7">7</a></sup>.</p>
+<p class="note">Pew, 2023<sup><a href="#s40">40</a></sup>. Non-owners are about two-thirds of adults, so the overall figure sits closer to their view<sup><a href="#s9">9</a></sup>.</p>
 </div>
 </div>
 </section>
@@ -498,8 +507,8 @@
 <div class="wrap grid2">
 <div>
 <h2>The biggest buyback took 640,000 guns. The U.S. has 393 million.</h2>
-<p class="lede">Australia's 1996–97 recall took about one in five of its guns<sup><a href="#s40">40</a></sup>. The same share in the U.S. would be about 79 million, 120 times as many.</p>
-<p class="note">Australia<sup><a href="#s40">40</a></sup>; New Zealand<sup><a href="#s41">41</a></sup>; U.S. total<sup><a href="#s1">1</a></sup>. The 20% figure is our calculation.</p>
+<p class="lede">Australia's 1996–97 recall took about one in five of its guns<sup><a href="#s42">42</a></sup>. The same share in the U.S. would be about 79 million, 120 times as many.</p>
+<p class="note">Australia<sup><a href="#s42">42</a></sup>; New Zealand<sup><a href="#s43">43</a></sup>; U.S. total<sup><a href="#s1">1</a></sup>. The 20% figure is our calculation.</p>
 </div>
 <div>
 <h3>Guns collected, or that would need collecting</h3>
@@ -511,16 +520,16 @@
 <section class="band alt" id="tried">
 <div class="wrap">
 <h2>Australia and New Zealand: fewer mass killings, unclear effect on deaths</h2>
-<p>After a 1996 massacre, Australia banned and bought back semiautomatic and pump-action guns. In the 18 years before, it had 13 shootings that killed five or more; in the 20 years after, none. Gun deaths fell faster afterward (about 5% a year vs. 3%), but non-gun suicides and homicides fell faster too, so the authors say the drop can't be pinned on the law<sup><a href="#s42">42</a></sup>.</p>
-<p>New Zealand's 2019 buyback collected 61,332 guns, but nobody knows how many are left: estimates of the banned guns ran from 55,000 to 240,000<sup><a href="#s41">41</a></sup>. Voluntary U.S. buybacks collect a tiny share of guns, and the evidence that they work is "limited and mixed at best"<sup><a href="#s43">43</a></sup>.</p>
+<p>After a 1996 massacre, Australia banned and bought back semiautomatic and pump-action guns. In the 18 years before, it had 13 shootings that killed five or more; in the 20 years after, none. Gun deaths fell faster afterward (about 5% a year vs. 3%), but non-gun suicides and homicides fell faster too, so the authors say the drop can't be pinned on the law<sup><a href="#s44">44</a></sup>.</p>
+<p>New Zealand's 2019 buyback collected 61,332 guns, but nobody knows how many are left: estimates of the banned guns ran from 55,000 to 240,000<sup><a href="#s43">43</a></sup>. Voluntary U.S. buybacks collect a tiny share of guns, and the evidence that they work is "limited and mixed at best"<sup><a href="#s45">45</a></sup>.</p>
 <div class="two">
 <div class="card"><h3>Supporters expect</h3><ul>
-<li>Fewer mass killings, as in Australia<sup><a href="#s42">42</a></sup>.</li>
-<li>Fewer suicides: a handgun at home multiplies suicide risk<sup><a href="#s19">19</a></sup>, and suicides are most gun deaths<sup><a href="#s3">3</a></sup>.</li>
+<li>Fewer mass killings, as in Australia<sup><a href="#s44">44</a></sup>.</li>
+<li>Fewer suicides: a handgun at home multiplies suicide risk<sup><a href="#s21">21</a></sup>, and suicides are most gun deaths<sup><a href="#s3">3</a></sup>.</li>
 </ul></div>
 <div class="card"><h3>Skeptics expect</h3><ul>
-<li>Low compliance with 393 million guns in circulation<sup><a href="#s1">1</a></sup>; even New Zealand couldn't count what was left<sup><a href="#s41">41</a></sup>.</li>
-<li>Little change in overall deaths, as in Australia's trend<sup><a href="#s40">40</a></sup>, and lost self-defense<sup><a href="#s17">17</a></sup>. Mexico has a ninth as many guns per person but four times the gun homicide rate<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup>.</li>
+<li>Low compliance with 393 million guns in circulation<sup><a href="#s1">1</a></sup>; even New Zealand couldn't count what was left<sup><a href="#s43">43</a></sup>.</li>
+<li>Little change in overall deaths, as in Australia's trend<sup><a href="#s42">42</a></sup>, and lost self-defense<sup><a href="#s19">19</a></sup>. Mexico has a ninth as many guns per person but four times the gun homicide rate<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup>.</li>
 </ul></div>
 </div>
 </div>
@@ -532,14 +541,14 @@
 <div class="scroll"><table class="score">
 <thead><tr><th>Claim</th><th>Verdict</th><th>Why</th></tr></thead>
 <tbody>
-<tr><td>"The U.S. has the worst gun violence in the world."</td><td><span class="verdict part">Overstated</span></td><td>Worst among rich countries<sup><a href="#s44">44</a></sup>, but 16th of 204 overall<sup><a href="#s45">45</a></sup>.</td></tr>
-<tr><td>"Gun violence is a big-city crime problem."</td><td><span class="verdict not">Not supported</span></td><td>62% of gun deaths are suicides<sup><a href="#s3">3</a></sup>; rural death rates run 37% higher<sup><a href="#s22">22</a></sup>.</td></tr>
-<tr><td>"Stricter gun laws save lives."</td><td><span class="verdict part">Partly</span></td><td>Strong-law states have far lower gun death rates<sup><a href="#s3">3</a></sup><sup><a href="#s23">23</a></sup>, but ownership and rurality differ too; safe-storage and age laws have the best evidence<sup><a href="#s24">24</a></sup>.</td></tr>
-<tr><td>"Banning assault weapons would cut mass-shooting deaths."</td><td><span class="verdict part">Partly</span></td><td>Mass-shooting deaths fell during the 1994–2004 ban and rose after<sup><a href="#s33">33</a></sup>; studies can't prove the ban caused it<sup><a href="#s34">34</a></sup><sup><a href="#s24">24</a></sup>.</td></tr>
-<tr><td>"Guns are used far more for defense than crime."</td><td><span class="verdict con">Contested</span></td><td>Federal survey: ~65,000 defensive uses vs. ~454,000 gun crimes a year<sup><a href="#s18">18</a></sup>; private surveys find more<sup><a href="#s17">17</a></sup>.</td></tr>
-<tr><td>"A gun at home makes you safer."</td><td><span class="verdict con">Depends</span></td><td>Defensive use is real<sup><a href="#s17">17</a></sup>, but handgun owners' suicide risk is about 4 times higher<sup><a href="#s19">19</a></sup>.</td></tr>
-<tr><td>"Australia proves gun bans work."</td><td><span class="verdict part">Partly</span></td><td>Mass killings stopped for 20 years; the effect on total deaths is unclear<sup><a href="#s42">42</a></sup>.</td></tr>
-<tr><td>"The government could just take the guns."</td><td><span class="verdict not">Not supported</span></td><td>It would take a constitutional amendment<sup><a href="#s37">37</a></sup> and a recall 600 times Australia's<sup><a href="#s1">1</a></sup><sup><a href="#s40">40</a></sup>.</td></tr>
+<tr><td>"The U.S. has the worst gun violence in the world."</td><td><span class="verdict part">Overstated</span></td><td>Worst among rich countries<sup><a href="#s5">5</a></sup>, but 16th of 204 overall<sup><a href="#s6">6</a></sup>.</td></tr>
+<tr><td>"Gun violence is a big-city crime problem."</td><td><span class="verdict not">Not supported</span></td><td>62% of gun deaths are suicides<sup><a href="#s3">3</a></sup>; rural death rates run 37% higher<sup><a href="#s24">24</a></sup>.</td></tr>
+<tr><td>"Stricter gun laws save lives."</td><td><span class="verdict part">Partly</span></td><td>Strong-law states have far lower gun death rates<sup><a href="#s3">3</a></sup><sup><a href="#s25">25</a></sup>, but ownership and rurality differ too; safe-storage and age laws have the best evidence<sup><a href="#s26">26</a></sup>.</td></tr>
+<tr><td>"Banning assault weapons would cut mass-shooting deaths."</td><td><span class="verdict part">Partly</span></td><td>Mass-shooting deaths fell during the 1994–2004 ban and rose after<sup><a href="#s35">35</a></sup>; studies can't prove the ban caused it<sup><a href="#s36">36</a></sup><sup><a href="#s26">26</a></sup>.</td></tr>
+<tr><td>"Guns are used far more for defense than crime."</td><td><span class="verdict con">Contested</span></td><td>Federal survey: ~65,000 defensive uses vs. ~454,000 gun crimes a year<sup><a href="#s20">20</a></sup>; private surveys find more<sup><a href="#s19">19</a></sup>.</td></tr>
+<tr><td>"A gun at home makes you safer."</td><td><span class="verdict con">Depends</span></td><td>Defensive use is real<sup><a href="#s19">19</a></sup>, but handgun owners' suicide risk is about 4 times higher<sup><a href="#s21">21</a></sup>.</td></tr>
+<tr><td>"Australia proves gun bans work."</td><td><span class="verdict part">Partly</span></td><td>Mass killings stopped for 20 years; the effect on total deaths is unclear<sup><a href="#s44">44</a></sup>.</td></tr>
+<tr><td>"The government could just take the guns."</td><td><span class="verdict not">Not supported</span></td><td>It would take a constitutional amendment<sup><a href="#s39">39</a></sup> and a recall 600 times Australia's<sup><a href="#s1">1</a></sup><sup><a href="#s42">42</a></sup>.</td></tr>
 </tbody></table></div>
 </div>
 </section>
@@ -548,20 +557,20 @@
 <div class="wrap">
 <p class="eyebrow">Bottom line</p>
 <h2>Most gun deaths are suicides, and the real debate is over limits, not removal.</h2>
-<p class="lede">The U.S. stands apart from other rich countries in both guns and gun deaths. But the typical gun death is a suicide, not a street or mass shooting, and gun homicides have fallen since 2021. Courts treat ownership as an individual right, so policy fights are about who can own what, and where. The evidence leans toward specific limits saving some lives, but it rarely shows how many<sup><a href="#s24">24</a></sup>.</p>
+<p class="lede">The U.S. stands apart from other rich countries in both guns and gun deaths. But the typical gun death is a suicide, not a street or mass shooting, and gun homicides have fallen since 2021. Courts treat ownership as an individual right, so policy fights are about who can own what, and where. The evidence leans toward specific limits saving some lives, but it rarely shows how many<sup><a href="#s26">26</a></sup>.</p>
 <div class="bl-grid">
 <div><h3>What the data settles</h3><ul>
 <li>The U.S. has the most civilian guns, about 120 per 100 people<sup><a href="#s1">1</a></sup>.</li>
-<li>Its gun homicide rate is many times that of rich peers<sup><a href="#s44">44</a></sup>.</li>
-<li>62% of gun deaths are suicides<sup><a href="#s3">3</a></sup>; handgun owners face far higher suicide risk<sup><a href="#s19">19</a></sup>.</li>
-<li>Safe-storage and minimum-age laws cut youth gun deaths<sup><a href="#s24">24</a></sup>.</li>
-<li>Removing guns would need a constitutional amendment<sup><a href="#s37">37</a></sup>.</li>
+<li>Its gun homicide rate is many times that of rich peers<sup><a href="#s5">5</a></sup>.</li>
+<li>62% of gun deaths are suicides<sup><a href="#s3">3</a></sup>; handgun owners face far higher suicide risk<sup><a href="#s21">21</a></sup>.</li>
+<li>Safe-storage and minimum-age laws cut youth gun deaths<sup><a href="#s26">26</a></sup>.</li>
+<li>Removing guns would need a constitutional amendment<sup><a href="#s39">39</a></sup>.</li>
 </ul></div>
 <div><h3>Still contested</h3><ul>
-<li>How much an assault-weapons ban cuts mass-shooting deaths<sup><a href="#s33">33</a></sup><sup><a href="#s34">34</a></sup>.</li>
-<li>How often guns are used in self-defense<sup><a href="#s17">17</a></sup>.</li>
-<li>Whether Australia's buyback cut deaths beyond existing trends<sup><a href="#s42">42</a></sup><sup><a href="#s40">40</a></sup>.</li>
-<li>What the founders meant by the militia clause<sup><a href="#s13">13</a></sup>.</li>
+<li>How much an assault-weapons ban cuts mass-shooting deaths<sup><a href="#s35">35</a></sup><sup><a href="#s36">36</a></sup>.</li>
+<li>How often guns are used in self-defense<sup><a href="#s19">19</a></sup>.</li>
+<li>Whether Australia's buyback cut deaths beyond existing trends<sup><a href="#s44">44</a></sup><sup><a href="#s42">42</a></sup>.</li>
+<li>What the founders meant by the militia clause<sup><a href="#s15">15</a></sup>.</li>
 </ul></div>
 <div><h3>Where it comes down to values</h3><ul>
 <li>Individual liberty and self-reliance vs. collective safety.</li>
@@ -583,47 +592,47 @@
 <li id="s2"><a href="https://ourworldindata.org/grapher/homicide-rates-from-firearms">Firearm homicide rates per 100,000 by country, latest year available (Our World in Data, UNODC data, 2025)</a> <span class="lean">nonpartisan, UN data</span></li>
 <li id="s3"><a href="https://www.pewresearch.org/short-reads/2026/04/28/what-the-data-says-about-gun-deaths-in-the-us/">What the data says about gun deaths in the U.S.: 2024 totals, suicide and homicide rates since 1968, states, mass shootings (Pew Research Center, Apr 2026)</a> <span class="lean">nonpartisan, CDC data</span></li>
 <li id="s4"><a href="https://www.pewresearch.org/short-reads/2024/07/24/key-facts-about-americans-and-guns/">Key facts about Americans and guns: ownership by community and party, reasons for owning (Pew Research Center, Jul 2024)</a> <span class="lean">nonpartisan</span></li>
-<li id="s5"><a href="https://www.smallarmssurvey.org/sites/default/files/SAS-BP-Civilian-held-firearms-annexe-REV1.pdf">Civilian-held firearms by country, 2017: estimated guns per 100 residents (Small Arms Survey, annex, June 2018)</a> <span class="lean">independent</span></li>
-<li id="s6"><a href="https://www.rand.org/pubs/tools/TL354.html">State-level estimates of household firearm ownership, 1980–2016 (RAND, Apr 2020)</a> <span class="lean">nonpartisan</span></li>
-<li id="s7"><a href="https://news.gallup.com/poll/716537/majorities-favor-stricter-gun-laws-assault-rifle-ban.aspx">Majorities favor stricter gun laws, assault rifle ban; household ownership by party (Gallup, Nov 2026)</a> <span class="lean">nonpartisan</span></li>
-<li id="s8"><a href="https://en.wikipedia.org/wiki/Constitutional_carry">Constitutional (permitless) carry: the 29 states that allow concealed carry without a permit, with year enacted (Wikipedia, 2025)</a> <span class="lean">reference</span></li>
-<li id="s9"><a href="https://hsph.harvard.edu/research/injury-control/firearms-research/gun-ownership">Gun ownership: 3% of adults own half of U.S. guns; owners average 4.8, median 2; the 8% of owners with 10+ hold 39% (Azrael et al., 2015 National Firearms Survey, via Harvard Injury Control Research Center)</a> <span class="lean">peer-reviewed</span></li>
-<li id="s10"><a href="https://www.thetrace.org/2016/09/gun-super-owners-harvard-survey">America's gun "super-owners": 3% of adults, 17 guns on average, who they are (The Trace, Sep 2016, Harvard/Northeastern survey data)</a> <span class="lean">news, Harvard survey data</span></li>
-<li id="s11"><a href="https://www.rsfjournal.org/content/3/5/38">The stock and flow of U.S. firearms: 22% of adults own a gun; 48% of owners have 1–2 guns (14% of the stock), 8% have 10+ (39%) (Azrael et al., RSF Journal, 2017)</a> <span class="lean">peer-reviewed</span></li>
-<li id="s12"><a href="https://www.britannica.com/topic/Second-Amendment/Introduction">Second Amendment: text, 1791 adoption, Miller (1939), Heller (2008), McDonald (2010) (Encyclopaedia Britannica)</a> <span class="lean">reference</span></li>
-<li id="s13"><a href="https://www.law.cornell.edu/constitution-conan/amendment-2/historical-background-of-the-second-amendment">Historical background of the Second Amendment: English Bill of Rights, militias, standing armies (Constitution Annotated, Cornell LII)</a> <span class="lean">reference</span></li>
-<li id="s14"><a href="https://www.supremecourt.gov/opinions/07pdf/07-290.pdf">District of Columbia v. Heller, opinion of the Court (U.S. Supreme Court, Jun 2008)</a> <span class="lean">government</span></li>
-<li id="s15"><a href="https://www.oag.ca.gov/ogvp/bruen">What Bruen struck down and what states may still regulate (California Attorney General, 2022)</a> <span class="lean">government, gun-control state</span></li>
-<li id="s16"><a href="https://comparativeconstitutionsproject.org/wp-content/uploads/right_to_bear_arms.pdf">Right to bear arms: only Guatemala, Mexico and the U.S. have one in their constitutions (Comparative Constitutions Project, 2008)</a> <span class="lean">nonpartisan</span></li>
-<li id="s17"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11540955/">Levels and changes in defensive firearm use by U.S. crime victims, 1987–2021 (McDowall et al., American Journal of Public Health, Dec 2024)</a> <span class="lean">peer-reviewed</span></li>
-<li id="s18"><a href="https://bjs.ojp.gov/document/tpfv9323.pdf">Trends and Patterns in Firearm Violence, 1993–2023: about 454,200 nonfatal firearm victimizations a year, 2018–2022 (Bureau of Justice Statistics, Nov 2024)</a> <span class="lean">government</span></li>
-<li id="s19"><a href="https://med.stanford.edu/news/all-news/2020/06/handgun-ownership-associated-with-much-higher-suicide-risk.html">Handgun ownership and suicide in California, 26 million adults followed 2004–2016 (Studdert et al., NEJM, Jun 2020; Stanford summary)</a> <span class="lean">peer-reviewed</span></li>
-<li id="s20"><a href="https://pubmed.ncbi.nlm.nih.gov/35377715/">Homicide deaths among adult cohabitants of handgun owners in California, 2004–2016 (Studdert et al., Annals of Internal Medicine, Apr 2022)</a> <span class="lean">peer-reviewed</span></li>
-<li id="s21"><a href="https://publichealth.jhu.edu/sites/default/files/2026-07/2024-CGVS-gun-violence-in-the-united-states.pdf">Gun violence in the United States, 2024: guns the leading cause of death for ages 1–17 (Johns Hopkins Center for Gun Violence Solutions, Jul 2026)</a> <span class="lean">gun-control side, CDC data</span></li>
-<li id="s22"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10134042/">Firearm death rates in rural vs. urban U.S. counties, 2001–2020 (Reeping et al., JAMA Surgery, Apr 2023)</a> <span class="lean">peer-reviewed</span></li>
-<li id="s23"><a href="https://vpc.org/press/states-with-weaker-gun-laws-and-higher-gun-ownership-have-highest-gun-death-rates-new-2024-data-confirm/">States with weaker gun laws and higher gun ownership have the highest gun death rates (Violence Policy Center, Feb 2026)</a> <span class="lean">gun-control side, CDC data</span></li>
-<li id="s24"><a href="https://www.rand.org/research/gun-policy.html">Gun Policy in America: what the research says about each policy (RAND, 2026)</a> <span class="lean">nonpartisan</span></li>
-<li id="s25"><a href="https://www.apa.org/news/press/releases/2019/08/fear-mass-shooting">One-third of U.S. adults say fear of mass shootings keeps them from some places or events; 79% report stress (American Psychological Association / Harris Poll, Aug 2019)</a> <span class="lean">nonpartisan</span></li>
-<li id="s26"><a href="https://www.pewresearch.org/short-reads/2024/04/11/about-1-in-4-us-teachers-say-their-school-went-into-a-gun-related-lockdown-in-the-last-school-year/">About 1 in 4 U.S. teachers say their school went into a gun-related lockdown in the last school year (Pew Research Center, Apr 2024)</a> <span class="lean">nonpartisan</span></li>
-<li id="s27"><a href="https://www.pewresearch.org/politics/2023/06/28/gun-violence-widely-viewed-as-a-major-and-growing-national-problem/">Gun violence widely viewed as a major and growing national problem; views of whether ownership increases safety, by ownership (Pew Research Center, Jun 2023)</a> <span class="lean">nonpartisan</span></li>
-<li id="s28"><a href="https://shootingindustry.com/industry-news/nssf-report-reveals-record-32-million-modern-sporting-rifles-in-circulation/">More than 32 million AR- and AK-style "modern sporting rifles" produced or imported since 1990 (NSSF report via Shooting Industry, Feb 2026)</a> <span class="lean">gun industry</span></li>
-<li id="s29"><a href="https://www.ipsos.com/en-us/most-ar-15-gun-owners-own-ar-15s-protect-their-self-family-and-property">Most AR-15 owners own them for protection; 399 of 2,104 gun owners surveyed own one (Washington Post-Ipsos, Oct 2022)</a> <span class="lean">news</span></li>
-<li id="s30"><a href="https://www.pewresearch.org/fact-tank/2022/02/03/what-the-data-says-about-gun-deaths-in-the-u-s/">What the data says about gun deaths: handguns 59%, rifles 3% of 2020 gun murders (Pew Research Center, FBI data, 2022)</a> <span class="lean">nonpartisan, FBI data</span></li>
-<li id="s31"><a href="https://thetrace.org/2023/07/mass-shooting-type-of-gun-used-data">What guns are used in mass shootings: assault weapons in 28% since 1966, 59% in the last three years (The Trace, Violence Project data, Jul 2023)</a> <span class="lean">gun-control-leaning outlet, Violence Project data</span></li>
-<li id="s32"><a href="https://www.pewresearch.org/social-trends/2017/06/22/the-demographics-of-gun-ownership/">The demographics of gun ownership: 72% of owners have a handgun, 62% a rifle, 54% a shotgun (Pew Research Center, Jun 2017)</a> <span class="lean">nonpartisan</span></li>
-<li id="s33"><a href="https://theconversation.com/did-the-assault-weapons-ban-of-1994-bring-down-mass-shootings-heres-what-the-data-tells-us-184430">Did the 1994 assault weapons ban bring down mass shootings? Study authors on their 2019 peer-reviewed analysis (The Conversation, 2022)</a> <span class="lean">peer-reviewed</span></li>
-<li id="s34"><a href="https://www.factcheck.org/2021/03/factchecking-bidens-claim-that-assault-weapons-ban-worked/">Fact-checking the claim that the assault weapons ban worked: the DOJ-funded Koper reviews (FactCheck.org, Mar 2021)</a> <span class="lean">independent</span></li>
-<li id="s35"><a href="https://www.npr.org/2017/10/10/556578593/the-nra-wasnt-always-against-gun-restrictions">The NRA wasn't always against gun restrictions (NPR, Oct 2017)</a> <span class="lean">news</span></li>
-<li id="s36"><a href="https://www.aaas.org/news/after-sandy-hook-gun-sales-and-accidental-deaths-firearms-surged">After Sandy Hook, gun sales and accidental firearm deaths surged (Levine &amp; McKnight, Science, Dec 2017)</a> <span class="lean">peer-reviewed</span></li>
-<li id="s37"><a href="https://www.law.cornell.edu/constitution/articlev">Article V: how the Constitution is amended (U.S. Constitution, Cornell LII)</a> <span class="lean">reference</span></li>
-<li id="s38"><a href="https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/">Americans’ views of specific gun policy proposals, by gun ownership and party (Pew Research Center, Jun 2023)</a> <span class="lean">nonpartisan</span></li>
-<li id="s39"><a href="https://publicpulse.stanford.edu/gunpolicy/background-checks-and-waiting-periods">Background checks and waiting periods: national poll results, 2022–2023 (Stanford Public Pulse)</a> <span class="lean">nonpartisan</span></li>
-<li id="s40"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6187796/">The effect of Australia’s National Firearms Agreement on suicide and homicide, 1978–2015: about 640,000 guns recalled (Gilmour et al., American Journal of Public Health, 2018)</a> <span class="lean">peer-reviewed</span></li>
-<li id="s41"><a href="https://oag.parliament.nz/2020/firearms-buy-back/overview.htm">New Zealand’s 2019 firearms buy-back: 61,332 guns collected, stock unknown (Office of the Auditor-General, May 2020)</a> <span class="lean">government</span></li>
-<li id="s42"><a href="https://lighthouse.mq.edu.au/media-releases/australia-20-years-after-gun-reform-no-mass-shootings,-declining-firearm-deaths">Australia 20 years after gun reform: no mass shootings, faster-falling gun deaths (Chapman et al., JAMA 2016; Macquarie University summary)</a> <span class="lean">peer-reviewed</span></li>
-<li id="s43"><a href="https://www.rand.org/pubs/research_reports/RRA243-7.html">Gun buyback programs in the United States: evidence "limited and mixed at best" (RAND, Jan 2023)</a> <span class="lean">nonpartisan</span></li>
-<li id="s44"><a href="https://www.healthdata.org/acting-data/gun-violence-united-states-outlier">On gun violence, the United States is an outlier: U.S. gun homicide rate vs. France, Australia, Germany, 2021 (IHME, updated Oct 2023)</a> <span class="lean">independent</span></li>
-<li id="s45"><a href="https://commonwealthfund.org/sites/default/files/2024-10/PDF_Gumas_health_costs_gun_violence_chartpack_final.pdf">U.S. firearm mortality ranks 16th of 204 countries and territories, IHME data (Commonwealth Fund, Oct 2024)</a> <span class="lean">nonpartisan</span></li>
+<li id="s5"><a href="https://www.healthdata.org/acting-data/gun-violence-united-states-outlier">On gun violence, the United States is an outlier: U.S. gun homicide rate vs. France, Australia, Germany, 2021 (IHME, updated Oct 2023)</a> <span class="lean">independent</span></li>
+<li id="s6"><a href="https://commonwealthfund.org/sites/default/files/2024-10/PDF_Gumas_health_costs_gun_violence_chartpack_final.pdf">U.S. firearm mortality ranks 16th of 204 countries and territories, IHME data (Commonwealth Fund, Oct 2024)</a> <span class="lean">nonpartisan</span></li>
+<li id="s7"><a href="https://www.smallarmssurvey.org/sites/default/files/SAS-BP-Civilian-held-firearms-annexe-REV1.pdf">Civilian-held firearms by country, 2017: estimated guns per 100 residents (Small Arms Survey, annex, June 2018)</a> <span class="lean">independent</span></li>
+<li id="s8"><a href="https://www.rand.org/pubs/tools/TL354.html">State-level estimates of household firearm ownership, 1980–2016 (RAND, Apr 2020)</a> <span class="lean">nonpartisan</span></li>
+<li id="s9"><a href="https://news.gallup.com/poll/716537/majorities-favor-stricter-gun-laws-assault-rifle-ban.aspx">Majorities favor stricter gun laws, assault rifle ban; household ownership by party (Gallup, Nov 2026)</a> <span class="lean">nonpartisan</span></li>
+<li id="s10"><a href="https://en.wikipedia.org/wiki/Constitutional_carry">Constitutional (permitless) carry: the 29 states that allow concealed carry without a permit, with year enacted (Wikipedia, 2025)</a> <span class="lean">reference</span></li>
+<li id="s11"><a href="https://hsph.harvard.edu/research/injury-control/firearms-research/gun-ownership">Gun ownership: 3% of adults own half of U.S. guns; owners average 4.8, median 2; the 8% of owners with 10+ hold 39% (Azrael et al., 2015 National Firearms Survey, via Harvard Injury Control Research Center)</a> <span class="lean">peer-reviewed</span></li>
+<li id="s12"><a href="https://www.thetrace.org/2016/09/gun-super-owners-harvard-survey">America's gun "super-owners": 3% of adults, 17 guns on average, who they are (The Trace, Sep 2016, Harvard/Northeastern survey data)</a> <span class="lean">news, Harvard survey data</span></li>
+<li id="s13"><a href="https://www.rsfjournal.org/content/3/5/38">The stock and flow of U.S. firearms: 22% of adults own a gun; 48% of owners have 1–2 guns (14% of the stock), 8% have 10+ (39%) (Azrael et al., RSF Journal, 2017)</a> <span class="lean">peer-reviewed</span></li>
+<li id="s14"><a href="https://www.britannica.com/topic/Second-Amendment/Introduction">Second Amendment: text, 1791 adoption, Miller (1939), Heller (2008), McDonald (2010) (Encyclopaedia Britannica)</a> <span class="lean">reference</span></li>
+<li id="s15"><a href="https://www.law.cornell.edu/constitution-conan/amendment-2/historical-background-of-the-second-amendment">Historical background of the Second Amendment: English Bill of Rights, militias, standing armies (Constitution Annotated, Cornell LII)</a> <span class="lean">reference</span></li>
+<li id="s16"><a href="https://www.supremecourt.gov/opinions/07pdf/07-290.pdf">District of Columbia v. Heller, opinion of the Court (U.S. Supreme Court, Jun 2008)</a> <span class="lean">government</span></li>
+<li id="s17"><a href="https://www.oag.ca.gov/ogvp/bruen">What Bruen struck down and what states may still regulate (California Attorney General, 2022)</a> <span class="lean">government, gun-control state</span></li>
+<li id="s18"><a href="https://comparativeconstitutionsproject.org/wp-content/uploads/right_to_bear_arms.pdf">Right to bear arms: only Guatemala, Mexico and the U.S. have one in their constitutions (Comparative Constitutions Project, 2008)</a> <span class="lean">nonpartisan</span></li>
+<li id="s19"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11540955/">Levels and changes in defensive firearm use by U.S. crime victims, 1987–2021 (McDowall et al., American Journal of Public Health, Dec 2024)</a> <span class="lean">peer-reviewed</span></li>
+<li id="s20"><a href="https://bjs.ojp.gov/document/tpfv9323.pdf">Trends and Patterns in Firearm Violence, 1993–2023: about 454,200 nonfatal firearm victimizations a year, 2018–2022 (Bureau of Justice Statistics, Nov 2024)</a> <span class="lean">government</span></li>
+<li id="s21"><a href="https://med.stanford.edu/news/all-news/2020/06/handgun-ownership-associated-with-much-higher-suicide-risk.html">Handgun ownership and suicide in California, 26 million adults followed 2004–2016 (Studdert et al., NEJM, Jun 2020; Stanford summary)</a> <span class="lean">peer-reviewed</span></li>
+<li id="s22"><a href="https://pubmed.ncbi.nlm.nih.gov/35377715/">Homicide deaths among adult cohabitants of handgun owners in California, 2004–2016 (Studdert et al., Annals of Internal Medicine, Apr 2022)</a> <span class="lean">peer-reviewed</span></li>
+<li id="s23"><a href="https://publichealth.jhu.edu/sites/default/files/2026-07/2024-CGVS-gun-violence-in-the-united-states.pdf">Gun violence in the United States, 2024: guns the leading cause of death for ages 1–17 (Johns Hopkins Center for Gun Violence Solutions, Jul 2026)</a> <span class="lean">gun-control side, CDC data</span></li>
+<li id="s24"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10134042/">Firearm death rates in rural vs. urban U.S. counties, 2001–2020 (Reeping et al., JAMA Surgery, Apr 2023)</a> <span class="lean">peer-reviewed</span></li>
+<li id="s25"><a href="https://vpc.org/press/states-with-weaker-gun-laws-and-higher-gun-ownership-have-highest-gun-death-rates-new-2024-data-confirm/">States with weaker gun laws and higher gun ownership have the highest gun death rates (Violence Policy Center, Feb 2026)</a> <span class="lean">gun-control side, CDC data</span></li>
+<li id="s26"><a href="https://www.rand.org/research/gun-policy.html">Gun Policy in America: what the research says about each policy (RAND, 2026)</a> <span class="lean">nonpartisan</span></li>
+<li id="s27"><a href="https://www.apa.org/news/press/releases/2019/08/fear-mass-shooting">One-third of U.S. adults say fear of mass shootings keeps them from some places or events; 79% report stress (American Psychological Association / Harris Poll, Aug 2019)</a> <span class="lean">nonpartisan</span></li>
+<li id="s28"><a href="https://www.pewresearch.org/short-reads/2024/04/11/about-1-in-4-us-teachers-say-their-school-went-into-a-gun-related-lockdown-in-the-last-school-year/">About 1 in 4 U.S. teachers say their school went into a gun-related lockdown in the last school year (Pew Research Center, Apr 2024)</a> <span class="lean">nonpartisan</span></li>
+<li id="s29"><a href="https://www.pewresearch.org/politics/2023/06/28/gun-violence-widely-viewed-as-a-major-and-growing-national-problem/">Gun violence widely viewed as a major and growing national problem; views of whether ownership increases safety, by ownership (Pew Research Center, Jun 2023)</a> <span class="lean">nonpartisan</span></li>
+<li id="s30"><a href="https://shootingindustry.com/industry-news/nssf-report-reveals-record-32-million-modern-sporting-rifles-in-circulation/">More than 32 million AR- and AK-style "modern sporting rifles" produced or imported since 1990 (NSSF report via Shooting Industry, Feb 2026)</a> <span class="lean">gun industry</span></li>
+<li id="s31"><a href="https://www.ipsos.com/en-us/most-ar-15-gun-owners-own-ar-15s-protect-their-self-family-and-property">Most AR-15 owners own them for protection; 399 of 2,104 gun owners surveyed own one (Washington Post-Ipsos, Oct 2022)</a> <span class="lean">news</span></li>
+<li id="s32"><a href="https://www.pewresearch.org/fact-tank/2022/02/03/what-the-data-says-about-gun-deaths-in-the-u-s/">What the data says about gun deaths: handguns 59%, rifles 3% of 2020 gun murders (Pew Research Center, FBI data, 2022)</a> <span class="lean">nonpartisan, FBI data</span></li>
+<li id="s33"><a href="https://thetrace.org/2023/07/mass-shooting-type-of-gun-used-data">What guns are used in mass shootings: assault weapons in 28% since 1966, 59% in the last three years (The Trace, Violence Project data, Jul 2023)</a> <span class="lean">gun-control-leaning outlet, Violence Project data</span></li>
+<li id="s34"><a href="https://www.pewresearch.org/social-trends/2017/06/22/the-demographics-of-gun-ownership/">The demographics of gun ownership: 72% of owners have a handgun, 62% a rifle, 54% a shotgun (Pew Research Center, Jun 2017)</a> <span class="lean">nonpartisan</span></li>
+<li id="s35"><a href="https://theconversation.com/did-the-assault-weapons-ban-of-1994-bring-down-mass-shootings-heres-what-the-data-tells-us-184430">Did the 1994 assault weapons ban bring down mass shootings? Study authors on their 2019 peer-reviewed analysis (The Conversation, 2022)</a> <span class="lean">peer-reviewed</span></li>
+<li id="s36"><a href="https://www.factcheck.org/2021/03/factchecking-bidens-claim-that-assault-weapons-ban-worked/">Fact-checking the claim that the assault weapons ban worked: the DOJ-funded Koper reviews (FactCheck.org, Mar 2021)</a> <span class="lean">independent</span></li>
+<li id="s37"><a href="https://www.npr.org/2017/10/10/556578593/the-nra-wasnt-always-against-gun-restrictions">The NRA wasn't always against gun restrictions (NPR, Oct 2017)</a> <span class="lean">news</span></li>
+<li id="s38"><a href="https://www.aaas.org/news/after-sandy-hook-gun-sales-and-accidental-deaths-firearms-surged">After Sandy Hook, gun sales and accidental firearm deaths surged (Levine &amp; McKnight, Science, Dec 2017)</a> <span class="lean">peer-reviewed</span></li>
+<li id="s39"><a href="https://www.law.cornell.edu/constitution/articlev">Article V: how the Constitution is amended (U.S. Constitution, Cornell LII)</a> <span class="lean">reference</span></li>
+<li id="s40"><a href="https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/">Americans’ views of specific gun policy proposals, by gun ownership and party (Pew Research Center, Jun 2023)</a> <span class="lean">nonpartisan</span></li>
+<li id="s41"><a href="https://publicpulse.stanford.edu/gunpolicy/background-checks-and-waiting-periods">Background checks and waiting periods: national poll results, 2022–2023 (Stanford Public Pulse)</a> <span class="lean">nonpartisan</span></li>
+<li id="s42"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6187796/">The effect of Australia’s National Firearms Agreement on suicide and homicide, 1978–2015: about 640,000 guns recalled (Gilmour et al., American Journal of Public Health, 2018)</a> <span class="lean">peer-reviewed</span></li>
+<li id="s43"><a href="https://oag.parliament.nz/2020/firearms-buy-back/overview.htm">New Zealand’s 2019 firearms buy-back: 61,332 guns collected, stock unknown (Office of the Auditor-General, May 2020)</a> <span class="lean">government</span></li>
+<li id="s44"><a href="https://lighthouse.mq.edu.au/media-releases/australia-20-years-after-gun-reform-no-mass-shootings,-declining-firearm-deaths">Australia 20 years after gun reform: no mass shootings, faster-falling gun deaths (Chapman et al., JAMA 2016; Macquarie University summary)</a> <span class="lean">peer-reviewed</span></li>
+<li id="s45"><a href="https://www.rand.org/pubs/research_reports/RRA243-7.html">Gun buyback programs in the United States: evidence "limited and mixed at best" (RAND, Jan 2023)</a> <span class="lean">nonpartisan</span></li>
 </ul>
 </div>
 </section>
@@ -632,8 +641,8 @@
 <span><svg class="mark2" width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 18h84a10 10 0 0 1 10 10v50a10 10 0 0 1-10 10H50l-20 18V88H18A10 10 0 0 1 8 78V28a10 10 0 0 1 10-10z"></path><rect class="lo" x="30" y="58" width="14" height="18"></rect><rect class="lo" x="53" y="46" width="14" height="30"></rect><rect class="hi" x="76" y="32" width="14" height="44"></rect></svg>Real vs. Rhetoric · Every figure linked to its source · Corrections welcome</span>
 <nav aria-label="Footer"><a href="../../method/">Method</a><a href="../../about/">About</a><a href="https://github.com/dbrown0330z/realvsrhetoric/issues/new">Report an error</a></nav>
 </div></footer>
-<script src="../../assets/maps.js?v=20261207g"></script>
-<script src="../../assets/charts.js?v=20261207g"></script>
+<script src="../../assets/maps.js?v=20261207h"></script>
+<script src="../../assets/charts.js?v=20261207h"></script>
 <script>
 {
 const C=v=>`var(--${v})`;
@@ -724,12 +733,10 @@ GA.bars("support",[
 GA.line("partyLine",[
   {label:"Stricter",tone:"c",pts:[[1990,78],[1991,68],[1993,70],[1995,62],[1999,66],[2000,61],[2001,53],[2002,51],[2003,55],[2004,54],[2005,57],[2006,56],[2007,51],[2008,49],[2009,44],[2010,44],[2011,43],[2012.2,58],[2013,49],[2014,47],[2015,55],[2016,55],[2017,60],[2017.5,67],[2018,61],[2019,64],[2020,57],[2021,52],[2021.7,66],[2022,57],[2023,56],[2024,56],[2025,60],[2026,56]],show:[0,16,23,33],labels:["78%","43%","67%","56%"]}],
   {xmin:1990,xmax:2026,ymin:0,ymax:100,xticks:[1990,2026]});
-GA.map("worldMap","world",{"Afghanistan":12.5,"Albania":12.0,"Algeria":2.1,"Angola":11.2,"Argentina":7.4,"Armenia":6.1,"Australia":14.5,"Austria":30.0,"Azerbaijan":3.6,"Bahamas":18.8,"Bangladesh":0.4,"Belarus":6.1,"Belgium":12.7,"Belize":10.0,"Benin":0.3,"Bhutan":0.8,"Bolivia":2.0,"Bosnia and Herz.":31.2,"Botswana":4.1,"Brazil":8.3,"Brunei":1.4,"Bulgaria":8.4,"Burkina Faso":0.9,"Burundi":2.0,"Cambodia":4.5,"Cameroon":2.1,"Canada":34.7,"Central African Rep.":1.8,"Chad":1.0,"Chile":12.1,"China":3.6,"Colombia":10.1,"Congo":2.4,"Costa Rica":10.0,"Côte d'Ivoire":4.4,"Croatia":13.7,"Cuba":2.1,"N. Cyprus":17.4,"Cyprus":34.0,"Czechia":12.5,"Dem. Rep. Congo":1.2,"Denmark":9.9,"Djibouti":3.1,"Dominican Rep.":7.4,"Ecuador":2.4,"Egypt":4.1,"El Salvador":12.0,"United Kingdom":4.6,"Eq. Guinea":12.5,"Eritrea":0.4,"Estonia":5.0,"Ethiopia":0.4,"Falkland Is.":62.1,"Fiji":0.5,"Finland":32.4,"France":19.6,"Gabon":3.4,"Gambia":6.5,"Georgia":10.1,"Germany":19.6,"Ghana":8.0,"Greece":17.6,"Greenland":22.3,"Guatemala":12.1,"Guinea":1.0,"Guinea-Bissau":1.5,"Guyana":15.8,"Haiti":2.6,"Honduras":14.1,"Hungary":10.5,"Iceland":31.7,"India":5.3,"Indonesia":0.0,"Iran":7.3,"Iraq":19.6,"Ireland":7.2,"Israel":6.7,"Italy":14.4,"Jamaica":8.8,"Japan":0.3,"Jordan":18.7,"Kazakhstan":2.8,"Kenya":1.5,"North Korea":0.3,"South Korea":0.2,"Kosovo":23.8,"Kuwait":16.7,"Kyrgyzstan":2.8,"Laos":3.0,"Latvia":10.5,"Lebanon":31.9,"Lesotho":4.8,"Liberia":2.1,"Libya":13.3,"Lithuania":13.6,"Luxembourg":18.9,"Macedonia":29.8,"Madagascar":0.7,"Malawi":0.3,"Malaysia":0.7,"Mali":1.1,"Mauritania":2.8,"Mexico":12.9,"Moldova":3.0,"Mongolia":7.9,"Montenegro":39.1,"Morocco":4.8,"Mozambique":4.5,"Myanmar":1.6,"Namibia":15.4,"Nepal":1.5,"Netherlands":2.6,"New Caledonia":42.5,"New Zealand":26.3,"Nicaragua":5.2,"Niger":0.5,"Nigeria":3.2,"Norway":28.8,"Oman":16.7,"Pakistan":22.3,"Palestine":1.1,"Panama":10.8,"Papua New Guinea":1.0,"Paraguay":16.7,"Peru":2.0,"Philippines":3.6,"Poland":2.5,"Portugal":21.3,"Puerto Rico":11.5,"Qatar":16.7,"Romania":2.6,"Russia":12.3,"Rwanda":0.5,"Saudi Arabia":16.7,"Senegal":2.0,"Serbia":39.1,"Sierra Leone":0.5,"Slovakia":6.5,"Slovenia":15.6,"Solomon Is.":0.2,"Somalia":12.4,"Somaliland":11.9,"South Africa":9.7,"S. Sudan":9.6,"Spain":7.5,"Sri Lanka":2.4,"Sudan":6.6,"Suriname":15.9,"eSwatini":4.8,"Sweden":23.1,"Switzerland":27.6,"Syria":8.2,"Taiwan":0.0,"Tajikistan":0.4,"Tanzania":0.8,"Thailand":15.1,"Timor-Leste":0.3,"Togo":0.8,"Trinidad and Tobago":3.2,"Tunisia":1.1,"Turkey":16.5,"Turkmenistan":0.4,"Uganda":0.8,"Ukraine":9.9,"United Arab Emirates":16.7,"United States of America":120.5,"Uruguay":34.7,"Uzbekistan":0.4,"Vanuatu":3.9,"Venezuela":18.5,"Vietnam":1.6,"Yemen":52.8,"Zambia":0.9,"Zimbabwe":2.8},{legend:"worldKey",noData:"No estimate",mark:{"United States of America":true},buckets:[
-  {max:10,color:"color-mix(in srgb, var(--amber) 15%, var(--paper))",label:"Under 10"},
-  {max:20,color:"color-mix(in srgb, var(--amber) 35%, var(--paper))",label:"10–20"},
-  {max:40,color:"color-mix(in srgb, var(--amber) 60%, var(--paper))",label:"20–40"},
-  {max:100,color:"color-mix(in srgb, var(--amber) 80%, var(--paper))",label:"40–65"},
-  {max:999,color:"var(--teal)",label:"U.S.: 120"}]});
+GA.map("worldMini","world",{"United States of America":1},{base:C("grey"),buckets:[{max:2,color:C("amber")}]});
+GA.waffle("worldWaffle","worldLegend",[
+  {label:"United States",pct:46,squares:46,color:C("amber")},
+  {label:"Rest of the world",pct:54,squares:54,color:C("grey")}]);
 GA.map("usMap","us",{"New Jersey":8.9,"Massachusetts":9.0,"Hawaii":9.1,"California":16.3,"New York":14.5,"Connecticut":18.8,"Maryland":16.7,"Rhode Island":13.9,"Illinois":22.6,"Washington":32.1,"Virginia":35.3,"Delaware":38.7,"Colorado":37.9,"Nevada":32.9,"Oregon":41.4,"Pennsylvania":40.2,"Minnesota":39.1,"Michigan":38.9,"New Mexico":35.9,"Florida":28.8,"North Carolina":37.1,"Wisconsin":47.1,"Nebraska":39.2,"Vermont":50.3,"Texas":35.5,"Ohio":41.9,"Georgia":37.7,"Arizona":36.0,"Indiana":42.4,"South Carolina":45.0,"Utah":39.7,"New Hampshire":46.3,"Tennessee":46.9,"Iowa":38.5,"Maine":47.7,"Kansas":42.3,"Alabama":52.8,"Louisiana":52.3,"Kentucky":52.5,"Missouri":52.8,"Mississippi":54.1,"Oklahoma":54.9,"Arkansas":51.8,"Idaho":57.8,"West Virginia":60.0,"South Dakota":55.0,"North Dakota":53.3,"Alaska":57.2,"Montana":65.0,"Wyoming":60.7},{legend:"usKey",unit:"%",buckets:[
   {max:20,color:"color-mix(in srgb, var(--amber) 15%, var(--paper))",label:"Under 20%"},
   {max:35,color:"color-mix(in srgb, var(--amber) 40%, var(--paper))",label:"20–35%"},
@@ -739,11 +746,11 @@ GA.zoom("tmZoom",GA.treemap("tmPeople",[
   {label:"No gun",value:78,color:"var(--rule)",text:"78"},
   {label:"1–2 guns",value:10.6,color:"color-mix(in srgb, var(--amber) 40%, var(--paper))",text:"11",zoom:true},
   {label:"3–9 guns",value:9.7,color:"color-mix(in srgb, var(--amber) 70%, var(--paper))",text:"10",zoom:true},
-  {label:"10+ guns",value:1.8,color:C("amber"),text:"2",zoom:true}],{aspect:2.4}),"Zoom in on the 22 who own guns");
+  {label:"10+ guns",value:1.8,color:C("amber"),text:"2",zoom:true}],{aspect:3.2}),"Zoom in on the 22 who own guns");
 GA.treemap("tmGuns",[
   {label:"Owners of 1–2 (11 adults)",value:14,color:"color-mix(in srgb, var(--amber) 40%, var(--paper))",text:"14"},
   {label:"Owners of 3–9 (10 adults)",value:47,color:"color-mix(in srgb, var(--amber) 70%, var(--paper))",text:"47"},
-  {label:"Owners of 10+ (2 adults)",value:39,color:C("amber"),text:"39 guns"}],{aspect:2.4,slice:true});
+  {label:"Owners of 10+ (2 adults)",value:39,color:C("amber"),text:"39"}],{aspect:3.2,slice:true});
 }
 </script>
 </body>

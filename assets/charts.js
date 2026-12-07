@@ -82,12 +82,12 @@
 
   /* ---- Choropleth map from assets/maps.js (load it before charts.js on pages that use maps).
      key: "world" | "us". values: {name: number} (names as in maps.js). opts: {buckets:[{max, color, label}], fmt, unit, legend: id, mark: {name: true} outlined, noData: label} ---- */
-  function map(target,key,values,opts={}){
+  function map(target,key,values,opts={}){ /* opts: {buckets:[{max,color,label}], legend, noData, base (fill for places without a value), mark, unit, fmt} */
     const M=(window.GA_MAPS||{})[key];if(!M)return;
     const b=opts.buckets||[], fmt=opts.fmt||(v=>v), pick=v=>b.find(x=>v<=x.max)||b[b.length-1];
     const paths=Object.entries(M.d).map(([n,d])=>{
       const v=values[n], has=v!=null, bk=has?pick(v):null;
-      return `<path d="${d}" style="fill:${has?bk.color:"var(--rule)"}" class="${opts.mark&&opts.mark[n]?"mk":""}"><title>${esc(n)}: ${has?esc(fmt(v))+(opts.unit||""):"no data"}</title></path>`;
+      return `<path d="${d}" style="fill:${has?bk.color:opts.base||"var(--rule)"}" class="${opts.mark&&opts.mark[n]?"mk":""}"><title>${esc(n)}: ${has?esc(fmt(v))+(opts.unit||""):"no data"}</title></path>`;
     }).join("");
     el(target).innerHTML=`<svg viewBox="0 0 ${M.w} ${M.h}" role="presentation">${paths}</svg>`;
     if(opts.legend)el(opts.legend).innerHTML=b.map(x=>`<li><span class="sw" style="background:${x.color}"></span>${esc(x.label)}</li>`).join("")+(opts.noData?`<li><span class="sw" style="background:var(--rule)"></span>${esc(opts.noData)}</li>`:"");
