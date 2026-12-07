@@ -636,6 +636,17 @@ html:has(.subnav){scroll-padding-top:64px}
 /* Treemap close-up: a funnel from the highlighted slice of one treemap to the treemap below (GA.zoom) */
 .tm-stack{margin-top:12px}
 .tm-stack h4{margin:0 0 6px;font-size:14px}
+.tm-stack .treemap + h4{margin-top:20px}
+.ring-row{display:flex;align-items:center;gap:20px;margin-top:4px}
+.ring{flex:0 0 190px;max-width:190px}
+.ring svg{display:block;width:100%;height:auto;overflow:visible}
+.ring circle{fill:none}
+.ring text{text-anchor:middle;dominant-baseline:central;font-family:inherit}
+.ring .dn-n{font-size:9px;font-weight:800}
+.ring .dn-c{font-size:16px;font-weight:800;fill:var(--ink)}
+.ring .dn-s{font-size:6.5px;fill:var(--mute)}
+.ring-row .klist{grid-template-columns:1fr;flex:1}
+@media(max-width:420px){.ring-row{flex-direction:column;align-items:stretch}.ring{margin:0 auto}}
 .tm-zoom{position:relative;height:46px;margin:2px 0 8px}
 .tm-zoom svg{position:absolute;inset:0;width:100%;height:100%}
 .tm-zoom polygon{fill:color-mix(in srgb, var(--amber) 22%, transparent)}
