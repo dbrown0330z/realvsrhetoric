@@ -622,6 +622,28 @@ html:has(.subnav){scroll-padding-top:64px}
 .tm-cell b{font-size:22px;font-weight:800;letter-spacing:-.02em}
 .tm-cell.sm{padding:4px 3px;align-items:center}
 .tm-cell.sm b{font-size:15px}
-.tm-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.tm-pair h4{margin:0 0 6px;font-size:14px}
-@media (max-width:560px){.tm-pair{grid-template-columns:1fr}}
+
+/* Treemap close-up: a funnel from the highlighted slice of one treemap to the treemap below (GA.zoom) */
+.tm-stack{margin-top:12px}
+.tm-stack h4{margin:0 0 6px;font-size:14px}
+.tm-zoom{position:relative;height:46px;margin:2px 0 8px}
+.tm-zoom svg{position:absolute;inset:0;width:100%;height:100%}
+.tm-zoom polygon{fill:color-mix(in srgb, var(--amber) 22%, transparent)}
+.tm-zoom span{position:absolute;left:0;bottom:6px;font-size:13px;font-weight:600;color:var(--ink)}
+
+/* "View as a list" under a chart or map: collapsed details with a sortable table */
+.listview{margin:12px 0 0}
+.listview>summary{cursor:pointer;font-weight:600;color:var(--teal);min-height:44px;display:flex;align-items:center;gap:6px;list-style:none}
+.listview>summary::-webkit-details-marker{display:none}
+.listview>summary::before{content:"▸";transition:transform .15s}
+.listview[open]>summary::before{transform:rotate(90deg)}
+.listview .pills{margin:6px 0 10px}
+.listview .scroll{max-height:460px;overflow:auto;border-bottom:1px solid var(--rule)}
+.listview thead th{position:sticky;top:0;background:var(--bg);z-index:1}
+.listview td small{color:var(--grey);font-size:12px}
+.listview tr.us td{font-weight:700;background:color-mix(in srgb, var(--teal) 12%, transparent)}
+.listview td:not(:first-child),.listview th:not(:first-child){text-align:right}
+table.sortable th button{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+table.sortable th button::after{content:"↕";opacity:.4;font-size:11px}
+table.sortable th[aria-sort=descending] button::after{content:"↓";opacity:1}
+table.sortable th[aria-sort=ascending] button::after{content:"↑";opacity:1}
