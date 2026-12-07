@@ -577,3 +577,10 @@ html:has(.subnav){scroll-padding-top:64px}
 .donut b{position:relative;font-size:20px;font-weight:800;color:var(--ink)}
 .donut-row p{margin:0;font-size:15px}
 .donut.a{background:conic-gradient(var(--teal) calc(var(--p)*1%),var(--grey) 0)}
+
+/* Pledge strip: the homepage independence statement */
+.pledge{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px max(5vw,16px);margin-bottom:clamp(12px,2vw,24px);font-size:15px}
+.pledge .wrap{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap}
+.pledge b{color:var(--teal);font-weight:800;white-space:nowrap}
+.pledge b::before{content:"✓";margin-right:6px}
+.pledge span{color:var(--mute)}
