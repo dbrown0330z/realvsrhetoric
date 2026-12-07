@@ -636,7 +636,8 @@ html:has(.subnav){scroll-padding-top:64px}
 /* Treemap close-up: a funnel from the highlighted slice of one treemap to the treemap below (GA.zoom) */
 .tm-stack{margin-top:12px}
 .tm-stack h4{margin:0 0 6px;font-size:14px}
-.tm-stack .treemap + h4{margin-top:20px}
+.tm-stack .stackbar + h4{margin-top:24px}
+.tm-stack .stackbar{margin-top:4px}
 .ring-row{display:flex;align-items:center;gap:20px;margin-top:4px}
 .ring{flex:0 0 190px;max-width:190px}
 .ring svg{display:block;width:100%;height:auto;overflow:visible}
@@ -669,4 +670,12 @@ table.sortable th button::after{content:"↕";opacity:.4;font-size:11px}
 table.sortable th[aria-sort=descending] button::after{content:"↓";opacity:1}
 table.sortable th[aria-sort=ascending] button::after{content:"↑";opacity:1}
 .wrap.grid2 + .wrap{margin-top:32px}
-.gmap.mini.left{margin:20px 0 0}
+.world-stack{max-width:220px;margin-left:auto}
+.world-stack .gmap.mini{margin:0 0 14px}
+.world-stack .waffle{max-width:none;gap:3px}
+@media(max-width:760px){.world-stack{margin:0 auto 0 0}}
+.ring-key{border-collapse:collapse;font-size:14px;flex:1}
+.ring-key th{font-size:12px;font-weight:600;color:var(--mute);text-align:left;padding:0 10px 6px 0;border-bottom:1px solid var(--rule)}
+.ring-key td{padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+.ring-key td+td,.ring-key th+th{text-align:right}
+.ring-key td .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
