@@ -16,12 +16,12 @@ List the 6–10 claims people commonly make about the topic, from all sides. The
 - Note where good data doesn't exist, and say so on the page rather than filling the gap.
 
 ## 3. Outline
-Order the parts from the big picture (how big is it, how does it compare) to detail (who, where, why) to choices and policy. Pick the 4–6 biggest claims for the rhetoric section at the top.
+Order the parts from the big picture (how big is it, how does it compare) to detail (who, where, why) to choices and policy. Pick the 4–5 biggest claims for the rhetoric section at the top.
 Group the sections into 3–5 parts (for example: who/what, money, safety, choices). Choose the hero picture first: the one chart that tells the whole story. Then give each part a `.lead` opener with its finding as a big statement and its strongest chart. For each section, write one heading that states the finding and pick one chart or table. Draft the scorecard: claim, verdict (supported / partly / not supported / contested), one-line reason. Then draft the bottom line: one-sentence overall read, what the data settles, what is still contested, and the values trade-offs each side weighs (CLAUDE.md rule 8).
 
 ## 4. Build
 - Copy `templates/topic.html` to `topics/<slug>/index.html`.
-- Fill in title, description, hero (topic name as the title, finding as the subhead), the section menu under the hero, **the rhetoric** section (what each camp says, then 4–6 claim cards with verdicts linking to their parts), parts, sections, scorecard and sources.
+- Fill in title, description, hero (topic name as the title, finding as the subhead), the section menu under the hero, **the rhetoric** section (what each camp says, then 4–5 claim cards with verdicts linking to their parts), parts, sections, scorecard and sources.
 - Open the page with one strong hero picture and open every part with a `.lead` band (finding + strongest chart).
 - Draw charts with `GA.columns`, `GA.dots`, `GA.diverge`, `GA.grid`, `GA.splits`, `GA.bars`, `GA.waffle` and `GA.stack`, picking the form that shows the story. Draw baselines and averages as dashed reference `lines`, never as bars. Use only CSS tokens for colour. Add any new reusable component to `assets/rvr.css` or `assets/charts.js`, not to the page.
 - Add the topic to the site pages: a card at the top of the `.topics` grid and updated stats and latest-topic claims panel in `index.html`, a feature block in `topics/index.html`, and its scorecard rows (with verdict chips and footnotes) in `claims/index.html`.
@@ -29,7 +29,7 @@ Group the sections into 3–5 parts (for example: who/what, money, safety, choic
 
 ## House style (details in CLAUDE.md)
 - Verdicts: one five-step scale, `verdict t|mt|dep|mn|nt` = True / Mostly true / Depends / Mostly not true / Not true. No other labels; nuance goes in the Why cell. Depends only for real splits.
-- Claims: word them the way people actually say them. The scorecard holds every claim (6–10) in part order; the 4–6 rhetoric cards are its most-heard claims, one per part where possible, from both sides, with the exact same wording and verdict.
+- Claims: word them the way people actually say them. The scorecard holds every claim (6–10) in part order; the 4–5 rhetoric cards are its most-heard claims, one per part where possible, from both sides, with the exact same wording and verdict.
 - Text: explanatory text as `ul.pts` bullets, one fact and one footnote per bullet; `p.note` for chart notes and source lines, full column width.
 - Long lists of places (states, countries) go in a full-width "View as a list" (`details.listview`, `table.sortable`), sorted by the page's main measure, with a peer filter where comparing like with like matters.
 
