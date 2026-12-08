@@ -8,7 +8,7 @@
 <!-- Apply saved theme before paint (prevents a flash of the wrong mode) -->
 <script>try{const t=localStorage.getItem("ga-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/rvr.css?v=20261208e">
+<link rel="stylesheet" href="../../assets/rvr.css?v=20261208f">
 </head>
 <body>
 
@@ -426,34 +426,56 @@
 </section>
 
 <section class="band alt" id="bans-buybacks">
-<div class="wrap grid2">
-<div>
+<div class="wrap">
 <p class="eyebrow">The impact of bans and buybacks</p>
-<h2>Mass shootings fell under broad, mandatory programs; voluntary buybacks show little effect</h2>
-<h3 class="sub">Bans</h3>
+<h2>Reducing the gun count: bans and buybacks have mixed effects</h2>
+<div class="cards three">
+<div class="card">
+<h3>U.S. ban, 1994–2004</h3>
+<p>Banned new assault weapons and magazines over 10 rounds; older ones were kept<sup><a href="#s20">20</a></sup>.</p>
+<p class="kicker">Mass-shooting deaths a year</p>
+<div class="line spark" id="awbLine" role="img" aria-label="Average mass-shooting deaths per year: 7.2 from 1981 to 1994, 5.3 during the 1994–2004 ban, 25 from 2004 to 2017"></div>
 <ul class="pts">
-<li><b>U.S., 1994–2004:</b> mass-shooting deaths averaged 5.3 a year during the ban, against 7.2 before and 25 after<sup><a href="#s20">20</a></sup>. Other guns with big magazines filled some of the gap<sup><a href="#s37">37</a></sup>, and RAND calls the evidence limited<sup><a href="#s36">36</a></sup>.</li>
+<li>5.3 a year during the ban, against 7.2 before and 25 after<sup><a href="#s20">20</a></sup>.</li>
+<li>Other guns with big magazines filled some of the gap<sup><a href="#s37">37</a></sup>; RAND calls the evidence limited<sup><a href="#s36">36</a></sup>.</li>
 </ul>
-<h3 class="sub">Buybacks</h3>
+<p class="note">Average per year for each stretch, not yearly counts<sup><a href="#s20">20</a></sup>.</p>
+</div>
+<div class="card">
+<h3>Australia, ban and buyback, 1996–97</h3>
+<p>Banned semi-automatic rifles and shotguns and pump-action shotguns, not just assault rifles, and made owners sell them back<sup><a href="#s38">38</a></sup>: about 640,000 guns, one in five<sup><a href="#s39">39</a></sup>.</p>
+<p class="kicker">Mass-shooting deaths a year</p>
+<div class="line spark" id="auLine" role="img" aria-label="Average deaths per year in mass shootings in Australia: about 5.8 from 1979 to 1996, none from 1997 to 2016"></div>
 <ul class="pts">
-<li><b>Australia, 1996–97:</b> a mandatory ban and buyback took about one in five guns<sup><a href="#s38">38</a></sup>. 13 mass shootings in the 18 years before, none in the 20 after; non-gun deaths fell too, so cause isn't proven<sup><a href="#s39">39</a></sup>.</li>
-<li><b>New Zealand, 2019:</b> 61,332 guns handed in, but nobody knows how many remain (estimates: 55,000 to 240,000)<sup><a href="#s40">40</a></sup>.</li>
-<li><b>A U.S. buyback:</b>
-<ul>
+<li>13 mass shootings in the 18 years before, none in the 20 after<sup><a href="#s40">40</a></sup>.</li>
+<li>Non-gun deaths fell too, so the law can't be proven to be the cause<sup><a href="#s40">40</a></sup>.</li>
+</ul>
+<p class="note">Shootings that killed five or more: 104 died from 1979 to 1996<sup><a href="#s40">40</a></sup>; 5.8 a year is our calculation.</p>
+</div>
+<div class="card">
+<h3>New Zealand, ban and buyback, 2019</h3>
+<p>After the Christchurch mosque attack, banned most semi-automatic guns and paid owners to hand them in<sup><a href="#s41">41</a></sup>.</p>
+<p class="kicker">Guns handed in vs. estimates of how many existed</p>
+<div class="bars mini" id="nzBars" role="img" aria-label="61,332 guns handed in; estimates of banned guns in circulation: low 55,000, high 240,000"></div>
+<ul class="pts">
+<li>61,332 handed in; estimates of how many existed ran from 55,000 to 240,000, so nobody knows what share came in<sup><a href="#s42">42</a></sup>.</li>
+<li>No measurable effect yet: the government's auditor said any safety gain "will become apparent only over time"<sup><a href="#s42">42</a></sup>.</li>
+</ul>
+</div>
+</div>
+<div class="grid2 mt">
+<div>
+<h3>What about a U.S. buyback?</h3>
+<ul class="pts">
 <li>Scale: matching Australia's one in five would mean about 79 million of 393 million guns<sup><a href="#s1">1</a></sup>.</li>
-<li>Track record: voluntary U.S. buybacks collect little, with "limited and mixed" results<sup><a href="#s41">41</a></sup>.</li>
-<li>Turnout: when states asked owners only to register banned rifles, 5% to 15% did<sup><a href="#s42">42</a></sup>.</li>
-</ul></li>
+<li>Track record: voluntary U.S. buybacks collect little, with "limited and mixed" results<sup><a href="#s43">43</a></sup>.</li>
+<li>Turnout: when states asked owners only to register banned rifles, 5% to 15% did<sup><a href="#s44">44</a></sup>.</li>
 </ul>
-<div class="callout"><p><b>Reality check:</b> a new national ban would have to pass Congress, and voluntary buybacks aren't expected to make a significant dent<sup><a href="#s41">41</a></sup>.</p></div>
 </div>
 <div>
-<h3>U.S. mass-shooting deaths per year, before, during and after the ban</h3>
-<div class="line" id="awbLine" role="img" aria-label="Average mass-shooting deaths per year: 7.2 from 1981 to 1994, 5.3 during the 1994–2004 ban, 25 from 2004 to 2017"></div>
-<p class="note">Average per year for each stretch (1981–1994, 1994–2004, 2004–2017), not yearly counts, from the study's authors<sup><a href="#s20">20</a></sup>.</p>
-<h3 class="mt">Australia's mass-shooting deaths per year, before and after its buyback</h3>
-<div class="line" id="auLine" role="img" aria-label="Average deaths per year in mass shootings in Australia: about 5.8 from 1979 to 1996, none from 1997 to 2016"></div>
-<p class="note">Shootings that killed five or more: 104 people died in 13 shootings from 1979 to 1996, none from 1997 to 2016<sup><a href="#s39">39</a></sup>. The 5.8 a year is our calculation.</p>
+<div class="callout"><p><b>So far:</b> bans line up with fewer mass-shooting deaths, though no study proves they caused it. Buybacks have a record only when mandatory and paired with a ban, as in Australia; voluntary ones barely register.</p></div>
+<div class="callout"><p><b>Reality check:</b> a new national ban would have to pass Congress, and voluntary buybacks aren't expected to make a significant dent<sup><a href="#s43">43</a></sup>.</p></div>
+</div>
 </div>
 </div>
 </section>
@@ -463,15 +485,15 @@
 <div>
 <h2>Wide agreement on some limits; removal would need an amendment</h2>
 <ul class="pts">
-<li>Because the Court treats gun ownership as an individual right, banning guns at home would mean repealing or rewriting the Second Amendment: two-thirds of both houses of Congress, then three-quarters of the states, 38 of 50<sup><a href="#s43">43</a></sup>.</li>
-<li>Opinion is nowhere near that. Because non-owners are about two-thirds of adults, majorities back bans on high-capacity magazines and assault-style weapons even though most owners don't; both groups agree on keeping guns from people with mental illness<sup><a href="#s44">44</a></sup>, and 79% to 92% back background checks on all sales<sup><a href="#s45">45</a></sup>.</li>
+<li>Because the Court treats gun ownership as an individual right, banning guns at home would mean repealing or rewriting the Second Amendment: two-thirds of both houses of Congress, then three-quarters of the states, 38 of 50<sup><a href="#s45">45</a></sup>.</li>
+<li>Opinion is nowhere near that. Because non-owners are about two-thirds of adults, majorities back bans on high-capacity magazines and assault-style weapons even though most owners don't; both groups agree on keeping guns from people with mental illness<sup><a href="#s46">46</a></sup>, and 79% to 92% back background checks on all sales<sup><a href="#s47">47</a></sup>.</li>
 </ul>
 </div>
 <div>
 <h3>Support for gun measures, all adults</h3>
 <ul class="mixkey"><li><span class="sw a"></span> All adults</li><li><span class="sw o dot"></span> Gun owners</li><li><span class="sw v dot"></span> Non-owners</li></ul>
 <div class="bars" id="support" role="img" aria-label="Share in favor among all adults, gun owners and non-owners: bar buyers with mental illness 88%, 87%, 89%; buying age of 21, 79%, 68%, 86%; ban big magazines 66%, 45%, 78%; ban assault weapons 64%, 43%, 77%; shorter waits 30%, 44%, 22%; permitless carry 24%, 41%, 14%"></div>
-<p class="note">Pew, 2023<sup><a href="#s44">44</a></sup>. Non-owners are about two-thirds of adults, so the overall figure sits closer to their view<sup><a href="#s6">6</a></sup>.</p>
+<p class="note">Pew, 2023<sup><a href="#s46">46</a></sup>. Non-owners are about two-thirds of adults, so the overall figure sits closer to their view<sup><a href="#s6">6</a></sup>.</p>
 </div>
 </div>
 </section>
@@ -482,14 +504,14 @@
 <div class="scroll"><table class="score">
 <thead><tr><th>Claim</th><th>Verdict</th><th>Why</th></tr></thead>
 <tbody>
-<tr><td>"The U.S. has the worst gun violence of any wealthy country."</td><td><span class="verdict t">True</span></td><td>Far above every rich peer<sup><a href="#s46">46</a></sup>. Worldwide it ranks 16th of 204<sup><a href="#s47">47</a></sup>, behind countries such as Mexico<sup><a href="#s2">2</a></sup>.</td></tr>
+<tr><td>"The U.S. has the worst gun violence of any wealthy country."</td><td><span class="verdict t">True</span></td><td>Far above every rich peer<sup><a href="#s48">48</a></sup>. Worldwide it ranks 16th of 204<sup><a href="#s49">49</a></sup>, behind countries such as Mexico<sup><a href="#s2">2</a></sup>.</td></tr>
 <tr><td>"The Second Amendment protects my right to own a gun."</td><td><span class="verdict t">True</span></td><td>Settled law since <i>Heller</i> in 2008<sup><a href="#s13">13</a></sup>, which also said the right is not unlimited, so many restrictions stand<sup><a href="#s13">13</a></sup>.</td></tr>
 <tr><td>"Guns stop crimes millions of times a year."</td><td><span class="verdict dep">Depends</span></td><td>The federal crime victim survey finds about 65,000 defensive uses a year<sup><a href="#s21">21</a></sup>; private surveys that count threats find far more<sup><a href="#s21">21</a></sup>.</td></tr>
 <tr><td>"A gun at home makes you safer."</td><td><span class="verdict mn">Mostly not true</span></td><td>Defensive use is real<sup><a href="#s21">21</a></sup>, but handgun owners' suicide risk is about 4 times higher<sup><a href="#s23">23</a></sup>.</td></tr>
 <tr><td>"Gun violence is a big-city crime problem."</td><td><span class="verdict mn">Mostly not true</span></td><td>62% of gun deaths are suicides<sup><a href="#s3">3</a></sup>; rural death rates run 37% higher<sup><a href="#s26">26</a></sup>.</td></tr>
 <tr><td>"Stricter gun laws save lives."</td><td><span class="verdict mt">Mostly true</span></td><td>Strong-law states have far lower gun death rates<sup><a href="#s3">3</a></sup><sup><a href="#s35">35</a></sup>, but ownership and rurality differ too; safe-storage and age laws have the best evidence<sup><a href="#s36">36</a></sup>.</td></tr>
-<tr><td>"Bans and buybacks cut mass shootings."</td><td><span class="verdict mt">Mostly true</span></td><td>Australia's mass killings stopped for 20 years after its 1996 ban and buyback<sup><a href="#s39">39</a></sup>; U.S. mass-shooting deaths fell during the 1994–2004 ban and rose after<sup><a href="#s20">20</a></sup>. Neither proves the cause, and the effect on total gun deaths is unclear<sup><a href="#s37">37</a></sup><sup><a href="#s39">39</a></sup>.</td></tr>
-<tr><td>"The government wants to take your guns, one law at a time."</td><td><span class="verdict mn">Mostly not true</span></td><td>Courts protect owning a handgun at home<sup><a href="#s13">13</a></sup>, and a full recall would need a constitutional amendment<sup><a href="#s43">43</a></sup>. The live debate is narrower: 64% back banning assault weapons<sup><a href="#s44">44</a></sup>.</td></tr>
+<tr><td>"Bans and buybacks cut mass shootings."</td><td><span class="verdict mt">Mostly true</span></td><td>Australia's mass killings stopped for 20 years after its 1996 ban and buyback<sup><a href="#s40">40</a></sup>; U.S. mass-shooting deaths fell during the 1994–2004 ban and rose after<sup><a href="#s20">20</a></sup>. Neither proves the cause, and the effect on total gun deaths is unclear<sup><a href="#s37">37</a></sup><sup><a href="#s40">40</a></sup>.</td></tr>
+<tr><td>"The government wants to take your guns, one law at a time."</td><td><span class="verdict mn">Mostly not true</span></td><td>Courts protect owning a handgun at home<sup><a href="#s13">13</a></sup>, and a full recall would need a constitutional amendment<sup><a href="#s45">45</a></sup>. The live debate is narrower: 64% back banning assault weapons<sup><a href="#s46">46</a></sup>.</td></tr>
 </tbody></table></div>
 </div>
 </section>
@@ -502,15 +524,15 @@
 <div class="bl-grid">
 <div><h3>What the data settles</h3><ul>
 <li>The U.S. has the most civilian guns, about 120 per 100 people<sup><a href="#s1">1</a></sup>.</li>
-<li>Its gun homicide rate is many times that of rich peers<sup><a href="#s46">46</a></sup>.</li>
+<li>Its gun homicide rate is many times that of rich peers<sup><a href="#s48">48</a></sup>.</li>
 <li>62% of gun deaths are suicides<sup><a href="#s3">3</a></sup>; handgun owners face far higher suicide risk<sup><a href="#s23">23</a></sup>.</li>
 <li>Safe-storage and minimum-age laws cut youth gun deaths<sup><a href="#s36">36</a></sup>.</li>
-<li>Removing guns would need a constitutional amendment<sup><a href="#s43">43</a></sup>.</li>
+<li>Removing guns would need a constitutional amendment<sup><a href="#s45">45</a></sup>.</li>
 </ul></div>
 <div><h3>Still contested</h3><ul>
 <li>How much an assault-weapons ban cuts mass-shooting deaths<sup><a href="#s20">20</a></sup><sup><a href="#s37">37</a></sup>.</li>
 <li>How often guns are used in self-defense<sup><a href="#s21">21</a></sup>.</li>
-<li>Whether Australia's buyback cut deaths beyond existing trends<sup><a href="#s39">39</a></sup><sup><a href="#s38">38</a></sup>.</li>
+<li>Whether Australia's buyback cut deaths beyond existing trends<sup><a href="#s40">40</a></sup><sup><a href="#s39">39</a></sup>.</li>
 <li>What the founders meant by the militia clause<sup><a href="#s12">12</a></sup>.</li>
 </ul></div>
 <div><h3>Where it comes down to values</h3><ul>
@@ -527,7 +549,7 @@
 <section class="band quiet" id="changes"><div class="wrap">
 <h2>What changed</h2>
 <ol class="changelog">
-<li><time datetime="2026-12-08">December 8, 2026</time><ul><li>Bans and buybacks: the U.S. buyback scale chart was replaced by Australia's mass-shooting deaths before and after its buyback, and a short reality check was added.</li><li>Part 6: the 1994 ban and buyback sections merged into one, "The impact of bans and buybacks", with Bans and Buybacks subheads and shorter text; the 1994 ban chart is now drawn over time, and a footnote on RAND's rating of the evidence now points to RAND.</li></ul></li>
+<li><time datetime="2026-12-08">December 8, 2026</time><ul><li>Bans and buybacks: now one card per program (U.S. ban, Australia, New Zealand) with a small chart each, a corrected New Zealand line (55,000 to 240,000 is the estimate of banned guns in circulation before the buyback, not of guns left), what Australia banned, and a "so far" summary. New sources: the 1996 National Firearms Agreement and The Conversation on New Zealand's ban.</li><li>Bans and buybacks: the U.S. buyback scale chart was replaced by Australia's mass-shooting deaths before and after its buyback, and a short reality check was added.</li><li>Part 6: the 1994 ban and buyback sections merged into one, "The impact of bans and buybacks", with Bans and Buybacks subheads and shorter text; the 1994 ban chart is now drawn over time, and a footnote on RAND's rating of the evidence now points to RAND.</li></ul></li>
 <li><time datetime="2026-12-07">December 7, 2026</time><ul><li>Buyback section: the outcome table became one bullet on likely turnout, and the scale chart now shows the job as nested squares.</li><li>Part 2 and 3 trimmed: the two-reading cards under the Second Amendment and the case-for cards under household safety were removed, and the flashpoint text was shortened.</li><li>Part 1 trimmed: the country list was removed and the text beside the state map is now one set of bullets.</li><li>Part 1 consolidated: the world and U.S. ownership sections are now one, with the state map noting the U.S. holds about 46% of the world's civilian guns; the small world map was removed.</li><li>The political flashpoint section now goes back to 1959: a second line for support of a handgun ban, a dated "How it sorted" timeline, and new Gallup, Pew and platform-history sources.</li><li>Verdicts moved to the site's single five-step scale (True, Mostly true, Depends, Mostly not true, Not true), replacing labels such as Partly, Overstated and Contested. No figures changed; each claim's note explains the shading.</li><li>Part 1 redrawn: world share of guns with a small world graphic, a state map of gun ownership, ownership treemaps, and sortable country and state lists.</li><li>Parts reordered: The right to own is now part 2 and The stated need part 3.</li><li>Claim 1 now tests the U.S. against wealthy peers (“worst gun violence of any wealthy country”), rated True; the world ranking moves into the note.</li><li>Part 5 now opens with handguns, then assault-style rifles; the supporters/skeptics cards under the 1994 ban were removed.</li><li>Part 6 buyback sections merged into one, with a table of what a U.S. buyback would likely achieve, including compliance with past state registration laws.</li><li>Page reorganized: the history of guns as a political flashpoint moved to part 2; part 6 is now “What works, and what's possible”, gathering laws, the 1994 ban, buybacks and public opinion in one place.</li><li>Claims reworded to match how they are usually made: “Guns stop crimes millions of times a year” (Depends), “Bans and buybacks cut mass shootings” (Mostly true, combining the Australia and assault-weapons-ban claims), “The government wants to take your guns, one law at a time” (Mostly not true). The Second Amendment claim joins the scorecard (True), and the cards at the top now use the same claims and verdicts as the scorecard.</li></ul></li>
 </ol>
 <p class="note">First published December 6, 2026.</p>
@@ -575,16 +597,18 @@
 <li id="s35"><a href="https://vpc.org/press/states-with-weaker-gun-laws-and-higher-gun-ownership-have-highest-gun-death-rates-new-2024-data-confirm/">States with weaker gun laws and higher gun ownership have the highest gun death rates (Violence Policy Center, Feb 2026)</a> <span class="lean">gun-control side, CDC data</span></li>
 <li id="s36"><a href="https://www.rand.org/research/gun-policy.html">Gun Policy in America: what the research says about each policy (RAND, 2026)</a> <span class="lean">nonpartisan</span></li>
 <li id="s37"><a href="https://www.factcheck.org/2021/03/factchecking-bidens-claim-that-assault-weapons-ban-worked/">Fact-checking the claim that the assault weapons ban worked: the DOJ-funded Koper reviews (FactCheck.org, Mar 2021)</a> <span class="lean">independent</span></li>
-<li id="s38"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6187796/">The effect of Australia’s National Firearms Agreement on suicide and homicide, 1978–2015: about 640,000 guns recalled (Gilmour et al., American Journal of Public Health, 2018)</a> <span class="lean">peer-reviewed</span></li>
-<li id="s39"><a href="https://lighthouse.mq.edu.au/media-releases/australia-20-years-after-gun-reform-no-mass-shootings,-declining-firearm-deaths">Australia 20 years after gun reform: no mass shootings, faster-falling gun deaths (Chapman et al., JAMA 2016; Macquarie University summary)</a> <span class="lean">peer-reviewed</span></li>
-<li id="s40"><a href="https://oag.parliament.nz/2020/firearms-buy-back/overview.htm">New Zealand’s 2019 firearms buy-back: 61,332 guns collected, stock unknown (Office of the Auditor-General, May 2020)</a> <span class="lean">government</span></li>
-<li id="s41"><a href="https://www.rand.org/pubs/research_reports/RRA243-7.html">Gun buyback programs in the United States: evidence "limited and mixed at best" (RAND, Jan 2023)</a> <span class="lean">nonpartisan</span></li>
-<li id="s42"><a href="https://www.thetrace.org/2019/09/assault-weapon-buyback-policy-cost-estimates/">What an assault-weapon buyback would cost, and compliance with state registration laws: about 15% in Connecticut, under 5% in New York and California (The Trace, 2019)</a> <span class="lean">news</span></li>
-<li id="s43"><a href="https://www.law.cornell.edu/constitution/articlev">Article V: how the Constitution is amended (U.S. Constitution, Cornell LII)</a> <span class="lean">reference</span></li>
-<li id="s44"><a href="https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/">Americans’ views of specific gun policy proposals, by gun ownership and party (Pew Research Center, Jun 2023)</a> <span class="lean">nonpartisan</span></li>
-<li id="s45"><a href="https://publicpulse.stanford.edu/gunpolicy/background-checks-and-waiting-periods">Background checks and waiting periods: national poll results, 2022–2023 (Stanford Public Pulse)</a> <span class="lean">nonpartisan</span></li>
-<li id="s46"><a href="https://www.healthdata.org/acting-data/gun-violence-united-states-outlier">On gun violence, the United States is an outlier: U.S. gun homicide rate vs. France, Australia, Germany, 2021 (IHME, updated Oct 2023)</a> <span class="lean">independent</span></li>
-<li id="s47"><a href="https://commonwealthfund.org/sites/default/files/2024-10/PDF_Gumas_health_costs_gun_violence_chartpack_final.pdf">U.S. firearm mortality ranks 16th of 204 countries and territories, IHME data (Commonwealth Fund, Oct 2024)</a> <span class="lean">nonpartisan</span></li>
+<li id="s38"><a href="https://www.acic.gov.au/sites/default/files/2022-03/1996%20National%20Firearms%20Agreement.pdf">1996 National Firearms Agreement: semi-automatic rifles and shotguns and pump-action shotguns prohibited; compensation and 12-month amnesty (Australasian Police Ministers’ Council, May 1996)</a> <span class="lean">government</span></li>
+<li id="s39"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6187796/">The effect of Australia’s National Firearms Agreement on suicide and homicide, 1978–2015: about 640,000 guns recalled (Gilmour et al., American Journal of Public Health, 2018)</a> <span class="lean">peer-reviewed</span></li>
+<li id="s40"><a href="https://lighthouse.mq.edu.au/media-releases/australia-20-years-after-gun-reform-no-mass-shootings,-declining-firearm-deaths">Australia 20 years after gun reform: no mass shootings, faster-falling gun deaths (Chapman et al., JAMA 2016; Macquarie University summary)</a> <span class="lean">peer-reviewed</span></li>
+<li id="s41"><a href="https://theconversation.com/will-the-new-zealand-gun-law-changes-prevent-future-mass-shootings-113838">Will the New Zealand gun law changes prevent future mass shootings? What the 2019 ban covers (The Conversation, Mar 2019)</a> <span class="lean">news</span></li>
+<li id="s42"><a href="https://oag.parliament.nz/2020/firearms-buy-back/overview.htm">New Zealand’s 2019 firearms buy-back: 61,332 guns collected, stock unknown (Office of the Auditor-General, May 2020)</a> <span class="lean">government</span></li>
+<li id="s43"><a href="https://www.rand.org/pubs/research_reports/RRA243-7.html">Gun buyback programs in the United States: evidence "limited and mixed at best" (RAND, Jan 2023)</a> <span class="lean">nonpartisan</span></li>
+<li id="s44"><a href="https://www.thetrace.org/2019/09/assault-weapon-buyback-policy-cost-estimates/">What an assault-weapon buyback would cost, and compliance with state registration laws: about 15% in Connecticut, under 5% in New York and California (The Trace, 2019)</a> <span class="lean">news</span></li>
+<li id="s45"><a href="https://www.law.cornell.edu/constitution/articlev">Article V: how the Constitution is amended (U.S. Constitution, Cornell LII)</a> <span class="lean">reference</span></li>
+<li id="s46"><a href="https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/">Americans’ views of specific gun policy proposals, by gun ownership and party (Pew Research Center, Jun 2023)</a> <span class="lean">nonpartisan</span></li>
+<li id="s47"><a href="https://publicpulse.stanford.edu/gunpolicy/background-checks-and-waiting-periods">Background checks and waiting periods: national poll results, 2022–2023 (Stanford Public Pulse)</a> <span class="lean">nonpartisan</span></li>
+<li id="s48"><a href="https://www.healthdata.org/acting-data/gun-violence-united-states-outlier">On gun violence, the United States is an outlier: U.S. gun homicide rate vs. France, Australia, Germany, 2021 (IHME, updated Oct 2023)</a> <span class="lean">independent</span></li>
+<li id="s49"><a href="https://commonwealthfund.org/sites/default/files/2024-10/PDF_Gumas_health_costs_gun_violence_chartpack_final.pdf">U.S. firearm mortality ranks 16th of 204 countries and territories, IHME data (Commonwealth Fund, Oct 2024)</a> <span class="lean">nonpartisan</span></li>
 </ul>
 </div>
 </section>
@@ -593,8 +617,8 @@
 <span><svg class="mark2" width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 18h84a10 10 0 0 1 10 10v50a10 10 0 0 1-10 10H50l-20 18V88H18A10 10 0 0 1 8 78V28a10 10 0 0 1 10-10z"></path><rect class="lo" x="30" y="58" width="14" height="18"></rect><rect class="lo" x="53" y="46" width="14" height="30"></rect><rect class="hi" x="76" y="32" width="14" height="44"></rect></svg>Real vs. Rhetoric · Every figure linked to its source · Corrections welcome</span>
 <nav aria-label="Footer"><a href="../../method/">Method</a><a href="../../about/">About</a><a href="https://github.com/dbrown0330z/realvsrhetoric/issues/new">Report an error</a></nav>
 </div></footer>
-<script src="../../assets/maps.js?v=20261208e"></script>
-<script src="../../assets/charts.js?v=20261208e"></script>
+<script src="../../assets/maps.js?v=20261208f"></script>
+<script src="../../assets/charts.js?v=20261208f"></script>
 <script>
 {
 const C=v=>`var(--${v})`;
@@ -659,8 +683,12 @@ GA.bars("dguBars",[
   {label:"Gun deaths",value:44447,text:"44,447"}]);
 GA.line("auLine",[
   {pts:[[1979,5.8],[1996,5.8]],labels:["5.8"]},
-  {tone:"a",pts:[[1997,0],[2016,0]],labels:["0"]}],
-  {xmin:1979,xmax:2016,ymin:0,ymax:8,xticks:[1979,1996,2016],bands:[{from:1996,to:1997,label:"Ban and buyback"}]});
+  {tone:"c",pts:[[1997,0],[2016,0]],labels:["0"]}],
+  {xmin:1979,xmax:2016,ymin:0,ymax:28,xticks:[1979,1996,2016],bands:[{from:1996,to:1997,label:"Ban + buyback"}]});
+GA.bars("nzBars",[
+  {label:"Handed in",value:61332,tone:"c",text:"61,332"},
+  {label:"Low estimate",value:55000,text:"55,000"},
+  {label:"High estimate",value:240000,text:"240,000"}],{max:240000});
 GA.bars("awBars",[
   {label:"Gun owners who own one",value:19,tone:"a"},
   {label:"Gun murders, any rifle",value:3,tone:"a"},
@@ -674,7 +702,7 @@ GA.line("awbLine",[
   {pts:[[1981,7.2],[1994,7.2]],labels:["7.2"]},
   {tone:"a",pts:[[1994,5.3],[2004,5.3]],labels:["5.3"]},
   {tone:"c",pts:[[2004,25],[2017,25]],labels:["25"]}],
-  {xmin:1981,xmax:2017,ymin:0,ymax:28,xticks:[1981,1994,2004,2017],bands:[{from:1994,to:2004,label:"Ban in force"}]});
+  {xmin:1981,xmax:2017,ymin:0,ymax:28,xticks:[1981,1994,2004,2017],bands:[{from:1994,to:2004,label:"Ban"}]});
 GA.bars("support",[
   {label:"Bar buyers with mental illness",value:88,tone:"a",marks:[{value:87,tone:"o",label:"Owners"},{value:89,tone:"v",label:"Non-owners"}]},
   {label:"Buying age of 21",value:79,tone:"a",marks:[{value:68,tone:"o",label:"Owners"},{value:86,tone:"v",label:"Non-owners"}]},

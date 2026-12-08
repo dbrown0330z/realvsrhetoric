@@ -254,7 +254,7 @@
      series: {label, tone ("a"|"c"|"g"), pts:[[year, value], …], show:[indexes of points to label], labels:[text for each shown point]}
      opts: {xmin, xmax, ymin, ymax, fmt, xticks:[years]} — values below zero plot downward from the zero line ---- */
   function line(target,series,opts={}){ /* opts.bands:[{from,to,label}] shades a stretch of years, e.g. while a law was in force */
-    const W=300,H=110,L=4,R=40,T=10,B=18;
+    const W=300,H=110,L=4,R=40,T=opts.bands?24:10,B=18;
     const xs=series.flatMap(s=>s.pts.map(p=>p[0])), ys=series.flatMap(s=>s.pts.map(p=>p[1]));
     const x0=opts.xmin??Math.min(...xs), x1=opts.xmax??Math.max(...xs);
     const y0=opts.ymin??Math.min(0,...ys), y1=opts.ymax??Math.max(0,...ys);

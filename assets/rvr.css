@@ -399,6 +399,9 @@ html:has(.subnav){scroll-padding-top:64px}
 .dots.mini .dot .t i{width:12px;height:12px;margin:-6px 0 0 -6px}
 .card p.note{margin-top:6px;font-size:12px;color:var(--mute)}
 /* .cards.five: five cards as 3 + 2 on desktop instead of 4 + 1 */
+.cards.three{grid-template-columns:repeat(auto-fit,minmax(17em,1fr))}
+.card p.kicker{margin:12px 0 4px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.grid2.mt{margin-top:28px}
 .cards.five{grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
 @media(min-width:900px){.cards.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* Trend lines (GA.line) */
