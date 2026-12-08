@@ -445,14 +445,15 @@
 <li>Turnout: when states asked owners only to register banned rifles, 5% to 15% did<sup><a href="#s42">42</a></sup>.</li>
 </ul></li>
 </ul>
+<div class="callout"><p><b>Reality check:</b> a new national ban would have to pass Congress, and voluntary buybacks aren't expected to make a significant dent<sup><a href="#s41">41</a></sup>.</p></div>
 </div>
 <div>
 <h3>U.S. mass-shooting deaths per year, before, during and after the ban</h3>
 <div class="line" id="awbLine" role="img" aria-label="Average mass-shooting deaths per year: 7.2 from 1981 to 1994, 5.3 during the 1994–2004 ban, 25 from 2004 to 2017"></div>
 <p class="note">Average per year for each stretch (1981–1994, 1994–2004, 2004–2017), not yearly counts, from the study's authors<sup><a href="#s20">20</a></sup>.</p>
-<h3 class="mt">A U.S. buyback, to scale</h3>
-<div id="scaleArea" class="area-sm" role="img" aria-label="Squares sized by number of guns: all 393 million U.S. civilian guns; 79 million, one fifth of them, to match Australia's share; Australia's 640,000-gun recall, a tiny square in the corner"></div>
-<p class="note">Area shows number of guns. U.S. total<sup><a href="#s1">1</a></sup>; Australia<sup><a href="#s38">38</a></sup>. The one-fifth share and 79 million are our calculation.</p>
+<h3 class="mt">Australia's mass-shooting deaths per year, before and after its buyback</h3>
+<div class="line" id="auLine" role="img" aria-label="Average deaths per year in mass shootings in Australia: about 5.8 from 1979 to 1996, none from 1997 to 2016"></div>
+<p class="note">Shootings that killed five or more: 104 people died in 13 shootings from 1979 to 1996, none from 1997 to 2016<sup><a href="#s39">39</a></sup>. The 5.8 a year is our calculation.</p>
 </div>
 </div>
 </section>
@@ -526,7 +527,7 @@
 <section class="band quiet" id="changes"><div class="wrap">
 <h2>What changed</h2>
 <ol class="changelog">
-<li><time datetime="2026-12-08">December 8, 2026</time><ul><li>Part 6: the 1994 ban and buyback sections merged into one, "The impact of bans and buybacks", with Bans and Buybacks subheads and shorter text; the 1994 ban chart is now drawn over time, and a footnote on RAND's rating of the evidence now points to RAND.</li></ul></li>
+<li><time datetime="2026-12-08">December 8, 2026</time><ul><li>Bans and buybacks: the U.S. buyback scale chart was replaced by Australia's mass-shooting deaths before and after its buyback, and a short reality check was added.</li><li>Part 6: the 1994 ban and buyback sections merged into one, "The impact of bans and buybacks", with Bans and Buybacks subheads and shorter text; the 1994 ban chart is now drawn over time, and a footnote on RAND's rating of the evidence now points to RAND.</li></ul></li>
 <li><time datetime="2026-12-07">December 7, 2026</time><ul><li>Buyback section: the outcome table became one bullet on likely turnout, and the scale chart now shows the job as nested squares.</li><li>Part 2 and 3 trimmed: the two-reading cards under the Second Amendment and the case-for cards under household safety were removed, and the flashpoint text was shortened.</li><li>Part 1 trimmed: the country list was removed and the text beside the state map is now one set of bullets.</li><li>Part 1 consolidated: the world and U.S. ownership sections are now one, with the state map noting the U.S. holds about 46% of the world's civilian guns; the small world map was removed.</li><li>The political flashpoint section now goes back to 1959: a second line for support of a handgun ban, a dated "How it sorted" timeline, and new Gallup, Pew and platform-history sources.</li><li>Verdicts moved to the site's single five-step scale (True, Mostly true, Depends, Mostly not true, Not true), replacing labels such as Partly, Overstated and Contested. No figures changed; each claim's note explains the shading.</li><li>Part 1 redrawn: world share of guns with a small world graphic, a state map of gun ownership, ownership treemaps, and sortable country and state lists.</li><li>Parts reordered: The right to own is now part 2 and The stated need part 3.</li><li>Claim 1 now tests the U.S. against wealthy peers (“worst gun violence of any wealthy country”), rated True; the world ranking moves into the note.</li><li>Part 5 now opens with handguns, then assault-style rifles; the supporters/skeptics cards under the 1994 ban were removed.</li><li>Part 6 buyback sections merged into one, with a table of what a U.S. buyback would likely achieve, including compliance with past state registration laws.</li><li>Page reorganized: the history of guns as a political flashpoint moved to part 2; part 6 is now “What works, and what's possible”, gathering laws, the 1994 ban, buybacks and public opinion in one place.</li><li>Claims reworded to match how they are usually made: “Guns stop crimes millions of times a year” (Depends), “Bans and buybacks cut mass shootings” (Mostly true, combining the Australia and assault-weapons-ban claims), “The government wants to take your guns, one law at a time” (Mostly not true). The Second Amendment claim joins the scorecard (True), and the cards at the top now use the same claims and verdicts as the scorecard.</li></ul></li>
 </ol>
 <p class="note">First published December 6, 2026.</p>
@@ -656,10 +657,10 @@ GA.bars("dguBars",[
   {label:"Nonfatal crimes with a gun",value:454200,tone:"c",text:"~454,000"},
   {label:"Defensive gun uses",value:65000,tone:"a",text:"~65,000"},
   {label:"Gun deaths",value:44447,text:"44,447"}]);
-GA.area("scaleArea",[
-  {label:"all U.S. civilian guns",value:393,outline:true,text:"393 million"},
-  {label:"one fifth, to match Australia's share",value:79,color:C("amber"),text:"79 million"},
-  {label:"Australia's 1996–97 recall",value:0.64,color:C("teal"),text:"640,000"}]);
+GA.line("auLine",[
+  {pts:[[1979,5.8],[1996,5.8]],labels:["5.8"]},
+  {tone:"a",pts:[[1997,0],[2016,0]],labels:["0"]}],
+  {xmin:1979,xmax:2016,ymin:0,ymax:8,xticks:[1979,1996,2016],bands:[{from:1996,to:1997,label:"Ban and buyback"}]});
 GA.bars("awBars",[
   {label:"Gun owners who own one",value:19,tone:"a"},
   {label:"Gun murders, any rifle",value:3,tone:"a"},
