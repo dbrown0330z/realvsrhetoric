@@ -134,9 +134,9 @@
   function area(target,items){
     const max=Math.max(...items.map(i=>i.value));
     const sorted=[...items].sort((a,b)=>b.value-a.value);
-    el(target).innerHTML=`<div class="area-box">${sorted.map(i=>{const w=Math.sqrt(i.value/max)*100;
+    el(target).innerHTML=`<div class="area-fig"><div class="area-box">${sorted.map(i=>{const w=Math.sqrt(i.value/max)*100;
       return `<div class="ar-sq${i.outline?" ol":""}" style="width:${w}%;height:${w}%;${i.outline?"":`background:${i.color}`}" title="${esc(i.label)}: ${esc(i.text??i.value)}"></div>`}).join("")}</div>
-      <ul class="ar-key">${items.map(i=>`<li><span class="sw${i.outline?" ol":""}" style="${i.outline?"":`background:${i.color}`}"></span><b>${esc(i.text??i.value)}</b> ${esc(i.label)}</li>`).join("")}</ul>`;
+      <ul class="ar-key">${items.map(i=>`<li><span class="sw${i.outline?" ol":""}" style="${i.outline?"":`background:${i.color}`}"></span><b>${esc(i.text??i.value)}</b> ${esc(i.label)}</li>`).join("")}</ul></div>`;
   }
 
   /* ---- Sortable tables: click a header of table.sortable to sort by that column (cells' data-sort, else text) ---- */
@@ -253,7 +253,7 @@
   /* ---- Trend lines over time: one or more series on a shared year axis, a zero line, labelled points.
      series: {label, tone ("a"|"c"|"g"), pts:[[year, value], …], show:[indexes of points to label], labels:[text for each shown point]}
      opts: {xmin, xmax, ymin, ymax, fmt, xticks:[years]} — values below zero plot downward from the zero line ---- */
-  function line(target,series,opts={}){
+  function line(target,series,opts={}){ /* opts.bands:[{from,to,label}] shades a stretch of years, e.g. while a law was in force */
     const W=300,H=110,L=4,R=40,T=10,B=18;
     const xs=series.flatMap(s=>s.pts.map(p=>p[0])), ys=series.flatMap(s=>s.pts.map(p=>p[1]));
     const x0=opts.xmin??Math.min(...xs), x1=opts.xmax??Math.max(...xs);
@@ -261,7 +261,8 @@
     const fmt=opts.fmt??(v=>v);
     const X=v=>L+(v-x0)/(x1-x0)*(W-L-R), Y=v=>T+(y1-v)/(y1-y0)*(H-T-B);
     const ticks=(opts.xticks||[x0,x1]).map(t=>`<text class="ln-x" x="${X(t)}" y="${H-3}" text-anchor="${t===x0?"start":t===x1?"end":"middle"}">${esc(t)}</text>`).join("");
-    const zero=`<line class="ln-zero" x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+    const zero=`<line class="ln-zero" x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}"/>`
+      +(opts.bands||[]).map(b=>`<rect class="ln-band" x="${X(b.from)}" y="${T}" width="${X(b.to)-X(b.from)}" height="${H-T-B}"/><text class="ln-bl" x="${(X(b.from)+X(b.to))/2}" y="${T-2}" text-anchor="middle">${esc(b.label)}</text>`).join("");
     const body=series.map(s=>{
       const pts=s.pts.map(([x,y])=>`${X(x)},${Y(y)}`).join(" ");
       const show=s.show??[s.pts.length-1];
