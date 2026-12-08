@@ -139,6 +139,22 @@
       <ul class="ar-key">${items.map(i=>`<li><span class="sw${i.outline?" ol":""}" style="${i.outline?"":`background:${i.color}`}"></span><b>${esc(i.text??i.value)}</b> ${esc(i.label)}</li>`).join("")}</ul></div>`;
   }
 
+  /* ---- Ripple: one event at the centre, its effects as widening half-rings, each tagged on its ring (innermost first).
+     center: label; rings: [{big, text}] ---- */
+  function ripple(target,center,rings){
+    const n=rings.length, W=360, R=W/2, step=R/(n+1), cy=R+16, H=cy+18;
+    const arcs=[];
+    for(let k=n+1;k>=1;k--){const r=step*k;
+      arcs.push(`<path class="rp-ring r${k-1}" d="M${R-r},${cy} A${r},${r} 0 0 1 ${R+r},${cy}"/>`);}
+    const tags=rings.map((g,i)=>{const y=cy-step*(i+2);
+      return `<g class="rp-tag"><text class="rp-big" x="${R}" y="${y-1}" text-anchor="middle">${esc(g.big)}</text><text class="rp-t" x="${R}" y="${y+9}" text-anchor="middle">${esc(g.text)}</text></g>`;}).join("");
+    el(target).innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="presentation">${arcs.join("")}<line class="rp-base" x1="0" x2="${W}" y1="${cy}" y2="${cy}"/><circle class="rp-dot" cx="${R}" cy="${cy}" r="5"/><text class="rp-c" x="${R}" y="${cy+15}" text-anchor="middle">${esc(center)}</text>${tags}</svg>`;
+    el(target).querySelectorAll(".rp-tag").forEach(g=>{const b=g.getBBox(),pad=4;
+      const r=document.createElementNS("http://www.w3.org/2000/svg","rect");
+      r.setAttribute("class","rp-pill");r.setAttribute("x",b.x-pad*1.6);r.setAttribute("y",b.y-pad*0.6);r.setAttribute("width",b.width+pad*3.2);r.setAttribute("height",b.height+pad*1.2);r.setAttribute("rx",(b.height+pad*1.2)/2);
+      g.insertBefore(r,g.firstChild);});
+  }
+
   /* ---- Sortable tables: click a header of table.sortable to sort by that column (cells' data-sort, else text) ---- */
   function sortable(){
     document.querySelectorAll("table.sortable").forEach(t=>{
@@ -393,7 +409,7 @@
     update();
   }
 
-  window.GA={scatter,pair,bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,shares,carousel,themeToggle,share,filters,subnav,map,treemap,zoom,donut,area,sortable,esc};
+  window.GA={scatter,pair,bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,shares,carousel,themeToggle,share,filters,subnav,map,treemap,zoom,donut,area,ripple,sortable,esc};
   const init=()=>{share();themeToggle();filters();sortable();subnav()};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();

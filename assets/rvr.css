@@ -760,6 +760,16 @@ h3.mt{margin-top:32px}
   .ttable .tt-more>td{display:block}
 }
 /* GA.area: nested squares sized by area, anchored bottom-left */
+.ripple svg{display:block;width:100%;height:auto;max-width:560px;margin:8px auto 0}
+.ripple .rp-ring{fill:var(--amber);stroke:var(--amber);stroke-width:1.5}
+.ripple .rp-ring.r0{fill-opacity:.32}.ripple .rp-ring.r1{fill-opacity:.22}.ripple .rp-ring.r2{fill-opacity:.15}.ripple .rp-ring.r3{fill-opacity:.09}.ripple .rp-ring.r4{fill-opacity:.05}.ripple .rp-ring.r5{fill-opacity:.03;stroke-dasharray:3 3}
+.ripple .rp-dot{fill:var(--amber)}
+.ripple .rp-pill{fill:var(--bg);stroke:var(--amber);stroke-width:1}
+.ripple .rp-base{stroke:var(--ink);stroke-width:1.5}
+.ripple text{font-family:inherit;fill:var(--body)}
+.ripple .rp-big{font-size:10px;font-weight:800;fill:var(--ink)}
+.ripple .rp-t{font-size:8.5px;fill:var(--mute)}
+.ripple .rp-c{font-size:10px;font-weight:800;fill:var(--ink)}
 .area-box{position:relative;aspect-ratio:1;max-width:340px;margin-top:8px}
 .area-sm .area-box{max-width:230px}
 .area-fig{display:flex;gap:20px;align-items:flex-end}
