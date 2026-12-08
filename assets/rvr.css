@@ -366,6 +366,9 @@ html:has(.subnav){scroll-padding-top:64px}
 .hg-row i{display:block;height:26px;border-radius:3px;background:var(--grey)}
 .hg-row i.a{background:var(--teal)}
 .hg-row i.c{background:var(--amber)}
+.hg-row i.n{display:grid;place-items:center;font:700 12px var(--font);font-style:normal;color:var(--ink)}
+.hg-row i.n.a{color:var(--bg)}
+.hg-row i.n.c{color:light-dark(#15171a,#15171a)}
 .hg-row b{text-align:right;font-variant-numeric:tabular-nums}
 .hg-head em{font-style:normal;font-size:11px;font-weight:700;color:var(--mute);text-align:center}
 .hg-head em:last-child{text-align:right}
@@ -680,3 +683,30 @@ table.sortable th[aria-sort=ascending] button::after{content:"↑";opacity:1}
 .ring-key td+td,.ring-key th+th{text-align:right}
 .ring-key td .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
 h3.mt{margin-top:32px}
+
+/* Scatter (GA.scatter): dots placed by two measures, labelled, with dashed reference lines */
+.scatter{margin:8px 0 4px;padding-left:44px}
+.sc-ytitle{font-size:12px;font-weight:700;color:var(--mute);margin:0 0 10px -44px}
+.sc-xtitle{font-size:12px;font-weight:700;color:var(--mute);text-align:right;margin:0}
+.sc-plot{position:relative;height:clamp(250px,34vw,340px);border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);margin:0 8px 28px 0}
+.sc-yt{position:absolute;left:0;right:0;border-top:1px solid var(--rule);font-size:12px;color:var(--mute)}
+.sc-yt em{position:absolute;right:calc(100% + 6px);top:-8px;font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sc-xt{position:absolute;top:0;bottom:0;border-left:1px solid var(--rule);font-size:12px;color:var(--mute)}
+.sc-xt em{position:absolute;top:calc(100% + 6px);left:0;transform:translateX(-50%);font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sc-ref{position:absolute;z-index:1}
+.sc-ref.x{top:0;bottom:0;border-left:2px dashed var(--ink)}
+.sc-ref.y{left:0;right:0;border-top:2px dashed var(--ink)}
+.sc-ref em{position:absolute;font-style:normal;font-size:12px;font-weight:700;background:var(--bg);padding:0 5px;border-radius:4px;white-space:nowrap}
+.alt .sc-ref em{background:var(--paper)}
+.sc-ref.x em{bottom:4px;left:4px}
+.sc-ref.y em{right:0;bottom:3px}
+.sc-plot>i{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--grey);border:2px solid var(--bg);transform:translate(-50%,50%);z-index:2}
+.sc-plot>i.a{background:var(--teal)}
+.sc-plot>i.c{background:var(--amber);width:16px;height:16px}
+.sc-plot>i em{position:absolute;font-style:normal;font-size:13px;font-weight:600;white-space:nowrap;color:var(--ink)}
+.sc-plot>i.c em{color:var(--amber-ink);font-weight:800}
+.sc-plot>i.r em{left:calc(100% + 4px);top:50%;transform:translateY(-50%)}
+.sc-plot>i.l em{right:calc(100% + 4px);top:50%;transform:translateY(-50%)}
+.sc-plot>i.t em{bottom:calc(100% + 1px);left:50%;transform:translateX(-50%)}
+.sc-plot>i.b em{top:calc(100% + 1px);left:50%;transform:translateX(-50%)}
+@media(max-width:520px){.scatter{padding-left:36px}.sc-ytitle{margin-left:-36px}.sc-plot>i em{font-size:11px}}

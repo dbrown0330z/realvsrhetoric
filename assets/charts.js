@@ -223,13 +223,13 @@
 
   /* ---- Heat grid: rows of items × columns of categories, each cell shaded by tier.
      rows: {label, sub, cells:[numbers], total} or {group:"Heading"} for a divider row
-     opts: {cols:[names], tone:v=>"a"|"c"|"", totalLabel} ---- */
+     opts: {cols:[names], tone:v=>"a"|"c"|"", totalLabel, show (print each value in its cell, e.g. a rank)} ---- */
   function grid(target,rows,opts={}){
     const cols=opts.cols||[], n=cols.length, tone=opts.tone||(()=>"");
     const tpl=`style="grid-template-columns:var(--hgl) repeat(${n},minmax(0,1fr))${opts.totalLabel?" 3.2em":""}"`;
     const head=`<div class="hg-row hg-head" ${tpl}><span></span>${cols.map(c=>`<em>${esc(c)}</em>`).join("")}${opts.totalLabel?`<em>${esc(opts.totalLabel)}</em>`:""}</div>`;
     el(target).innerHTML=head+rows.map(r=>r.group?`<div class="hg-group">${esc(r.group)}</div>`:
-      `<div class="hg-row" ${tpl}><span>${esc(r.label)}${r.sub?` <small>${esc(r.sub)}</small>`:""}</span>${r.cells.map((v,i)=>`<i class="${tone(v)}" title="${esc(cols[i])}: ${esc(v)}"></i>`).join("")}${r.total!=null?`<b>${esc(r.total)}</b>`:""}</div>`).join("");
+      `<div class="hg-row" ${tpl}><span>${esc(r.label)}${r.sub?` <small>${esc(r.sub)}</small>`:""}</span>${r.cells.map((v,i)=>`<i class="${tone(v)}${opts.show?" n":""}" title="${esc(cols[i])}: ${esc(v)}">${opts.show&&v!=null?esc(v):""}</i>`).join("")}${r.total!=null?`<b>${esc(r.total)}</b>`:""}</div>`).join("");
   }
 
   /* ---- Split bars: each row is a 100% bar divided between two groups, with a dashed 50% line.
@@ -259,6 +259,21 @@
       return `<polyline class="ln ${s.tone||""}" points="${pts}"/>${labels}`;
     }).join("");
     el(target).innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="presentation">${zero}${body}${ticks}</svg>`;
+  }
+
+  /* ---- Scatter: each item a dot placed by two measures (e.g. spending vs. life expectancy), with labels and dashed reference lines.
+     pts: {label, x, y, tone ("a"|"c"|""), pos ("r"|"l"|"t"|"b": where the label sits, default "r")}
+     opts: {xmin, xmax, ymin, ymax, xticks, yticks, xfmt, yfmt, xtitle, ytitle, lines:[{x or y: value, label}]} ---- */
+  function scatter(target,pts,opts={}){
+    const xs=pts.map(p=>p.x), ys=pts.map(p=>p.y);
+    const x0=opts.xmin??Math.min(...xs), x1=opts.xmax??Math.max(...xs), y0=opts.ymin??Math.min(...ys), y1=opts.ymax??Math.max(...ys);
+    const X=v=>(v-x0)/(x1-x0)*100, Y=v=>(v-y0)/(y1-y0)*100;
+    const xf=opts.xfmt??(v=>v), yf=opts.yfmt??(v=>v);
+    const yt=(opts.yticks||[]).map(t=>`<span class="sc-yt" style="bottom:${Y(t)}%"><em>${esc(yf(t))}</em></span>`).join("");
+    const xt=(opts.xticks||[]).map(t=>`<span class="sc-xt" style="left:${X(t)}%"><em>${esc(xf(t))}</em></span>`).join("");
+    const refs=(opts.lines||[]).map(l=>l.x!=null?`<span class="sc-ref x" style="left:${X(l.x)}%"><em>${esc(l.label)}</em></span>`:`<span class="sc-ref y" style="bottom:${Y(l.y)}%"><em>${esc(l.label)}</em></span>`).join("");
+    const dots=pts.map(p=>`<i class="${p.tone||""} ${p.pos||"r"}" style="left:${X(p.x)}%;bottom:${Y(p.y)}%" title="${esc(p.label)}: ${esc(xf(p.x))}, ${esc(yf(p.y))}"><em>${esc(p.label)}</em></i>`).join("");
+    el(target).innerHTML=`${opts.ytitle?`<p class="sc-ytitle">${esc(opts.ytitle)}</p>`:""}<div class="sc-plot">${yt}${xt}${refs}${dots}</div>${opts.xtitle?`<p class="sc-xtitle">${esc(opts.xtitle)}</p>`:""}`;
   }
 
   /* ---- Timeline: one track across years, split into coloured stretches, with labelled milestones below.
@@ -367,7 +382,7 @@
     update();
   }
 
-  window.GA={pair,bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,shares,carousel,themeToggle,share,filters,subnav,map,treemap,zoom,donut,sortable,esc};
+  window.GA={scatter,pair,bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,shares,carousel,themeToggle,share,filters,subnav,map,treemap,zoom,donut,sortable,esc};
   const init=()=>{share();themeToggle();filters();sortable();subnav()};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
