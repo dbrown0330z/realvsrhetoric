@@ -754,3 +754,12 @@ h3.mt{margin-top:32px}
   .ttable tr.tt-more{display:block}
   .ttable .tt-more>td{display:block}
 }
+/* GA.area: nested squares sized by area, anchored bottom-left */
+.area-box{position:relative;aspect-ratio:1;max-width:340px;margin-top:8px}
+.ar-sq{position:absolute;left:0;bottom:0;border-radius:3px;box-sizing:border-box}
+.ar-sq.ol{border:2px dashed var(--mute);background:transparent}
+.ar-key{list-style:none;padding:0;margin:12px 0 0;font-size:14px;display:grid;gap:6px}
+.ar-key li{display:flex;gap:8px;align-items:baseline}
+.ar-key .sw{flex:none;width:12px;height:12px;border-radius:2px;align-self:center}
+.ar-key .sw.ol{border:2px dashed var(--mute)}
+.ar-key b{white-space:nowrap}

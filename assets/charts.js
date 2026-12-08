@@ -129,6 +129,16 @@
     el(target).innerHTML=`<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><polygon points="${x0},0 ${x1},0 100,10 0,10"/></svg>${label?`<span>${esc(label)}</span>`:""}`;
   }
 
+  /* ---- Nested squares: area = value, all anchored bottom-left, largest first, to show scale at a glance
+     (e.g. 640,000 guns vs. 79 million). items: {label, value, color, text, outline:true for a dashed frame} ---- */
+  function area(target,items){
+    const max=Math.max(...items.map(i=>i.value));
+    const sorted=[...items].sort((a,b)=>b.value-a.value);
+    el(target).innerHTML=`<div class="area-box">${sorted.map(i=>{const w=Math.sqrt(i.value/max)*100;
+      return `<div class="ar-sq${i.outline?" ol":""}" style="width:${w}%;height:${w}%;${i.outline?"":`background:${i.color}`}" title="${esc(i.label)}: ${esc(i.text??i.value)}"></div>`}).join("")}</div>
+      <ul class="ar-key">${items.map(i=>`<li><span class="sw${i.outline?" ol":""}" style="${i.outline?"":`background:${i.color}`}"></span><b>${esc(i.text??i.value)}</b> ${esc(i.label)}</li>`).join("")}</ul>`;
+  }
+
   /* ---- Sortable tables: click a header of table.sortable to sort by that column (cells' data-sort, else text) ---- */
   function sortable(){
     document.querySelectorAll("table.sortable").forEach(t=>{
@@ -382,7 +392,7 @@
     update();
   }
 
-  window.GA={scatter,pair,bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,shares,carousel,themeToggle,share,filters,subnav,map,treemap,zoom,donut,sortable,esc};
+  window.GA={scatter,pair,bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,shares,carousel,themeToggle,share,filters,subnav,map,treemap,zoom,donut,area,sortable,esc};
   const init=()=>{share();themeToggle();filters();sortable();subnav()};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
