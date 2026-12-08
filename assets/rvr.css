@@ -710,3 +710,47 @@ h3.mt{margin-top:32px}
 .sc-plot>i.t em{bottom:calc(100% + 1px);left:50%;transform:translateX(-50%)}
 .sc-plot>i.b em{top:calc(100% + 1px);left:50%;transform:translateX(-50%)}
 @media(max-width:520px){.scatter{padding-left:36px}.sc-ytitle{margin-left:-36px}.sc-plot>i em{font-size:11px}}
+
+/* Topics page table (topics/index.html): one <tbody data-tags> per topic, a compact row
+   (Type, Title, Last updated, Sources) and a "More details" row that expands. */
+.tt-count{margin:0 0 6px}
+.ttable{margin:0;font-size:15px}
+.ttable thead th{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border-bottom:2px solid var(--ink)}
+.ttable tbody[hidden]{display:none}
+.ttable .tt-row>*{border-bottom:0;padding:14px 14px 2px 0;vertical-align:baseline}
+.ttable .tt-type{width:1%;white-space:nowrap}
+.ttable .tt-type .ttag{color:var(--teal)}
+.ttable .tt-title{font-size:18px;font-weight:700}
+.ttable .tt-title a{color:var(--ink);text-decoration:none}
+.ttable .tt-title a:hover{color:var(--teal);text-decoration:underline}
+.ttable .tt-date{white-space:nowrap;color:var(--body)}
+.ttable .tt-src{text-align:right;white-space:nowrap;padding-right:0}
+.ttable .tt-src span{font-size:13px;color:var(--mute)}
+.ttable .tt-more>td{padding:0 0 10px;border-bottom:1px solid var(--rule)}
+.ttable summary{display:inline-flex;align-items:center;gap:6px;min-height:40px;cursor:pointer;list-style:none;font-size:14px;font-weight:600;color:var(--teal)}
+.ttable summary::-webkit-details-marker{display:none}
+.ttable summary::before{content:"▸";font-size:14px;transition:transform .15s}
+.ttable details[open]>summary::before{transform:rotate(90deg)}
+.ttable details[open]>summary{font-size:0}
+.ttable details[open]>summary::after{content:"Fewer details";font-size:14px}
+.tt-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px 32px;padding:14px clamp(14px,2.5vw,22px) 18px;margin:2px 0 6px;background:var(--paper);border:1px solid var(--rule);border-radius:10px}
+.tt-body h3{font-size:15px;margin:14px 0 4px}
+.tt-body>div>h3:first-child{margin-top:0}
+.tt-body p{margin:0 0 8px}
+.tt-head{font-weight:700;color:var(--ink);font-size:17px;line-height:1.35}
+.tt-facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 4px;font-size:14px}
+.tt-facts dt{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.tt-facts dd{margin:0;font-weight:600;color:var(--ink)}
+.tt-facts a{color:var(--teal)}
+.tt-body .btns{margin-top:14px}
+@media(max-width:640px){
+  .ttable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ttable tr.tt-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding-top:14px}
+  .ttable .tt-row>*{display:block;padding:0;width:auto}
+  .ttable .tt-title{order:-1;flex:1 0 100%;font-size:17px;text-align:left}
+  .ttable .tt-date{font-size:14px}
+  .ttable .tt-src{font-size:14px}
+  .ttable .tt-src b{font-weight:600}
+  .ttable tr.tt-more{display:block}
+  .ttable .tt-more>td{display:block}
+}

@@ -10,7 +10,8 @@ A static website of data-driven explainers on contested topics. Each page checks
 - `templates/topic.html`: the skeleton every new topic starts from.
 - `topics/<slug>/index.html`: one folder per topic, so its URL is `/topics/<slug>/`.
 - `index.html`: homepage. Hero, then the topic cards (`.ftopic`, the main call to action), then a claims carousel (`GA.carousel`, one `.slide` per topic), then quieter stats and "How every page works" (`.band.quiet`).
-- `topics/index.html`, `claims/index.html`, `method/index.html`, `about/index.html`: site pages in the top nav (Home, Topics, Claims, Method, About).
+- `topics/index.html`: a compact `.ttable` (Type, Title, Last updated, Sources), one `<tbody data-tags>` per topic with a `.tt-row` and a `.tt-more` row whose `<details>` ("More details") holds the headline, summary, verdict `.mix`, facts (published/updated, claims, parts, sources), buttons and the `.toc` of parts. Newest first.
+- `claims/index.html`, `method/index.html`, `about/index.html`: site pages in the top nav (Home, Topics, Claims, Method, About).
 
 ## Rules for every page
 
@@ -34,8 +35,8 @@ A static website of data-driven explainers on contested topics. Each page checks
 
 ## Dates and updates
 
-- Every topic has one tag (`US Policy` or `Sports` for now; add new ones as needed): the hero `.pagemeta` eyebrow, the home `.ftopic` kicker, and on `topics/index.html` a `.ttag` in the eyebrow plus `data-tags="us-policy"` on its `<article>`. Add a pill to the Topics filter bar when a new tag appears.
-- Topic heroes carry a `.pagemeta` row: eyebrow, **Published** full date (`<time datetime="2026-12-06">December 6, 2026</time>`, never changes) and the `.share-slot`. Listings use the same full date (`index.html` `.ftopic` kicker, `topics/index.html` eyebrow, home "last updated" stat).
+- Every topic has one tag (`US Policy` or `Sports` for now; add new ones as needed): the hero `.pagemeta` eyebrow, the home `.ftopic` kicker, and on `topics/index.html` a `.ttag` in the Type cell plus `data-tags="us-policy"` on its `<tbody>`. Add a pill to the Topics filter bar when a new tag appears.
+- Topic heroes carry a `.pagemeta` row: eyebrow, **Published** full date (`<time datetime="2026-12-06">December 6, 2026</time>`, never changes) and the `.share-slot`. Listings use the same full date (`index.html` `.ftopic` kicker, `topics/index.html` Last updated cell, home "last updated" stat).
 - When a released page changes a figure, chart, verdict or claim: add `<span class="upd-tag">Updated</span>` with the new date and a "What changed" link (`#changes`) to the hero `.pagemeta`, put the same Updated tag and date wherever the topic is listed, and add a dated entry at the top of `section#changes` (just above Sources; see the template). Typo fixes don't count.
 
 ## Cache busting
