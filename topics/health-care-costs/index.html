@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health care costs | Real vs. Rhetoric</title>
+<meta name="description" content="Why U.S. health care costs so much: spending and outcomes vs. other rich countries, quality of care, insurance, the ACA, single payer and Medicare, checked against the data.">
+<!-- Apply saved theme before paint (prevents a flash of the wrong mode) -->
+<script>try{const t=localStorage.getItem("ga-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/rvr.css?v=20261208a">
+</head>
+<body>
+
+<header class="site">
+<a class="brand" href="../../" aria-label="Real vs. Rhetoric home"><svg class="logo" width="32" height="32" viewBox="0 0 120 120" aria-hidden="true"><rect class="tile" width="120" height="120" rx="22"></rect><text class="r" x="20" y="96">R</text><text class="n" x="80" y="50">1</text></svg><span>Real vs. Rhetoric<sup>1</sup></span></a>
+<nav class="nav" aria-label="Site"><a href="../../">Home</a><a href="../../topics/" aria-current="page">Topics</a><a href="../../claims/">Claims</a><a href="../../method/">Method</a><a href="../../about/">About</a></nav>
+<button class="theme-toggle" type="button">Theme</button>
+</header>
+
+<header class="band topic-hero" id="top">
+<div class="wrap">
+<div class="pagemeta"><p class="eyebrow">US Policy</p><span class="pm-date">Published <time datetime="2026-12-08">December 8, 2026</time></span><span class="share-slot"></span></div>
+<h1 class="topic-title">Health care costs</h1>
+<div class="grid2">
+<div>
+<h2 class="finding">Americans pay about twice what other rich countries pay for health care, and live shorter lives</h2>
+<p>Most of the extra goes to higher prices, not more care. The ACA era roughly halved the share of Americans without insurance, and that share is now set to rise again. The fight is over who should pay, and how.</p>
+<div class="kpis">
+<div class="kpi"><b>$15,474</b><span>U.S. health spending per person in 2024, 18% of the economy<sup><a href="#s1">1</a></sup></span></div>
+<div class="kpi"><b>1.9×</b><span>U.S. spending per person vs. the peer-country average ($14,775 vs. $7,860)<sup><a href="#s2">2</a></sup></span></div>
+<div class="kpi"><b>3.7 yrs</b><span>shorter U.S. life expectancy than the peer average (79.0 vs. 82.7)<sup><a href="#s3">3</a></sup></span></div>
+<div class="kpi"><b>7.9%</b><span>of Americans uninsured all of 2025, 26.7 million people<sup><a href="#s4">4</a></sup></span></div>
+</div>
+</div>
+<div>
+<h3>Spending per person vs. life expectancy, 2024</h3>
+<div class="scatter" id="heroChart" role="img" aria-label="Scatter chart of health spending per person against life expectancy in 2024. The United States spends $14,885 per person, far more than any other country, and has the lowest life expectancy, 78.9 years. Switzerland spends $9,963 and lives 84.4 years; Japan $5,790 and 84.0; Italy $5,164 and 84.0; Norway $9,393 and 83.2; France $7,367 and 83.0; Canada $7,301 and 82.1; Netherlands $8,436 and 82.0; U.K. $6,747 and 81.4; Germany $9,365 and 80.8. Dashed lines mark the peer averages, $7,860 and 82.7 years."></div>
+<ul class="mixkey"><li><span class="sw c"></span> United States</li><li><span class="sw a"></span> Peer countries</li><li>Dashed: peer-country averages</li></ul>
+<p class="note">Spending: OECD, 2024, U.S. dollars adjusted for living costs<sup><a href="#s5">5</a></sup>. Life expectancy at birth: World Bank 2024 estimates<sup><a href="#s6">6</a></sup>. Peer averages from Peterson-KFF, which puts U.S. life expectancy at 79.0<sup><a href="#s2">2</a></sup><sup><a href="#s3">3</a></sup>.</p>
+</div>
+</div>
+</div>
+</header>
+<nav class="subnav" aria-label="On this page"><b>On this page</b><a href="#rhetoric">The rhetoric</a><a href="#world">Vs. the world</a><a href="#quality">Quality of care</a><a href="#coverage">Insurance and the ACA</a><a href="#single-payer">Single payer</a><a href="#medicare">Medicare</a><a href="#scorecard">Scorecard</a><a href="#bottom-line">Bottom line</a><a href="#sources">Sources</a><a class="totop" href="#top">↑ Return to top</a></nav>
+
+<section class="band rhetoric" id="rhetoric">
+<div class="wrap">
+<p class="eyebrow">The rhetoric</p>
+<h2>What people say about health care costs, and what this page checks</h2>
+<p class="lede">The debate runs on a handful of big claims about price, quality and who should pay. Here is where each one lands; the parts below build from the big picture down to the details.</p>
+<div class="rh-sides">
+<div><b>Those who want government to do more say</b>Americans pay too much and get too little, and covering everyone through public insurance would cost less.</div>
+<div><b>Those who want markets to do more say</b>U.S. care is the best in the world, and government-run systems bring long waits, higher taxes and programs that can't pay their bills.</div>
+</div>
+<div class="rh-grid">
+<div class="rh"><q>Americans pay more for health care than anyone else</q><span class="verdict t">True</span><p>No other country comes close on spending per person.</p><a href="#world">Checked in part 1 →</a></div>
+<div class="rh"><q>America has the best health care in the world</q><span class="verdict mn">Mostly not true</span><p>Strong on some measures of care, last overall among rich peers.</p><a href="#quality">Checked in part 2 →</a></div>
+<div class="rh"><q>Obamacare covered millions of uninsured people</q><span class="verdict t">True</span><p>The uninsured rate roughly halved; it is now rising again.</p><a href="#coverage">Checked in part 3 →</a></div>
+<div class="rh"><q>Single payer would save money</q><span class="verdict dep">Depends</span><p>Estimates point both ways; it turns on what providers would be paid.</p><a href="#single-payer">Checked in part 4 →</a></div>
+<div class="rh"><q>Medicare is going bankrupt</q><span class="verdict mn">Mostly not true</span><p>Its hospital fund faces a shortfall, not a shutdown.</p><a href="#medicare">Checked in part 5 →</a></div>
+</div>
+</div>
+</section>
+
+<div class="part" id="world"><div class="wrap"><h2>1 · Vs. the world</h2><span>What Americans spend, and why it's so much more</span></div></div>
+<section class="band lead" id="world-lead">
+<div class="wrap grid2">
+<div>
+<h2>The U.S. pays more for the same care, not for more care</h2>
+<p class="lede">Americans don't see doctors more or stay in hospitals longer than people in peer countries; they pay higher prices for what they use<sup><a href="#s7">7</a></sup>. Almost 80% of the per-person gap comes from hospital and outpatient care<sup><a href="#s8">8</a></sup>.</p>
+</div>
+<div>
+<h3>What U.S. buyers pay, as a multiple of a benchmark price</h3>
+<div class="bars" id="priceBars" role="img" aria-label="U.S. prices as a multiple of a benchmark: brand-name drugs 4.22 times the average of 33 other countries, all prescription drugs 2.78 times, hospital care paid by private plans 2.54 times what Medicare pays, generic drugs 0.67 times"></div>
+<p class="note">Drugs: U.S. prices vs. the average of 33 OECD countries, 2022, before rebates<sup><a href="#s9">9</a></sup>. Hospital care: what private plans paid vs. what Medicare would pay, 2022, over 4,000 hospitals in 49 states and D.C.<sup><a href="#s10">10</a></sup></p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="the-bill">
+<div class="wrap grid2">
+<div>
+<h2>A $5.3 trillion bill, paid mostly through insurance</h2>
+<ul class="pts">
+<li>The U.S. spent $5.3 trillion on health in 2024, 18.0% of the economy, up 7.2% in a year<sup><a href="#s1">1</a></sup>.</li>
+<li>Hospitals took $1.63 trillion, doctors and clinics $1.11 trillion, prescription drugs $467 billion<sup><a href="#s1">1</a></sup>.</li>
+<li>Per person, the U.S. spends almost $5,000 more than Switzerland, the next-highest peer<sup><a href="#s2">2</a></sup>.</li>
+<li>Not all of the life-expectancy gap is about medical care: chronic disease, COVID-19 and drug use drove most of it in 2021<sup><a href="#s11">11</a></sup>.</li>
+</ul>
+</div>
+<div>
+<h3>Who paid the 2024 bill</h3>
+<div class="stackbar" id="payerBar" role="img" aria-label="Share of 2024 national health spending by payer: private insurance 31%, Medicare 21%, Medicaid 18%, out of pocket 11%, everything else 19%"></div>
+<ul class="klist" id="payerKey"></ul>
+<p class="note">Share of national health spending, 2024<sup><a href="#s1">1</a></sup>. "Everything else" (our calculation: the rest of 100%) includes other public programs, public health and investment.</p>
+</div>
+</div>
+</section>
+
+<div class="part" id="quality"><div class="wrap"><h2>2 · Quality of care</h2><span>What the money buys: rankings, waits and costs at the point of care</span></div></div>
+<section class="band lead" id="quality-lead">
+<div class="wrap grid2">
+<div>
+<h2>Last of 10 rich countries overall, but 2nd on care process</h2>
+<p class="lede">The Commonwealth Fund ranks 10 health systems in five areas. The U.S. comes last overall and on health outcomes, but 2nd on care process: preventive care such as mammograms and flu shots, and patient safety<sup><a href="#s12">12</a></sup>.</p>
+<ul class="pts">
+<li>Its weak spots are affordability, equity and administrative burden from thousands of plans and frequent claim denials<sup><a href="#s12">12</a></sup>.</li>
+<li>Rankings depend on what is measured: Germany ranks 3rd on access but 9th overall<sup><a href="#s12">12</a></sup>.</li>
+</ul>
+</div>
+<div>
+<h3>Rank in each area, 1 = best</h3>
+<ul class="mixkey"><li><span class="sw a"></span> Top 3</li><li><span class="sw g"></span> Middle</li><li><span class="sw c"></span> Bottom 3</li></ul>
+<div class="hgrid" id="rankGrid" role="img" aria-label="Ranks of 10 countries. Australia 1st overall, Netherlands 2nd, U.K. 3rd, New Zealand 4th, France 5th, Sweden 6th, Canada 7th, Switzerland 8th, Germany 9th, United States 10th. The U.S. ranks 10th on access, 2nd on care process, 9th on administrative efficiency, 9th of 9 on equity and 10th on health outcomes."></div>
+<p class="note">Mirror, Mirror 2024<sup><a href="#s12">12</a></sup>. Equity is ranked 1–9; Sweden is not ranked on equity.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="waits">
+<div class="wrap grid2">
+<div>
+<h2>Waits depend on the country, not on universal coverage</h2>
+<ul class="pts">
+<li>Every peer here covers everyone, yet waits vary widely. In the Netherlands, Germany and Switzerland, more people got non-emergency surgery within a month than in the U.S.<sup><a href="#s12">12</a></sup></li>
+<li>Canada, Sweden and the U.K. trail the U.S. on surgery waits<sup><a href="#s12">12</a></sup>.</li>
+<li>The U.S. trades waits for cost: half of Americans reported a cost-related problem getting care, the most of the 10<sup><a href="#s12">12</a></sup>.</li>
+</ul>
+</div>
+<div>
+<h3>Quick surgery vs. cost problems, % of adults</h3>
+<div class="pair" id="waitPair" role="img" aria-label="Share who got non-emergency surgery within a month, and share with a cost-related access problem: Netherlands 58 and 18, Germany 50 and 17, Switzerland 46 and 38, Australia 45 and 48, United States 40 and 50, New Zealand 39 and 48, France 35 and 26, U.K. 31 and 31, Sweden 29 and 27, Canada 26 and 38"></div>
+<p class="note">2023 Commonwealth Fund survey, from Mirror, Mirror 2024<sup><a href="#s12">12</a></sup>. Left: waited less than a month for non-emergency surgery after being told they needed it. Right: had any cost-related problem getting medical care in the past year, or skipped dental care or a checkup because of cost.</p>
+</div>
+</div>
+</section>
+
+<div class="part" id="coverage"><div class="wrap"><h2>3 · Insurance and the ACA</h2><span>How Americans are covered, what the Affordable Care Act changed, and what it didn't</span></div></div>
+<section class="band lead" id="coverage-lead">
+<div class="wrap grid2">
+<div>
+<h2>The ACA era roughly halved the uninsured rate. It's rising again</h2>
+<p class="lede">The share of Americans under 65 without insurance fell from 18.2% in 2010 to 8.9% in 2023, from 48.3 million people to 24.3 million<sup><a href="#s13">13</a></sup>. Enhanced subsidies lapsed at the end of 2025, and with new Medicaid rules CBO projects over 14 million more uninsured by 2034<sup><a href="#s14">14</a></sup>.</p>
+<ul class="pts">
+<li>41 states, counting D.C., have expanded Medicaid under the ACA; 10 have not<sup><a href="#s15">15</a></sup>.</li>
+</ul>
+</div>
+<div>
+<h3>Uninsured, % of people under 65, 2008–2025</h3>
+<div class="cols" id="uninsLine" role="img" aria-label="Uninsured share of people under 65: 16.8% in 2008, peaking at 18.2% in 2010, 16.7% in 2013, falling to 10.3% in 2016, 12.0% in 2019, a low of 8.9% in 2023, and 9.9% in 2025"></div>
+<ul class="mixkey"><li><span class="sw g"></span> Before the ACA's coverage expansion</li><li><span class="sw c"></span> 2014 on</li></ul>
+<p class="note">National Health Interview Survey: 18.2% in 2010, 8.9% in 2023, 9.9% in 2025<sup><a href="#s13">13</a></sup>.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="who-covers">
+<div class="wrap grid2">
+<div>
+<h2>Half of Americans are covered through work, and the cost keeps climbing</h2>
+<ul class="pts">
+<li>A family plan at work cost $28,303 in 2026; the worker paid $7,471 of it<sup><a href="#s16">16</a></sup>.</li>
+<li>Since 2021, family premiums rose 28%, about in step with wages (27%)<sup><a href="#s16">16</a></sup>.</li>
+<li>The average deductible for single coverage was $1,955<sup><a href="#s16">16</a></sup>.</li>
+<li>About 1 in 10 people buy their own plan, many through the ACA marketplaces<sup><a href="#s4">4</a></sup>.</li>
+</ul>
+</div>
+<div>
+<h3>Where Americans got coverage in 2025, % of people</h3>
+<div class="bars" id="coverBars" role="img" aria-label="Coverage in 2025: employer 53.5%, Medicare 20.1%, Medicaid 17.1%, bought directly 10.5%, military and VA 4.0%, uninsured all year 7.9%"></div>
+<p class="note">Census Bureau, 2025<sup><a href="#s4">4</a></sup>. People can have more than one type during a year, so shares add to more than 100%. Military and VA: our sum of TRICARE (2.8%) and VA or CHAMPVA (1.2%).</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="aca-promises">
+<div class="wrap grid2">
+<div>
+<h2>The ACA's promises and its critics' warnings, against the record</h2>
+<div class="scroll"><table>
+<thead><tr><th>What was said</th><th>What happened</th></tr></thead>
+<tbody>
+<tr><td>It would cover millions of uninsured people</td><td class="yes">Uninsured under 65 fell by 24 million from 2010 to 2023<sup><a href="#s13">13</a></sup></td></tr>
+<tr><td>It would cut a typical family's premium by up to $2,500 a year</td><td class="no">Family premiums kept rising, to $28,303 in 2026<sup><a href="#s16">16</a></sup>; PolitiFact rated it Promise Broken<sup><a href="#s17">17</a></sup></td></tr>
+<tr><td>It would double premiums</td><td>In the individual market, average premiums rose 105% from 2013 to 2017 in 39 states; HHS said older, sicker enrollees likely drove much of it<sup><a href="#s18">18</a></sup>. Most people are covered through work instead<sup><a href="#s4">4</a></sup></td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3>2026: enhanced subsidies lapsed</h3>
+<div class="cards">
+<div class="card"><h3>Marketplace enrollment</h3><b class="big">−13%</b>
+<div class="bars mini" id="mktEnroll" role="img" aria-label="Marketplace enrollment: 22.1 million at its 2025 high, 19.2 million in February 2026"></div>
+<p class="note">People with active coverage, ASPE data via KFF<sup><a href="#s19">19</a></sup>.</p></div>
+<div class="card"><h3>What enrollees pay</h3><b class="big">+58%</b>
+<div class="bars mini" id="mktPrem" role="img" aria-label="Average monthly premium paid by enrollees: $113 in 2025, $178 in 2026"></div>
+<p class="note">Average monthly premium after subsidies; deductibles rose 37%<sup><a href="#s20">20</a></sup>.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="part" id="single-payer"><div class="wrap"><h2>4 · Single payer</h2><span>Could one public plan cover everyone, and what would it cost?</span></div></div>
+<section class="band lead" id="sp-lead">
+<div class="wrap grid2">
+<div>
+<h2>Single payer could cost the country less or more. Studies split</h2>
+<p class="lede">Estimates of total U.S. health spending under one public plan run from 13% lower to 21% higher than today's path. The answer turns mostly on how much the plan would pay doctors and hospitals<sup><a href="#s21">21</a></sup><sup><a href="#s22">22</a></sup>.</p>
+<ul class="pts">
+<li>The federal budget would carry far more either way: $32.6 trillion in new spending over 2022–2031 in a libertarian Mercatus study<sup><a href="#s22">22</a></sup>, $34 trillion over 10 years in Urban's cover-everyone version<sup><a href="#s23">23</a></sup>.</li>
+<li>CBO puts the added federal cost at $1.5 to $3.0 trillion in 2030 alone<sup><a href="#s21">21</a></sup>.</li>
+</ul>
+</div>
+<div>
+<h3>Change in total national health spending, by study</h3>
+<div class="diverge" id="spDiverge" role="img" aria-label="Change in total national health spending under single payer: Lancet study minus 13%, CBO lowest of five designs minus 11%, Urban Institute legal-residents version minus 6%, CBO highest of five designs plus 5%, Urban Institute version covering everyone plus 21%"></div>
+<p class="note">Vs. current law. Lancet, 2020<sup><a href="#s24">24</a></sup>. CBO: −$0.7 trillion to +$0.3 trillion in 2030 on a $6.6 trillion baseline, our calculation<sup><a href="#s21">21</a></sup><sup><a href="#s25">25</a></sup>. Urban, 2020: +$719.7 billion on $3,496.8 billion, our calculation<sup><a href="#s26">26</a></sup>; legal-residents version −6%<sup><a href="#s23">23</a></sup>.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="sp-sides">
+<div class="wrap">
+<h2>Universal coverage doesn't have to mean single payer</h2>
+<ul class="pts">
+<li>Peer countries reached universal or near-universal coverage by making insurance compulsory; Switzerland does it through required private insurance, while the U.K.'s system is publicly funded and run<sup><a href="#s27">27</a></sup>.</li>
+<li>Vermont dropped its single-payer plan in 2014 when it would have needed an 11.5% payroll tax and an income tax of up to 9.5%<sup><a href="#s28">28</a></sup>.</li>
+</ul>
+<div class="two">
+<div class="card"><h3>The case for single payer</h3><ul>
+<li>Everyone covered; the Lancet study projects 13% lower spending and 68,000 lives saved a year<sup><a href="#s24">24</a></sup></li>
+<li>One buyer could push down prices that run 2.78 times other countries' for drugs<sup><a href="#s9">9</a></sup></li>
+<li>Less paperwork: CBO assumed administrative costs of about 1.5% in two of its designs<sup><a href="#s25">25</a></sup></li>
+</ul></div>
+<div class="card"><h3>The case against</h3><ul>
+<li>Trillions in new federal taxes<sup><a href="#s22">22</a></sup></li>
+<li>Savings depend on paying providers less; if they won't take lower fees, spending could run $400 billion higher in 2031<sup><a href="#s22">22</a></sup></li>
+<li>Ends private plans for the half of Americans covered through work<sup><a href="#s4">4</a></sup></li>
+<li>Single-payer Canada has some of the longest surgery waits among peers<sup><a href="#s12">12</a></sup></li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<div class="part" id="medicare"><div class="wrap"><h2>5 · Medicare</h2><span>Its finances, the shift to private plans, and drug price negotiation</span></div></div>
+<section class="band lead" id="medicare-lead">
+<div class="wrap grid2">
+<div>
+<h2>Medicare isn't going broke. Its hospital fund runs short in 2033</h2>
+<p class="lede">When the hospital insurance trust fund runs out in 2033, incoming taxes would still pay 89% of scheduled hospital benefits, dipping to 85% by 2050<sup><a href="#s29">29</a></sup>. Closing the gap takes more revenue, lower costs or both.</p>
+<ul class="pts">
+<li>Medicare covered 69.3 million people at the end of 2025<sup><a href="#s29">29</a></sup>.</li>
+<li>Its cost is 4.1% of GDP in 2026, projected to reach 6.5% by 2050<sup><a href="#s29">29</a></sup>.</li>
+</ul>
+</div>
+<div>
+<h3>Share of scheduled hospital benefits Medicare could pay</h3>
+<div class="bars" id="hiCols" role="img" aria-label="Share of scheduled hospital insurance benefits payable: 100% in 2026, 89% in 2033 when the trust fund runs out, 85% in 2050, 93% in 2100"></div>
+<p class="note">2026 Medicare Trustees Report<sup><a href="#s29">29</a></sup>. Part A (hospital) only.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="advantage">
+<div class="wrap">
+<h2>Private Medicare Advantage plans now cover most enrollees, at a higher cost per person</h2>
+<div class="cards">
+<div class="card"><h3>Medicare Advantage share</h3><b class="big">55%</b>
+<div class="line spark" id="maLine" role="img" aria-label="Share of eligible people in Medicare Advantage: 37% in 2018, 54% in 2024, 55% in 2025"></div>
+<p class="note">Of eligible beneficiaries: 37% in 2018, 55% in 2025<sup><a href="#s30">30</a></sup>.</p></div>
+<div class="card"><h3>Cost vs. traditional Medicare</h3><b class="big">+14%</b>
+<div class="bars mini" id="maCost" role="img" aria-label="Medicare spends 114 on a Medicare Advantage enrollee for every 100 it would spend in traditional Medicare"></div>
+<p class="note">$76 billion more in 2026, mostly because enrollees are healthier than payments assume<sup><a href="#s30">30</a></sup>. Insurer-backed groups dispute MedPAC's method<sup><a href="#s31">31</a></sup>.</p></div>
+<div class="card"><h3>Negotiated drug prices</h3><b class="big">−22% to −44%</b>
+<div class="bars mini" id="negBars" role="img" aria-label="Net savings from negotiated prices: 22% for the first 10 drugs, from 2026; 44% for the next 15, from 2027"></div>
+<p class="note">Estimated net savings vs. prior prices, CMS estimates via KFF<sup><a href="#s32">32</a></sup>.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="scorecard">
+<div class="wrap">
+<h2>Scorecard: what's real and what's rhetoric</h2>
+<div class="scroll"><table class="score">
+<thead><tr><th>Claim</th><th>Verdict</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>“Americans pay more for health care than anyone else”</td><td><span class="verdict t">True</span></td><td>$14,885 per person in 2024, about $4,900 more than Switzerland, the next highest<sup><a href="#s5">5</a></sup></td></tr>
+<tr><td>“America has the best health care in the world”</td><td><span class="verdict mn">Mostly not true</span></td><td>Last of 10 rich countries overall and on outcomes, though 2nd on care process such as preventive care<sup><a href="#s12">12</a></sup></td></tr>
+<tr><td>“Universal health care means long waits”</td><td><span class="verdict dep">Depends</span></td><td>Surgery waits are shorter than in the U.S. in the Netherlands, Germany and Switzerland, longer in Canada, Sweden and the U.K.<sup><a href="#s12">12</a></sup></td></tr>
+<tr><td>“Obamacare covered millions of uninsured people”</td><td><span class="verdict t">True</span></td><td>Uninsured under 65 fell from 48.3 million in 2010 to 24.3 million in 2023<sup><a href="#s13">13</a></sup></td></tr>
+<tr><td>“Obamacare would cut a family's premium by $2,500”</td><td><span class="verdict nt">Not true</span></td><td>Family premiums kept rising, to $28,303 in 2026<sup><a href="#s16">16</a></sup>; PolitiFact rated it Promise Broken<sup><a href="#s17">17</a></sup></td></tr>
+<tr><td>“Obamacare doubled premiums”</td><td><span class="verdict dep">Depends</span></td><td>Individual-market premiums rose 105% in 2013–17, much of it from older, sicker enrollees<sup><a href="#s18">18</a></sup>; that market covers about 1 in 10 people<sup><a href="#s4">4</a></sup></td></tr>
+<tr><td>“Single payer would save money”</td><td><span class="verdict dep">Depends</span></td><td>Studies range from 13% less to 21% more total spending; it turns on what doctors and hospitals are paid<sup><a href="#s24">24</a></sup><sup><a href="#s21">21</a></sup><sup><a href="#s26">26</a></sup></td></tr>
+<tr><td>“Medicare is going bankrupt”</td><td><span class="verdict mn">Mostly not true</span></td><td>The hospital fund runs short in 2033, then can still pay 89% of benefits<sup><a href="#s29">29</a></sup></td></tr>
+<tr><td>“Medicare Advantage saves taxpayers money”</td><td><span class="verdict mn">Mostly not true</span></td><td>MedPAC finds it costs 14% more per enrollee, $76 billion in 2026; insurer-backed groups dispute the method<sup><a href="#s30">30</a></sup><sup><a href="#s31">31</a></sup></td></tr>
+<tr><td>“Letting Medicare negotiate drug prices lowers costs”</td><td><span class="verdict t">True</span></td><td>Net prices fell an estimated 22% for the first 10 drugs and 44% for the next 15<sup><a href="#s32">32</a></sup></td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band bottomline" id="bottom-line">
+<div class="wrap">
+<p class="eyebrow">Bottom line</p>
+<h2>The U.S. pays the most and gets middling results. Fixing it is mostly a choice about prices and who pays.</h2>
+<p class="lede">The spending gap is real, and it comes mostly from prices rather than extra care. The ACA cut the uninsured rate roughly in half but not premiums, and part of that coverage gain is now reversing. One public plan could cover everyone; whether it would save money depends on paying hospitals and doctors less, a political choice as much as an economic one. Medicare faces a funding shortfall, not a collapse.</p>
+<div class="bl-grid">
+<div><h3>What the data settles</h3><ul><li>The U.S. spends about 1.9 times the peer average per person<sup><a href="#s2">2</a></sup></li><li>Higher prices, not more care, drive the gap<sup><a href="#s7">7</a></sup></li><li>Uninsured under 65 fell from 18.2% to 8.9%, 2010 to 2023<sup><a href="#s13">13</a></sup></li><li>After 2033, Medicare's hospital fund can still pay 89% of benefits<sup><a href="#s29">29</a></sup></li></ul></div>
+<div><h3>Still contested</h3><ul><li>Whether single payer would raise or cut total spending<sup><a href="#s24">24</a></sup><sup><a href="#s26">26</a></sup><sup><a href="#s21">21</a></sup></li><li>How much more Medicare Advantage costs<sup><a href="#s30">30</a></sup><sup><a href="#s31">31</a></sup></li><li>How much of the life-expectancy gap better health care could close<sup><a href="#s11">11</a></sup></li></ul></div>
+<div><h3>Where it comes down to values</h3><ul><li>Paying through taxes vs. paying through premiums</li><li>Lower prices vs. income for hospitals, doctors and drug makers</li><li>Coverage for everyone vs. choice of plan</li><li>Shorter waits vs. lower costs at the point of care</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="sources">
+<div class="wrap">
+<h2>Sources</h2>
+<p class="note">Compiled December 2026. Government sources (CMS, Census, CDC, CBO, MedPAC and the Medicare Trustees) and nonpartisan research (KFF, RAND, the Urban Institute) form the core. The Commonwealth Fund backs broader coverage; the Mercatus Center is libertarian; insurer-backed groups dispute MedPAC's Medicare Advantage figures. Country tables come from Wikipedia's compilations of OECD and World Bank data.</p>
+<ul class="src">
+<li id="s1"><a href="https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/nhe-fact-sheet">National health spending, 2024: totals, payers and services (CMS, NHE fact sheet)</a> <span class="lean">government</span></li>
+<li id="s2"><a href="https://www.healthsystemtracker.org/chart-collection/health-spending-u-s-compare-countries/">U.S. vs. peer-country health spending per person, 2024 (Peterson-KFF Health System Tracker, Mar 2026)</a> <span class="lean">nonpartisan</span></li>
+<li id="s3"><a href="https://www.healthsystemtracker.org/chart-collection/u-s-life-expectancy-compare-countries/">U.S. vs. peer-country life expectancy, 2024 (Peterson-KFF Health System Tracker, Mar 2026)</a> <span class="lean">nonpartisan</span></li>
+<li id="s4"><a href="https://www.census.gov/library/publications/2026/demo/p60-291.html">Health Insurance Coverage in the United States: 2025 (Census Bureau, Sep 2026)</a> <span class="lean">government</span></li>
+<li id="s5"><a href="https://en.wikipedia.org/wiki/List_of_countries_by_total_health_expenditure_per_capita">Health spending per person by country, 2024, from OECD Health at a Glance 2025 (Wikipedia table)</a> <span class="lean">reference, OECD data</span></li>
+<li id="s6"><a href="https://en.wikipedia.org/wiki/List_of_countries_by_life_expectancy">Life expectancy at birth by country, 2024 estimates (Wikipedia table of World Bank data)</a> <span class="lean">reference, World Bank data</span></li>
+<li id="s7"><a href="https://www.kff.org/health-costs/how-do-healthcare-prices-and-use-in-the-u-s-compare-to-other-countries/">How U.S. health care prices and use compare to peer nations (KFF, Sep 2025)</a> <span class="lean">nonpartisan</span></li>
+<li id="s8"><a href="https://www.kff.org/health-costs/issue-brief/what-drives-health-spending-in-the-u-s-compared-to-other-countries/">What drives U.S. health spending compared to other countries (KFF, Aug 2024)</a> <span class="lean">nonpartisan</span></li>
+<li id="s9"><a href="https://rand.org/news/press/2024/02/01.html">U.S. drug prices 2.78 times those in 33 other countries, 2022 data (RAND, Feb 2024)</a> <span class="lean">nonpartisan</span></li>
+<li id="s10"><a href="https://www.rand.org/news/press/2024/05/13.html">Private plans paid hospitals 254% of Medicare prices in 2022 (RAND, May 2024)</a> <span class="lean">nonpartisan</span></li>
+<li id="s11"><a href="https://www.kff.org/health-costs/issue-brief/what-drives-differences-in-life-expectancy-between-the-u-s-and-comparable-countries/">What drives the life expectancy gap between the U.S. and peers (KFF, Feb 2025)</a> <span class="lean">nonpartisan</span></li>
+<li id="s12"><a href="https://www.commonwealthfund.org/publications/fund-reports/2024/sep/mirror-mirror-2024">Mirror, Mirror 2024: health system performance in 10 countries (Commonwealth Fund, Sep 2024)</a> <span class="lean">nonpartisan, pro-coverage foundation</span></li>
+<li id="s13"><a href="https://www.cdc.gov/nchs/media/pdfs/2026/11/Trend-HealthInsurance1968-2025.pdf">Health insurance coverage trends, 1968–2025, National Health Interview Survey (CDC, Nov 2026)</a> <span class="lean">government</span></li>
+<li id="s14"><a href="https://www.kff.org/health-costs/report/key-facts-about-the-uninsured-population/">Key facts about the uninsured, with CBO's 2034 projection (KFF, Jun 2026)</a> <span class="lean">nonpartisan</span></li>
+<li id="s15"><a href="https://www.kff.org/status-of-state-medicaid-expansion-decisions/">Status of state Medicaid expansion decisions (KFF, Nov 2026)</a> <span class="lean">nonpartisan</span></li>
+<li id="s16"><a href="https://www.kff.org/other-health/workers-now-pay-7471-on-average-annually-for-family-health-coverage-up-9-or-621-from-2025-benchmark-employer-health-benefits-survey-finds/">2026 Employer Health Benefits Survey (KFF, Oct 2026)</a> <span class="lean">nonpartisan</span></li>
+<li id="s17"><a href="https://www.politifact.com/truth-o-meter/promises/promise/521/cut-cost-typical-familys-health-insurance-premium-/">Obama's promise to cut a typical family's premium by up to $2,500: Promise Broken (PolitiFact)</a> <span class="lean">independent</span></li>
+<li id="s18"><a href="https://aspe.hhs.gov/sites/default/files/migrated_legacy_files//174771/IndividualMarketPremiumChanges.pdf">Individual market premium changes, 2013–2017 (HHS ASPE, May 2017)</a> <span class="lean">government</span></li>
+<li id="s19"><a href="https://www.kff.org/quick-insights/aca-marketplace-enrollment-is-down-by-3-million-after-big-jump-in-premium-payments/">Marketplace enrollment down 3 million after subsidies lapsed, ASPE data (KFF, Jun 2026)</a> <span class="lean">nonpartisan</span></li>
+<li id="s20"><a href="https://www.kff.org/affordable-care-act/what-we-know-so-far-about-2026-aca-marketplace-enrollment-premiums-and-deductibles/">2026 marketplace premiums and deductibles (KFF, May 2026)</a> <span class="lean">nonpartisan</span></li>
+<li id="s21"><a href="https://cbo.gov/publication/56898">How CBO analyzes proposals for a single-payer system: five options (CBO, Dec 2020)</a> <span class="lean">government</span></li>
+<li id="s22"><a href="https://www.cbsnews.com/baltimore/news/medicare-for-all-projected-cost-32-6-trillion">Medicare for All: $32.6 trillion in new federal spending, 2022–2031, Mercatus study (CBS News, Jul 2018)</a> <span class="lean">news, libertarian study</span></li>
+<li id="s23"><a href="https://www.commonwealthfund.org/sites/default/files/2019-10/Urban_CMWF_Blumberg_Reforms_PR_final.pdf">Single-payer options: national and federal spending (Urban Institute for the Commonwealth Fund, Oct 2019)</a> <span class="lean">nonpartisan</span></li>
+<li id="s24"><a href="https://pubmed.ncbi.nlm.nih.gov/32061298/">Single payer would cut national health spending 13% (Galvani et al., The Lancet, Feb 2020)</a> <span class="lean">peer-reviewed</span></li>
+<li id="s25"><a href="https://www.mercatus.org/research/policy-briefs/understanding-cbos-medicare-all-cost-estimates">Understanding CBO's Medicare for All cost estimates, incl. CBO's $6.6 trillion 2030 baseline (Mercatus Center)</a> <span class="lean">libertarian</span></li>
+<li id="s26"><a href="https://datacenter.commonwealthfund.org/sites/default/files/2019-10/eight%20reform%20options%20full%20report_final%20101519_embargoed.pdf">From incremental to comprehensive health reform: eight options, full report (Urban Institute for the Commonwealth Fund, Oct 2019)</a> <span class="lean">nonpartisan</span></li>
+<li id="s27"><a href="https://www.kff.org/health-policy-101-international-comparison-of-health-systems/">International comparison of health systems (KFF Health Policy 101, Nov 2026)</a> <span class="lean">nonpartisan</span></li>
+<li id="s28"><a href="https://www.csmonitor.com/USA/Politics/Politics-Voices/2014/1224/Why-Vermont-abandoned-its-single-payer-health-care-plan">Why Vermont abandoned its single-payer plan (Christian Science Monitor, Dec 2014)</a> <span class="lean">news</span></li>
+<li id="s29"><a href="https://www.ssa.gov/OACT/TRSUM/index.html">Status of the Social Security and Medicare programs: 2026 Trustees Reports summary (Social Security and Medicare Trustees)</a> <span class="lean">government</span></li>
+<li id="s30"><a href="https://www.medpac.gov/wp-content/uploads/2026/03/Mar26_ExecutiveSummary_MedPAC_Report_To_Congress_SEC.pdf">Report to Congress: Medicare Advantage status, payments vs. traditional Medicare (MedPAC, Mar 2026)</a> <span class="lean">government</span></li>
+<li id="s31"><a href="https://www.statnews.com/2026/03/12/medicare-advantage-overpayments-76-billion-dollars-medpac-says/">MedPAC: Medicare Advantage paid $76 billion more; insurer-backed groups dispute (STAT, Mar 2026)</a> <span class="lean">news</span></li>
+<li id="s32"><a href="https://www.kff.org/medicare/key-facts-about-medicare-drug-price-negotiation/">Key facts about Medicare drug price negotiation (KFF, Mar 2026)</a> <span class="lean">nonpartisan</span></li>
+</ul>
+</div>
+</section>
+
+<footer class="site-foot"><div class="wrap">
+<span><svg class="mark2" width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 18h84a10 10 0 0 1 10 10v50a10 10 0 0 1-10 10H50l-20 18V88H18A10 10 0 0 1 8 78V28a10 10 0 0 1 10-10z"></path><rect class="lo" x="30" y="58" width="14" height="18"></rect><rect class="lo" x="53" y="46" width="14" height="30"></rect><rect class="hi" x="76" y="32" width="14" height="44"></rect></svg>Real vs. Rhetoric · Every figure linked to its source · Corrections welcome</span>
+<nav aria-label="Footer"><a href="../../method/">Method</a><a href="../../about/">About</a><a href="https://github.com/dbrown0330z/realvsrhetoric/issues/new">Report an error</a></nav>
+</div></footer>
+<script src="../../assets/charts.js?v=20261208a"></script>
+<script>
+{
+const C=v=>`var(--${v})`, K=v=>"$"+v+"K", x=v=>v.toFixed(2).replace(/0$/,"")+"×";
+GA.scatter("heroChart",[
+  {label:"United States",x:14.885,y:78.89,tone:"c",pos:"t"},
+  {label:"Switzerland",x:9.963,y:84.41,tone:"a",pos:"r"},
+  {label:"Norway",x:9.393,y:83.16,tone:"a",pos:"r"},
+  {label:"Germany",x:9.365,y:80.79,tone:"a",pos:"r"},
+  {label:"Netherlands",x:8.436,y:81.97,tone:"a",pos:"r"},
+  {label:"France",x:7.367,y:82.98,tone:"a",pos:"l"},
+  {label:"Canada",x:7.301,y:82.11,tone:"a",pos:"l"},
+  {label:"U.K.",x:6.747,y:81.39,tone:"a",pos:"l"},
+  {label:"Japan",x:5.790,y:84.04,tone:"a",pos:"r"},
+  {label:"Italy",x:5.164,y:83.95,tone:"a",pos:"b"}],
+  {xmin:4,xmax:16,ymin:78,ymax:85,xticks:[4,8,12,16],yticks:[78,80,82,84],xfmt:K,yfmt:v=>v,
+   ytitle:"Life expectancy, years",xtitle:"Health spending per person →",
+   lines:[{x:7.86,label:"Peer avg $7,860"},{y:82.7,label:"Peer avg 82.7"}]});
+GA.bars("priceBars",[
+  {label:"Brand-name drugs",value:4.22,tone:"c"},
+  {label:"All prescription drugs",value:2.78,tone:"c"},
+  {label:"Hospital care (private plans vs. Medicare)",value:2.54,tone:"c"},
+  {label:"Generic drugs",value:0.67,tone:"a"}],{max:4.5,fmt:x,lines:[{value:1,label:"Same price"}]});
+GA.stack("payerBar","payerKey",[
+  {label:"Private insurance",value:31,color:C("teal"),unit:"%"},
+  {label:"Medicare",value:21,color:C("teal2"),unit:"%"},
+  {label:"Medicaid",value:18,color:C("gold"),unit:"%"},
+  {label:"Out of pocket",value:11,color:C("amber"),unit:"%"},
+  {label:"Everything else",value:19,color:C("grey"),unit:"%"}],{inline:true});
+const mm={AUS:[1,9,5,2,1,1],NETH:[2,1,3,6,3,7],UK:[3,2,8,1,5,8],NZ:[4,5,1,3,8,3],FRA:[5,6,7,4,6,5],SWE:[6,4,10,7,"–",6],CAN:[7,7,4,5,7,4],SWIZ:[8,8,6,10,4,2],GER:[9,3,9,8,2,9],US:[10,10,2,9,9,10]};
+const nm={AUS:"Australia",NETH:"Netherlands",UK:"U.K.",NZ:"New Zealand",FRA:"France",SWE:"Sweden",CAN:"Canada",SWIZ:"Switzerland",GER:"Germany",US:"United States"};
+GA.grid("rankGrid",Object.keys(mm).map(k=>({label:nm[k],cells:mm[k]})),
+  {cols:["Overall","Access","Care process","Efficiency","Equity","Outcomes"],show:true,tone:v=>typeof v!=="number"?"":v<=3?"a":v>=8?"c":""});
+GA.pair("waitPair",[["Netherlands",58,18],["Germany",50,17],["Switzerland",46,38],["Australia",45,48],["United States",40,50],["New Zealand",39,48],["France",35,26],["U.K.",31,31],["Sweden",29,27],["Canada",26,38]]
+  .map(([c,l,r])=>({label:c,l,r,hi:c==="United States"})),{left:"Surgery within a month",right:"Cost problem",lmax:60,rmax:60,lfmt:v=>v+"%",rfmt:v=>v+"%"});
+const un=[[2008,16.8],[2009,17.5],[2010,18.2],[2011,17.2],[2012,16.9],[2013,16.7],[2014,13.3],[2015,10.6],[2016,10.3],[2017,10.7],[2018,11.0],[2019,12.0],[2020,11.5],[2021,10.3],[2022,10.2],[2023,8.9],[2024,9.9],[2025,9.9]];
+const ut={2010:"18.2%",2014:"ACA",2023:"8.9%"};
+GA.columns("uninsLine",un.map(([y,v])=>({label:y,value:v,tone:y<2014?"":"c",tag:ut[y]})),{max:20,fmt:v=>v+"%",ticks:[5,10,15]});
+GA.bars("coverBars",[
+  {label:"Employer",value:53.5,tone:"a"},
+  {label:"Medicare",value:20.1,tone:"a"},
+  {label:"Medicaid",value:17.1,tone:"a"},
+  {label:"Bought directly",value:10.5,tone:"a"},
+  {label:"Military and VA",value:4.0,tone:"a"},
+  {label:"Uninsured all year",value:7.9,tone:"c"}],{max:60,fmt:v=>v.toFixed(1)+"%"});
+GA.bars("mktEnroll",[{label:"2025 high",value:22.1,tone:"a",text:"22.1M"},{label:"February 2026",value:19.2,tone:"c",text:"19.2M"}],{max:24});
+GA.bars("mktPrem",[{label:"Premium, 2025",value:113,tone:"a",text:"$113/mo"},{label:"Premium, 2026",value:178,tone:"c",text:"$178/mo"}],{max:200});
+GA.diverge("spDiverge",[
+  {label:"Lancet study (2020)",value:-13,text:"−13%"},
+  {label:"CBO, lowest of 5 designs",value:-11,text:"−11%"},
+  {label:"Urban, legal residents only",value:-6,text:"−6%"},
+  {label:"CBO, highest of 5 designs",value:5,text:"+5%"},
+  {label:"Urban, everyone covered",value:21,text:"+21%"}],{max:22,left:"spends less",right:"spends more"});
+GA.bars("hiCols",[
+  {label:"2026",value:100,tone:"a",text:"100%"},
+  {label:"2033: trust fund runs out",value:89,tone:"c",text:"89%"},
+  {label:"2050",value:85,tone:"c",text:"85%"},
+  {label:"2100",value:93,tone:"c",text:"93%"}],{max:100,lines:[{value:100,label:"Full benefits"}]});
+GA.line("maLine",[{label:"MA share",tone:"a",pts:[[2018,37],[2024,54],[2025,55]],show:[2],labels:["55%"]}],{xmin:2018,xmax:2025,ymin:0,ymax:60,xticks:[2018,2025]});
+GA.bars("maCost",[{label:"Medicare Advantage",value:114,tone:"c",text:"114"}],{max:120,lines:[{value:100,label:"Traditional = 100"}]});
+GA.bars("negBars",[{label:"First 10 drugs, 2026",value:22,tone:"a",text:"−22%"},{label:"Next 15 drugs, 2027",value:44,tone:"a",text:"−44%"}],{max:50});
+}
+</script>
+</body>
+</html>
