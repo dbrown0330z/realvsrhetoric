@@ -31,6 +31,7 @@
   --on-teal:light-dark(#ffffff,#121416);
   --on-amber:#15171a;
   --hero-bg:light-dark(#e7ebe6,#162122); /* topic hero: a faint teal wash over --bg */
+  --hero-glow:light-dark(#cfe9e4,#1d3d3b); /* topic hero: brighter teal glow behind the eyebrow */
   --foot-bg:light-dark(#15171a,#0b0c0e);
   --foot-ink:light-dark(#f5f3ee,#eceae4);
   --font:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -70,11 +71,24 @@ ul.pts li::marker{color:var(--teal)}
 .site{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:6px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--rule)}
 .site .brand{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink);text-decoration:none;flex:none}
 .site .brand sup{color:var(--teal);font-size:11px}
-.site .nav{display:flex;gap:22px;overflow-x:auto;font-size:15px;white-space:nowrap;flex:1;justify-content:flex-end}
+.site .nav{display:flex;align-items:center;gap:22px;font-size:15px;white-space:nowrap;flex:1;justify-content:flex-end}
 .site .nav a{color:var(--ink);text-decoration:none;font-weight:600;flex:none;padding:10px 0;border-bottom:3px solid transparent}
 .site .nav a:hover{color:var(--teal)}
-.site .nav a[aria-current]{border-bottom-color:var(--teal)}
-@media(max-width:700px){.site .nav{order:3;flex-basis:100%;justify-content:flex-start;gap:18px}.site .brand{flex:1}}
+.site .nav>a[aria-current],.navdrop>summary.cur{border-bottom-color:var(--teal)}
+/* Topics dropdown in the site nav: every topic A–Z, a divider, then View all */
+.navdrop{position:relative;flex:none}
+.navdrop>summary{list-style:none;cursor:pointer;color:var(--ink);font-weight:600;padding:10px 0;border-bottom:3px solid transparent;display:flex;align-items:center;gap:6px}
+.navdrop>summary::-webkit-details-marker{display:none}
+.navdrop>summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.navdrop[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+.navdrop>summary:hover{color:var(--teal)}
+.nd-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:20;min-width:210px;padding:6px;background:var(--paper);border:1px solid var(--rule);border-radius:8px;box-shadow:0 8px 24px rgb(0 0 0/.14);display:flex;flex-direction:column}
+.site .nav .nd-menu a{padding:8px 12px;border:0;border-radius:5px;font-weight:500}
+.site .nav .nd-menu a:hover{background:var(--hero-bg);color:var(--ink)}
+.site .nav .nd-menu a[aria-current]{color:var(--teal);font-weight:700}
+.nd-menu hr{border:0;border-top:1px solid var(--rule);margin:6px 4px}
+.site .nav .nd-menu a:last-child{font-weight:700;color:var(--teal)}
+@media(max-width:700px){.site .nav{order:3;flex-basis:100%;justify-content:flex-start;gap:16px}.nd-menu{right:auto;left:-12px}.site .brand{flex:1}}
 /* Logo: R with a footnote mark (primary), speech-bubble chart (secondary, small uses only) */
 .logo{flex:none;display:block}
 .logo .tile{fill:var(--ink)}
@@ -289,7 +303,7 @@ ol.example{padding-left:44px}
 
 /* Topic page hero: topic name as the title, finding as the subhead */
 .topic-title{font-size:clamp(44px,8vw,88px);letter-spacing:-.035em;line-height:.98;margin:0 0 18px;padding-bottom:16px;border-bottom:2px solid var(--ink)}
-.topic-hero{background:var(--hero-bg)}
+.topic-hero{background:radial-gradient(circle 720px at max(calc(5vw + 110px),calc(50% - 510px)) 0,var(--hero-glow),transparent),var(--hero-bg)}
 .topic-hero .eyebrow{margin-bottom:6px}
 .finding{font-size:clamp(24px,3vw,34px);line-height:1.12;margin:0 0 .4em}
 
