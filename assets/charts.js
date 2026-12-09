@@ -41,6 +41,14 @@
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>document.querySelectorAll(".theme-toggle").forEach(paint));
   }
 
+  /* ---- Topics dropdown in the site nav: one open at a time, closes on outside click or Escape ---- */
+  function navDrop(){
+    const ds=[...document.querySelectorAll(".navdrop")];
+    if(!ds.length)return;
+    document.addEventListener("click",e=>ds.forEach(d=>{if(d.open&&!d.contains(e.target))d.open=false}));
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")ds.forEach(d=>{if(d.open){d.open=false;d.querySelector("summary").focus()}})});
+  }
+
   /* ---- Share menu: fills each .share-slot (topic page heroes). Copy link, email (opens the reader's own mail app), and the device share sheet where supported ---- */
   function share(){
     const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
@@ -410,6 +418,6 @@
   }
 
   window.GA={scatter,pair,bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,shares,carousel,themeToggle,share,filters,subnav,map,treemap,zoom,donut,area,ripple,sortable,esc};
-  const init=()=>{share();themeToggle();filters();sortable();subnav()};
+  const init=()=>{share();themeToggle();navDrop();filters();sortable();subnav()};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
