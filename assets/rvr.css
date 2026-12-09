@@ -785,3 +785,19 @@ h3.sub{margin:18px 0 0;font-size:13px;letter-spacing:.08em;text-transform:upperc
 .ar-key .sw{flex:none;width:12px;height:12px;border-radius:2px;align-self:flex-start;margin-top:3px}
 .ar-key .sw.ol{border:2px dashed var(--mute)}
 .ar-key b{white-space:nowrap;flex:none}
+
+/* Routes: side-by-side cards comparing systems (div.routes > div.route[.r2|.r3] > h3, p.sub, ol.flow > li > em + text, then a .dots.mini and p.note) */
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px;margin:16px 0}
+.route{background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--teal);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column}
+.alt .route{background:var(--bg)}
+.route.r2{border-top-color:var(--gold)}
+.route.r3{border-top-color:var(--violet)}
+.route h3{margin:0}
+.route .sub{font-size:14px;color:var(--mute);margin:0 0 12px}
+.flow{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:16px}
+.flow li{position:relative;background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:6px 10px;font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.alt .flow li{background:var(--paper)}
+.flow li em{display:block;font-style:normal;font-weight:500;font-size:12px;color:var(--mute)}
+.flow li+li::before{content:"↓";position:absolute;top:-17px;left:14px;font-size:13px;line-height:16px;color:var(--mute)}
+.route .dots{margin-top:auto}
+.route p.note{margin-top:10px}
