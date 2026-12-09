@@ -25,7 +25,7 @@ Group the sections into 3–5 parts (for example: who/what, money, safety, choic
 - Open the page with one strong hero picture and open every part with a `.lead` band (finding + strongest chart).
 - Draw charts with `GA.columns`, `GA.dots`, `GA.diverge`, `GA.grid`, `GA.splits`, `GA.bars`, `GA.waffle` and `GA.stack`, picking the form that shows the story. Draw baselines and averages as dashed reference `lines`, never as bars. Use only CSS tokens for colour. Add any new reusable component to `assets/rvr.css` or `assets/charts.js`, not to the page.
 - Add the topic to the site pages: a card at the top of the `.topics` grid and updated stats and latest-topic claims panel in `index.html`, a `<tbody>` row group in the `topics/index.html` table (copy an existing one), and its scorecard rows (with verdict chips and footnotes) in `claims/index.html`.
-- Footnote every figure (KPIs, text, chart notes, tables, scorecard) with `<sup><a href="#sN">N</a></sup>`, numbered by first appearance, and end each source with a `<span class="lean">` tag (CLAUDE.md rule 6). The MLB page is the reference.
+- Footnote every figure (KPIs, text, chart notes, tables, scorecard) with `<sup><a href="#sN">N</a></sup>`, numbered by first appearance and listed in a numbered `<ol class="src">` so each number matches its superscript, and end each source with a `<span class="lean">` tag (CLAUDE.md rule 6). The MLB page is the reference.
 
 ## House style (details in CLAUDE.md)
 - Verdicts: one five-step scale, `verdict t|mt|dep|mn|nt` = True / Mostly true / Depends / Mostly not true / Not true. No other labels; nuance goes in the Why cell. Depends only for real splits.

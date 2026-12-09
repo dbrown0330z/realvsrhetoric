@@ -160,8 +160,10 @@ td{border-bottom:1px solid var(--rule);padding:7px 10px 7px 0;vertical-align:top
 .v-t{color:var(--teal)}
 .v-f{color:var(--amber-ink)}
 .v-m{color:var(--mute)}
-.src{columns:2 22em;column-gap:32px;font-size:14px;padding-left:18px}
-.src li{break-inside:avoid;margin-bottom:6px}
+.src{columns:2 22em;column-gap:32px;font-size:14px;padding-left:2.6em;list-style:decimal}
+.src li{break-inside:avoid;margin-bottom:6px;padding:2px 6px;border-radius:6px;scroll-margin-top:72px}
+.src li::marker{font-weight:700;color:var(--teal-ink);font-variant-numeric:tabular-nums}
+.src li:target{background:var(--teal-tint);outline:2px solid var(--teal);outline-offset:0}
 
 /* ---------- Homepage ---------- */
 .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17em),1fr));gap:16px;margin-top:16px}
