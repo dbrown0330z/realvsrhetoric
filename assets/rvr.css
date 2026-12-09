@@ -30,6 +30,7 @@
   --violet:light-dark(#7a6cc4,#9a8ee0);
   --on-teal:light-dark(#ffffff,#121416);
   --on-amber:#15171a;
+  --hero-bg:light-dark(#e7ebe6,#162122); /* topic hero: a faint teal wash over --bg */
   --foot-bg:light-dark(#15171a,#0b0c0e);
   --foot-ink:light-dark(#f5f3ee,#eceae4);
   --font:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -288,6 +289,7 @@ ol.example{padding-left:44px}
 
 /* Topic page hero: topic name as the title, finding as the subhead */
 .topic-title{font-size:clamp(44px,8vw,88px);letter-spacing:-.035em;line-height:.98;margin:0 0 18px;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+.topic-hero{background:var(--hero-bg)}
 .topic-hero .eyebrow{margin-bottom:6px}
 .finding{font-size:clamp(24px,3vw,34px);line-height:1.12;margin:0 0 .4em}
 
