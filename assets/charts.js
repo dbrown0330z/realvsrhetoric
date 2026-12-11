@@ -252,7 +252,8 @@
     el(target).innerHTML=head+rows.map(r=>{
       if(r.group)return `<div class="dv-group">${esc(r.group)}</div>`;
       const w=Math.abs(r.value)/max*50, side=r.value>=0?`left:50%`:`right:50%`;
-      const lab=r.tip?`<span class="has-tip" tabindex="0">${esc(r.label)}&nbsp;<i class="tip-i" aria-hidden="true">i</i><em class="tip" role="tooltip">${esc(r.tip)}</em></span>`:`<span>${esc(r.label)}</span>`;
+      const lw=String(r.label).split(" "), last=lw.pop();
+      const lab=r.tip?`<span class="has-tip" tabindex="0">${esc(lw.join(" "))} <span class="nw">${esc(last)} <i class="tip-i" aria-hidden="true">i</i></span><em class="tip" role="tooltip">${esc(r.tip)}</em></span>`:`<span>${esc(r.label)}</span>`;
       return `<div class="dv">${lab}<div class="t"><i class="${r.value>=0?(opts.pos||"c")+" pos":(opts.neg||"a")+" neg"}" style="${side};width:${Math.max(w,.4)}%"></i></div><b>${esc(r.text??fmt(r.value))}</b></div>`;
     }).join("");
   }
