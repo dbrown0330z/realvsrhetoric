@@ -243,15 +243,17 @@
   }
 
   /* ---- Two-way bars around zero. Positive values grow right (tone c), negative grow left (tone a).
-     rows: {label, value, text}  opts: {max, fmt, left, right, pos, neg} (left/right: captions for each direction;
+     rows: {label, value, text, tip (short explainer shown on hover/tap of the label)} or {group:"Heading"} for a divider row  opts: {max, fmt, left, right, pos, neg} (left/right: captions for each direction;
      pos/neg: tone for each side, default pos "c" amber, neg "a" teal; set pos:"a", neg:"c" when the right side is the favourable one) ---- */
   function diverge(target,rows,opts={}){
     const max=opts.max??Math.max(...rows.map(r=>Math.abs(r.value)));
     const fmt=opts.fmt??(v=>(v>0?"+":v<0?"−":"")+Math.abs(v));
     const head=(opts.left||opts.right)?`<div class="dv dv-head"><span></span><div class="t"><em>← ${esc(opts.left||"")}</em><em>${esc(opts.right||"")} →</em></div><b></b></div>`:"";
     el(target).innerHTML=head+rows.map(r=>{
+      if(r.group)return `<div class="dv-group">${esc(r.group)}</div>`;
       const w=Math.abs(r.value)/max*50, side=r.value>=0?`left:50%`:`right:50%`;
-      return `<div class="dv"><span>${esc(r.label)}</span><div class="t"><i class="${r.value>=0?(opts.pos||"c")+" pos":(opts.neg||"a")+" neg"}" style="${side};width:${Math.max(w,.4)}%"></i></div><b>${esc(r.text??fmt(r.value))}</b></div>`;
+      const lab=r.tip?`<span class="has-tip" tabindex="0">${esc(r.label)}&nbsp;<i class="tip-i" aria-hidden="true">i</i><em class="tip" role="tooltip">${esc(r.tip)}</em></span>`:`<span>${esc(r.label)}</span>`;
+      return `<div class="dv">${lab}<div class="t"><i class="${r.value>=0?(opts.pos||"c")+" pos":(opts.neg||"a")+" neg"}" style="${side};width:${Math.max(w,.4)}%"></i></div><b>${esc(r.text??fmt(r.value))}</b></div>`;
     }).join("");
   }
 

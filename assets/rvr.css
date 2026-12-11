@@ -374,6 +374,13 @@ html:has(.subnav){scroll-padding-top:64px}
 .dv b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .dv-head .t{display:flex;justify-content:space-between;background:none;height:auto;font-size:12px;color:var(--mute)}
 .dv-head em{font-style:normal}
+.dv-group{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);border-bottom:2px solid var(--ink);padding:8px 0 3px}
+.dv-group:not(:first-child){margin-top:8px}
+/* Tooltip on a chart label (GA.diverge rows with tip): hover, or tap/focus on phones */
+.has-tip{position:relative;cursor:help;outline-offset:2px}
+.tip-i{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1.5px solid var(--mute);font-size:10px;font-style:normal;font-weight:700;line-height:1;color:var(--mute);vertical-align:1px;margin-left:2px}
+.has-tip .tip{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:5;width:min(22em,80vw);background:var(--ink);color:var(--bg);font-style:normal;font-size:13px;font-weight:500;line-height:1.4;padding:8px 10px;border-radius:6px}
+.has-tip:hover .tip,.has-tip:focus .tip{display:block}
 @media(max-width:520px){.dv{grid-template-columns:minmax(0,1fr) 3.4em}.dv .t{grid-column:1/-1;grid-row:2}.dv-head span,.dv-head b{display:none}}
 
 /* GA.grid: items × categories heat grid */

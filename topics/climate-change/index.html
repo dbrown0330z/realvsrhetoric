@@ -8,7 +8,7 @@
 <!-- Apply saved theme before paint (prevents a flash of the wrong mode) -->
 <script>try{const t=localStorage.getItem("ga-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/rvr.css?v=20261211a">
+<link rel="stylesheet" href="../../assets/rvr.css?v=20261211b">
 </head>
 <body>
 
@@ -75,17 +75,12 @@
 <div class="card"><h3>3. How bad will it get?</h3><b class="big no">A range</b><p>It turns on future emissions, which people choose, and on how sensitive the climate is, which is still uncertain. Part 3 shows the range.</p></div>
 </div>
 <h3>What caused the warming from the late 1800s to the 2010s, °C</h3>
-<div class="diverge" id="causeChart" role="img" aria-label="IPCC best estimates of what caused warming: greenhouse gases plus 1.5°C; air pollution and other human factors minus 0.4°C; sun and volcanoes 0.0; natural ups and downs 0.0. Rows 1 and 2 add up to all human causes, plus 1.07°C, against plus 1.06°C measured by thermometers."></div>
-<ul class="pts">
-<li><b>Greenhouse gases</b> trap heat. On their own they would have warmed the planet about 1.5°C (2.7°F)<sup><a href="#s3">3</a></sup>.</li>
-<li><b>Air pollution and other human factors</b>: mostly tiny particles from burning coal and oil that reflect sunlight. They cooled the planet about 0.4°C, hiding part of the warming<sup><a href="#s3">3</a></sup>.</li>
-<li><b>All human causes</b> is rows 1 and 2 added together: about 1.07°C (1.9°F)<sup><a href="#s3">3</a></sup>.</li>
-<li><b>Measured</b> is what thermometers actually recorded, 1.06°C. Natural causes add up to about zero, so people account for essentially all of it<sup><a href="#s3">3</a></sup>.</li>
-</ul>
+<div class="diverge" id="causeChart" role="img" aria-label="IPCC best estimates of what caused warming. Humans, about plus 1.1°C overall: greenhouse gases plus 1.5°C; air pollution and other factors minus 0.4°C. Nature, about zero: sun and volcanoes 0.0; natural ups and downs 0.0."></div>
+<p class="note">Hover over or tap a label for what it means. IPCC best estimates; likely ranges, in order: 1.0 to 2.0°C, −0.8 to 0.0, −0.1 to +0.1, −0.2 to +0.2. Thermometers measured 1.06°C over the same period, matching the human total<sup><a href="#s3">3</a></sup>.</p>
 <h3>Where the greenhouse gas warming comes from, % of extra heat trapped since 1750</h3>
 <div class="stackbar" id="gasBar" role="img" aria-label="Share of extra heat trapped by greenhouse gases since 1750: carbon dioxide 66%, methane 16%, nitrous oxide 6%, CFCs and other refrigerant gases 12%"></div>
 <ul class="klist" id="gasKey"></ul>
-<p class="note">NOAA, 2025<sup><a href="#s7">7</a></sup>. Methane's recent rise comes mostly from wetlands and farming rather than fossil fuels<sup><a href="#s7">7</a></sup>. IPCC likely ranges for the chart above: greenhouse gases 1.0 to 2.0°C; air pollution and other −0.8 to 0.0; sun and volcanoes −0.1 to +0.1; natural ups and downs −0.2 to +0.2; all human causes 0.8 to 1.3; measured 0.88 to 1.21<sup><a href="#s3">3</a></sup>.</p>
+<p class="note">NOAA, 2025<sup><a href="#s7">7</a></sup>. Methane's recent rise comes mostly from wetlands and farming rather than fossil fuels<sup><a href="#s7">7</a></sup>.</p>
 </div>
 </section>
 
@@ -523,7 +518,7 @@
 <span><svg class="mark2" width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 18h84a10 10 0 0 1 10 10v50a10 10 0 0 1-10 10H50l-20 18V88H18A10 10 0 0 1 8 78V28a10 10 0 0 1 10-10z"></path><rect class="lo" x="30" y="58" width="14" height="18"></rect><rect class="lo" x="53" y="46" width="14" height="30"></rect><rect class="hi" x="76" y="32" width="14" height="44"></rect></svg>Real vs. Rhetoric · Every figure linked to its source · Corrections welcome</span>
 <nav aria-label="Footer"><a href="../../method/">Method</a><a href="../../about/">About</a><a href="https://github.com/dbrown0330z/realvsrhetoric/issues/new">Report an error</a></nav>
 </div></footer>
-<script src="../../assets/charts.js?v=20261211a"></script>
+<script src="../../assets/charts.js?v=20261211b"></script>
 <script>
 {
 const C=v=>`var(--${v})`, deg=v=>(v>0?"+":"")+v.toFixed(2)+"°C";
@@ -532,12 +527,12 @@ GA.line("heroChart",[{label:"Global temperature",tone:"k",pts:temp,show:[temp.le
   {xmin:1850,xmax:2025,ymin:-0.4,ymax:2.1,xticks:[1850,1900,1950,2025],fmt:deg,stripes:true,h:130,
    lines:[{value:1.5,label:"1.5°C"},{value:2,label:"2°C"}]});
 GA.diverge("causeChart",[
-  {label:"1. Greenhouse gases",value:1.5,text:"+1.5"},
-  {label:"2. Air pollution and other human factors",value:-0.4,text:"−0.4"},
-  {label:"Sun and volcanoes",value:0,text:"0.0"},
-  {label:"Natural ups and downs, like El Niño",value:0,text:"0.0"},
-  {label:"All human causes (1 + 2)",value:1.07,text:"+1.07"},
-  {label:"Measured by thermometers",value:1.06,text:"+1.06"}],{max:1.6,left:"cooling",right:"warming"});
+  {group:"Humans · about +1.1°C"},
+  {label:"1. Greenhouse gases",value:1.5,text:"+1.5",tip:"Greenhouse gases trap heat. On their own they would have warmed the planet about 1.5°C (2.7°F)."},
+  {label:"2. Air pollution and other factors",value:-0.4,text:"−0.4",tip:"Mostly tiny particles from burning coal and oil that reflect sunlight. They cooled the planet about 0.4°C, hiding part of the warming."},
+  {group:"Nature · about 0°C"},
+  {label:"3. Sun and volcanoes",value:0,text:"0.0"},
+  {label:"4. Natural ups and downs, like El Niño",value:0,text:"0.0"}],{max:1.6,left:"cooling",right:"warming"});
 GA.stack("gasBar","gasKey",[
   {label:"Carbon dioxide, mostly from burning fossil fuels",value:66,color:C("amber"),unit:"%"},
   {label:"Methane: farm animals, rice, wetlands, oil and gas",value:16,color:C("gold"),unit:"%"},
