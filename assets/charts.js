@@ -277,8 +277,10 @@
   /* ---- Trend lines over time: one or more series on a shared year axis, a zero line, labelled points.
      series: {label, tone ("a"|"c"|"g"), pts:[[year, value], …], show:[indexes of points to label], labels:[text for each shown point]}
      opts: {xmin, xmax, ymin, ymax, fmt, xticks:[years]} — values below zero plot downward from the zero line ---- */
-  function line(target,series,opts={}){ /* opts.bands:[{from,to,label}] shades a stretch of years, e.g. while a law was in force */
-    const W=300,H=110,L=4,R=40,T=opts.bands?24:10,B=18;
+  function line(target,series,opts={}){ /* opts.bands:[{from,to,label}] shades a stretch of years, e.g. while a law was in force;
+     opts.lines:[{value,label}] dashed reference levels (e.g. a 1.5°C goal); opts.stripes:true shades one stripe per point of the first series,
+     teal below zero and amber above, deeper with size ("warming stripes"); tone "k" draws a series in ink, for use over stripes */
+    const W=300,H=opts.h||110,L=4,R=40,T=opts.bands?24:10,B=18;
     const xs=series.flatMap(s=>s.pts.map(p=>p[0])), ys=series.flatMap(s=>s.pts.map(p=>p[1]));
     const x0=opts.xmin??Math.min(...xs), x1=opts.xmax??Math.max(...xs);
     const y0=opts.ymin??Math.min(0,...ys), y1=opts.ymax??Math.max(0,...ys);
@@ -287,13 +289,17 @@
     const ticks=(opts.xticks||[x0,x1]).map(t=>`<text class="ln-x" x="${X(t)}" y="${H-3}" text-anchor="${t===x0?"start":t===x1?"end":"middle"}">${esc(t)}</text>`).join("");
     const zero=`<line class="ln-zero" x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}"/>`
       +(opts.bands||[]).map(b=>`<rect class="ln-band" x="${X(b.from)}" y="${T}" width="${X(b.to)-X(b.from)}" height="${H-T-B}"/><text class="ln-bl" x="${(X(b.from)+X(b.to))/2}" y="${T-2}" text-anchor="middle">${esc(b.label)}</text>`).join("");
+    let stripes="";
+    if(opts.stripes&&series[0]){const p=series[0].pts, dx=(X(x1)-X(x0))/Math.max(p.length-1,1), m=Math.max(...p.map(q=>Math.abs(q[1])))||1;
+      stripes=p.map(([x,y])=>`<rect class="ln-st ${y<0?"a":"c"}" x="${(X(x)-dx/2).toFixed(2)}" y="${T}" width="${(dx+.3).toFixed(2)}" height="${H-T-B}" style="opacity:${(.08+.85*Math.abs(y)/m).toFixed(2)}"><title>${esc(x)}: ${esc(fmt(y))}</title></rect>`).join("");}
+    const refs=(opts.lines||[]).map(l=>`<line class="ln-ref" x1="${L}" x2="${W-R}" y1="${Y(l.value)}" y2="${Y(l.value)}"/><text class="ln-rl" x="${L+2}" y="${Y(l.value)-3}">${esc(l.label)}</text>`).join("");
     const body=series.map(s=>{
       const pts=s.pts.map(([x,y])=>`${X(x)},${Y(y)}`).join(" ");
       const show=s.show??[s.pts.length-1];
       const labels=show.map((i,k)=>{const [x,y]=s.pts[i];return `<circle class="ln-dot ${s.tone||""}" cx="${X(x)}" cy="${Y(y)}" r="3.5"/><text class="ln-v ${s.tone||""}" x="${X(x)+6}" y="${Y(y)+4}">${esc(s.labels?.[k]??fmt(y))}</text>`}).join("");
       return `<polyline class="ln ${s.tone||""}" points="${pts}"/>${labels}`;
     }).join("");
-    el(target).innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="presentation">${zero}${body}${ticks}</svg>`;
+    el(target).innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="presentation">${stripes}${zero}${refs}${body}${ticks}</svg>`;
   }
 
   /* ---- Scatter: each item a dot placed by two measures (e.g. spending vs. life expectancy), with labels and dashed reference lines.
