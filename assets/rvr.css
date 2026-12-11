@@ -440,6 +440,17 @@ html:has(.subnav){scroll-padding-top:64px}
 .cards.three{grid-template-columns:repeat(auto-fit,minmax(17em,1fr))}
 .card p.kicker{margin:12px 0 4px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .grid2.mt{margin-top:28px}
+/* Clue cards: each card a piece of evidence, with a "points to" tag at the bottom */
+.clues .card{display:flex;flex-direction:column;border-top:4px solid var(--teal)}
+.clues .card p.kicker{margin-top:0}
+.clue-tag{margin-top:auto!important;padding-top:12px;font-size:13px!important;font-weight:800;color:var(--teal)}
+.clue-tag::before{content:"✓ "}
+ul.clue-vs{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px;font-size:14px}
+.clue-vs li.no,.clue-vs li.yes{color:var(--ink);font-weight:400}
+.clue-vs li{padding-left:24px;position:relative}
+.clue-vs li::before{position:absolute;left:0;top:0;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--bg)}
+.clue-vs li.no::before{content:"✕";background:var(--grey)}
+.clue-vs li.yes::before{content:"✓";background:var(--teal)}
 .cards.five{grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
 @media(min-width:900px){.cards.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* Trend lines (GA.line) */

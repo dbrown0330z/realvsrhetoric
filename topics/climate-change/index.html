@@ -8,7 +8,7 @@
 <!-- Apply saved theme before paint (prevents a flash of the wrong mode) -->
 <script>try{const t=localStorage.getItem("ga-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/rvr.css?v=20261211c">
+<link rel="stylesheet" href="../../assets/rvr.css?v=20261211d">
 </head>
 <body>
 
@@ -122,25 +122,25 @@
 </section>
 
 <section class="band alt" id="cause">
-<div class="wrap grid2">
-<div>
-<h2>The fingerprints point to fossil fuels, not the sun or volcanoes</h2>
-<ul class="pts">
-<li>The carbon added to the air is low in carbon-13 and has no carbon-14, the signature of ancient plant matter: coal, oil and gas<sup><a href="#s14">14</a></sup>.</li>
-<li>Volcanic carbon is rich in carbon-13, the opposite pattern<sup><a href="#s14">14</a></sup>.</li>
-<li>Changes in the sun and volcanoes moved global temperature by between −0.1°C and +0.1°C since 1850–1900<sup><a href="#s3">3</a></sup>.</li>
-<li>Of 88,125 peer-reviewed climate papers from 2012 to 2020, 28 were skeptical that people are the main cause; agreement tops 99.9%<sup><a href="#s15">15</a></sup>.</li>
-</ul>
-</div>
-<div>
-<h3>What natural causes would show vs. what's measured</h3>
-<div class="scroll"><table>
-<thead><tr><th>Fingerprint</th><th>If it were natural</th><th>What's measured</th></tr></thead>
-<tbody>
-<tr><td>Carbon in the air</td><td>More carbon-13, as from volcanoes</td><td class="yes">Less carbon-13 and no carbon-14, as from fossil fuels<sup><a href="#s14">14</a></sup></td></tr>
-<tr><td>Pace of the CO2 rise</td><td>Thousands of years, as when ice ages ended</td><td class="yes">100 to 200 times faster<sup><a href="#s14">14</a></sup></td></tr>
-<tr><td>The sun's role</td><td>Big enough to explain the warming</td><td class="yes">−0.1°C to +0.1°C, with volcanoes<sup><a href="#s3">3</a></sup></td></tr>
-</tbody></table></div>
+<div class="wrap">
+<h2>Four clues, one culprit: fossil fuels</h2>
+<p>Scientists checked what natural causes would leave behind. Every clue points to burning coal, oil and gas.</p>
+<div class="cards clues">
+<div class="card"><p class="kicker">Clue 1 · The carbon</p><b class="big">It's from fossil fuels</b>
+<ul class="clue-vs"><li class="no">Volcano carbon is rich in carbon-13</li><li class="yes">The added carbon is low in it, with no carbon-14: the mark of ancient plants, like coal and oil<sup><a href="#s14">14</a></sup></li></ul>
+<p class="clue-tag">Points to fossil fuels</p></div>
+<div class="card"><p class="kicker">Clue 2 · The speed</p><b class="big">100–200× faster</b>
+<div class="bars mini" id="clueSpeed" role="img" aria-label="Today's rise in carbon dioxide is 100 to 200 times faster than when the ice ages ended"></div>
+<p class="note">CO2 is rising far faster than when ice ages ended, a natural change that took thousands of years<sup><a href="#s14">14</a></sup>.</p>
+<p class="clue-tag">Points to people</p></div>
+<div class="card"><p class="kicker">Clue 3 · The sun</p><b class="big">Almost no effect</b>
+<div class="bars mini" id="clueSun" role="img" aria-label="Sun and volcanoes changed global temperature by at most 0.1°C, versus 1.06°C of measured warming"></div>
+<p class="note">Sun and volcanoes together moved temperature by 0.1°C at most since the late 1800s<sup><a href="#s3">3</a></sup>.</p>
+<p class="clue-tag">Rules out the sun</p></div>
+<div class="card"><p class="kicker">Clue 4 · The experts</p><b class="big">99.9% agree</b>
+<div class="bars mini" id="clueExperts" role="img" aria-label="Of 88,125 peer-reviewed climate papers from 2012 to 2020, 28 doubted that people are the main cause"></div>
+<p class="note">Only 28 of 88,125 climate studies from 2012 to 2020 doubted that people are the main cause<sup><a href="#s15">15</a></sup>.</p>
+<p class="clue-tag">Points to people</p></div>
 </div>
 </div>
 </section>
@@ -518,7 +518,7 @@
 <span><svg class="mark2" width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 18h84a10 10 0 0 1 10 10v50a10 10 0 0 1-10 10H50l-20 18V88H18A10 10 0 0 1 8 78V28a10 10 0 0 1 10-10z"></path><rect class="lo" x="30" y="58" width="14" height="18"></rect><rect class="lo" x="53" y="46" width="14" height="30"></rect><rect class="hi" x="76" y="32" width="14" height="44"></rect></svg>Real vs. Rhetoric · Every figure linked to its source · Corrections welcome</span>
 <nav aria-label="Footer"><a href="../../method/">Method</a><a href="../../about/">About</a><a href="https://github.com/dbrown0330z/realvsrhetoric/issues/new">Report an error</a></nav>
 </div></footer>
-<script src="../../assets/charts.js?v=20261211c"></script>
+<script src="../../assets/charts.js?v=20261211d"></script>
 <script>
 {
 const C=v=>`var(--${v})`, deg=v=>(v>0?"+":"")+v.toFixed(2)+"°C";
@@ -539,6 +539,9 @@ GA.diverge("causeChart",[
   {label:"Sun and volcanoes",value:0,text:"0.0",tip:"Changes in the sun's brightness and dust from volcanic eruptions. Together they added about nothing over this period."},
   {label:"Natural swings",value:0,text:"0.0",tip:"Natural ups and downs such as El Niño, which move heat between the ocean and the air. They even out over decades."}],{max:1.6,left:"cooling",right:"warming",side:true});
 GA.stack("gasBar","gasKey",gas,{inline:true});
+GA.bars("clueSpeed",[{label:"Ice age ending",value:1,tone:"",text:"1×"},{label:"Today",value:150,tone:"c",text:"100–200×"}],{max:150});
+GA.bars("clueSun",[{label:"Sun + volcanoes",value:0.1,tone:"",text:"±0.1°C"},{label:"Measured warming",value:1.06,tone:"c",text:"+1.06°C"}],{max:1.1});
+GA.bars("clueExperts",[{label:"Studies agreeing",value:88097,tone:"a",text:"88,097"},{label:"Studies doubting",value:28,tone:"c",text:"28"}],{max:88097});
 GA.diverge("iceMini",[{label:"Last ice age",value:-6,text:"−6°C"},{label:"2025",value:1.44,text:"+1.44°C"}],{max:6.5});
 GA.bars("landMini",[{label:"Land",value:2.03,tone:"c",text:"+2.03°C"},{label:"Ocean",value:1.03,tone:"",text:"+1.03°C"}],{max:2.5});
 GA.bars("heatMini",[{label:"2024",value:16,tone:"c",text:"16 days"}],{max:30});
