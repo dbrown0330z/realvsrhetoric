@@ -9,7 +9,7 @@ A static website of data-driven explainers on contested topics. Each page checks
 - `assets/favicon.svg`: the logo mark (an R with a footnote 1).
 - `templates/topic.html`: the skeleton every new topic starts from.
 - `topics/<slug>/index.html`: one folder per topic, so its URL is `/topics/<slug>/`.
-- `index.html`: homepage. Hero, then the topic cards (`.ftopic`, the main call to action), then a claims carousel (`GA.carousel`, one `.slide` per topic), then quieter stats and "How every page works" (`.band.quiet`).
+- `index.html`: homepage. Hero, then the topic cards (`.ftopic`, the main call to action), each with a `.teaser` hook (see "Home card hook" below), then a claims carousel (`GA.carousel`, one `.slide` per topic), then quieter stats and "How every page works" (`.band.quiet`).
 - `topics/index.html`: a compact `.ttable` (Type, Title, Last updated, Sources), one `<tbody data-tags>` per topic with a `.tt-row` and a `.tt-more` row whose `<details>` ("More details") holds the headline, summary, verdict `.mix`, facts (published/updated, claims, parts, sources), buttons and the `.toc` of parts. Newest first.
 - `claims/index.html`, `method/index.html`, `about/index.html`: site pages in the top nav (Home, Topics, Claims, Method, About).
 
@@ -32,6 +32,15 @@ A static website of data-driven explainers on contested topics. Each page checks
 9. Keep text tight and scannable: headings that state the point, then explanatory text as bullets (`<ul class="pts">`, one fact per bullet, each bullet with its own footnote), not blocks of prose. Keep a `<p>` only for a single framing sentence; the `.lede`, the rhetoric cards and the bottom-line `.lede` stay prose. Chart notes, source lines and other footnote-style text use `p.note`, which runs the full width of its column (no `ch` limit), so long notes don't stack up or leave one-word widows.
 10. Must work at 360px wide and in both light and dark mode. Check both before finishing.
 11. Add the new topic to the **Topics dropdown in the site nav on every page and the template** (`details.navdrop`: topics A–Z, then `<hr>` and View all topics; `aria-current` on the page's own topic), and to `index.html` (an `.ftopic` card with its verdict `.mix`, a carousel `.slide` with 4 of its claims, and the stats), `topics/index.html` and `claims/index.html` (its scorecard rows with footnotes).
+
+## Home card hook
+
+Each topic's home card (`.ftopic .teaser`) leads with one number that makes a reader want to click. Pick it with these rules:
+
+- **The most striking fact on the page, in human terms**: something a reader feels (their health, money, weather, neighbours) or that cuts against what they've heard. Not a technical measure (ppm, fiscal-year records) and not a repeat of the card's summary line.
+- **Short number**: 5 characters or fewer (`1.9×`, `62%`, `~3×`, `~4%`). No second unit or range in the big number; °C and other detail go in the caption, if anywhere.
+- **Caption**: one plain sentence finishing the fact (under ~15 words), then the one question the page answers. No second statistic.
+- The number must appear, footnoted, on the topic page.
 
 ## Dates and updates
 
