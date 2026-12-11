@@ -376,6 +376,17 @@ html:has(.subnav){scroll-padding-top:64px}
 .dv-head em{font-style:normal}
 .dv-group{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);border-bottom:2px solid var(--ink);padding:8px 0 3px}
 .dv-group:not(:first-child){margin-top:8px}
+/* GA.diverge side:true — group heading in a column left of its rows */
+.diverge.side{gap:14px}
+.dv-sec{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:0 14px;align-items:stretch}
+.dv-rows{display:grid;gap:10px}
+.dv-side{border-right:3px solid var(--ink);padding-right:10px;display:flex;flex-direction:column;justify-content:center;text-align:right}
+.dv-side b{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.dv-side small{font-size:13px;color:var(--mute)}
+.dv-sec-head .dv-side,.dv-sec-head>span{border:0}
+.diverge.side .dv{grid-template-columns:minmax(9em,12.5em) minmax(0,1fr) 3.5em}
+.dv .t i.segs{display:flex;overflow:hidden;background:none}
+.dv .t i.segs span{display:block;height:100%}
 /* Tooltip on a chart label (GA.diverge rows with tip): hover, or tap/focus on phones */
 .has-tip{position:relative;cursor:help;outline-offset:2px}
 .has-tip .nw{white-space:nowrap}
@@ -383,6 +394,7 @@ html:has(.subnav){scroll-padding-top:64px}
 .has-tip .tip{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:5;width:min(22em,80vw);background:var(--ink);color:var(--bg);font-style:normal;font-size:13px;font-weight:500;line-height:1.4;padding:8px 10px;border-radius:6px}
 .has-tip:hover .tip,.has-tip:focus .tip{display:block}
 @media(max-width:520px){.dv{grid-template-columns:minmax(0,1fr) 3.4em}.dv .t{grid-column:1/-1;grid-row:2}.dv-head span,.dv-head b{display:none}}
+@media(max-width:520px){.dv-sec{grid-template-columns:1fr;gap:8px}.diverge.side .dv{grid-template-columns:minmax(0,1fr) 3.4em}.dv-side{border-right:0;border-bottom:2px solid var(--ink);padding:0 0 3px;flex-direction:row;justify-content:flex-start;align-items:baseline;gap:8px;text-align:left}.dv-sec-head>span{display:none}}
 
 /* GA.grid: items × categories heat grid */
 .hgrid{--hgl:minmax(6.5em,10em);display:grid;gap:3px;margin:10px 0}
