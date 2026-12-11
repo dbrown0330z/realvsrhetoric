@@ -106,7 +106,8 @@ ul.pts li::marker{color:var(--teal)}
 /* ---------- Hero ---------- */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:16px 20px;margin:20px 0 0;border-top:2px solid var(--ink);padding-top:14px}
 .kpi b{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.05;white-space:nowrap}
-.kpi span{font-size:14px;color:var(--mute)}
+.kpi span{display:block;margin-top:4px;font-size:14px;line-height:1.4;color:var(--mute)}
+.kpi sup{line-height:0}
 
 /* ---------- Part banners ---------- */
 .part{background:var(--ink);color:var(--bg);padding:14px max(5vw,16px)}
@@ -880,3 +881,4 @@ dialog.fb::backdrop{background:rgba(0,0,0,.5)}
 .fb button.go{background:var(--teal);border-color:var(--teal);color:var(--bg)}
 .fb .fb-x{position:absolute;top:10px;right:10px;min-height:0;padding:4px 10px;border:0;font-size:22px;line-height:1}
 .fb .fb-msg{font-weight:600;color:var(--teal)}
+.fb .fb-opt{font-style:normal;font-weight:400;color:var(--mute)}

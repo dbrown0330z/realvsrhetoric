@@ -459,7 +459,7 @@
 <p>Topic ideas, corrections, questions: we read everything.</p>
 <label>What's it about?<select name="kind"><option>Topic idea</option><option>Correction</option><option>Question</option><option>Other</option></select></label>
 <label>Message<textarea name="msg" required></textarea></label>
-<label>Your email (optional, if you'd like a reply)<input type="email" name="from" autocomplete="email"></label>
+<label><span>Your email <em class="fb-opt">(optional)</em></span><input type="email" name="from" autocomplete="email"></label>
 <div class="fb-row"><span class="fb-msg" role="status"></span><button type="button" class="fb-cancel">Cancel</button><button type="submit" class="go">Send</button></div></form>`;
       document.body.appendChild(d);
       const f=d.querySelector("form"), st=d.querySelector(".fb-msg");
