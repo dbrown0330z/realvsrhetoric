@@ -321,7 +321,8 @@ html:has(.subnav){scroll-padding-top:64px}
 .subnav a:hover{color:var(--teal)}
 .subnav a[aria-current]{border-bottom-color:var(--teal);color:var(--teal-ink)}
 .subnav .totop{position:sticky;right:0;margin-left:auto;padding-left:18px;color:var(--teal-ink);background:linear-gradient(to right,transparent,var(--paper) 14px)}
-.topic-hero .kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr))}
+.topic-hero .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:400px){.topic-hero .kpis{grid-template-columns:1fr}}
 @media(max-width:600px){.subnav b{display:none}}
 
 /* ---------- Lead visuals: the hero picture and the chart that opens each part ---------- */
@@ -863,3 +864,19 @@ h3.sub{margin:18px 0 0;font-size:13px;letter-spacing:.08em;text-transform:upperc
 
 /* Space between stacked charts: a heading that follows a chart, key or note starts a new block */
 :is(.cards,.bars,.cols,.diverge,.dots,.gmap,.hgrid,.line,.pair,.ring,.ripple,.scatter,.shares,.splits,.stackbar,.tl,.waffle,.area,.mixkey,.klist,p.note,.scroll,details.listview)+h3{margin-top:32px}
+
+/* Send feedback dialog (GA.feedback, opened from any [data-feedback] link) */
+dialog.fb{border:0;border-radius:10px;padding:0;width:min(30em,calc(100vw - 32px));background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog.fb::backdrop{background:rgba(0,0,0,.5)}
+.fb form{display:grid;gap:12px;padding:22px 22px 20px}
+.fb h2{font-size:24px;margin:0;line-height:1.15}
+.fb p{margin:0;font-size:15px;color:var(--mute)}
+.fb label{display:grid;gap:4px;font-size:14px;font-weight:700}
+.fb select,.fb textarea,.fb input{font:16px var(--font);color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:9px 10px;width:100%}
+.fb textarea{min-height:8em;resize:vertical}
+.fb :is(select,textarea,input):focus{outline:2px solid var(--teal);outline-offset:1px}
+.fb .fb-row{display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.fb button{font:700 15px var(--font);border-radius:6px;padding:10px 16px;min-height:44px;cursor:pointer;border:1px solid var(--rule);background:none;color:var(--ink)}
+.fb button.go{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.fb .fb-x{position:absolute;top:10px;right:10px;min-height:0;padding:4px 10px;border:0;font-size:22px;line-height:1}
+.fb .fb-msg{font-weight:600;color:var(--teal)}

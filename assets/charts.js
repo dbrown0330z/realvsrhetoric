@@ -444,6 +444,54 @@
   }
 
   window.GA={scatter,pair,bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,shares,carousel,themeToggle,share,filters,subnav,map,treemap,zoom,donut,area,ripple,sortable,esc};
-  const init=()=>{share();themeToggle();navDrop();filters();sortable();subnav()};
+
+  /* ---- Send feedback: any link with data-feedback opens a dialog (topic ideas, corrections, other).
+     Sends to tips@ through the reader's own mail app; if the link carries data-endpoint (a form service URL),
+     the message is posted there instead and arrives by email without the reader's mail app. ---- */
+  function feedback(){
+    const links=document.querySelectorAll("[data-feedback]"); if(!links.length)return;
+    const to="tips@realvsrhetoric.org";
+    let d=null;
+    const build=ep=>{
+      d=document.createElement("dialog"); d.className="fb"; d.setAttribute("aria-labelledby","fbTitle");
+      d.innerHTML=`<form method="dialog"><button type="button" class="fb-x" aria-label="Close">×</button>
+<h2 id="fbTitle">Send a message to the team</h2>
+<p>Topic ideas, corrections, questions: we read everything.</p>
+<label>What's it about?<select name="kind"><option>Topic idea</option><option>Correction</option><option>Question</option><option>Other</option></select></label>
+<label>Message<textarea name="msg" required></textarea></label>
+<label>Your email (optional, if you'd like a reply)<input type="email" name="from" autocomplete="email"></label>
+<div class="fb-row"><span class="fb-msg" role="status"></span><button type="button" class="fb-cancel">Cancel</button><button type="submit" class="go">Send</button></div></form>`;
+      document.body.appendChild(d);
+      const f=d.querySelector("form"), st=d.querySelector(".fb-msg");
+      const close=()=>d.close();
+      d.querySelector(".fb-x").onclick=close; d.querySelector(".fb-cancel").onclick=close;
+      d.addEventListener("click",e=>{if(e.target===d)close()});
+      f.addEventListener("submit",async e=>{
+        e.preventDefault();
+        const kind=f.kind.value, msg=f.msg.value.trim(), from=f.from.value.trim();
+        if(!msg){f.msg.focus();return}
+        const page=location.href;
+        if(ep){
+          st.textContent="Sending…";
+          try{
+            const r=await fetch(ep,{method:"POST",headers:{Accept:"application/json","Content-Type":"application/json"},body:JSON.stringify({kind,message:msg,email:from,page,_subject:"Real vs. Rhetoric: "+kind})});
+            if(!r.ok)throw 0;
+            st.textContent="Thanks, it's sent."; f.msg.value=""; setTimeout(close,1600);
+          }catch(err){st.textContent="Couldn't send. Please email "+to+"."}
+          return;
+        }
+        const body=msg+"\n\n—\nPage: "+page+(from?"\nReply to: "+from:"");
+        location.href="mailto:"+to+"?subject="+encodeURIComponent("Real vs. Rhetoric: "+kind)+"&body="+encodeURIComponent(body);
+        st.textContent="Opening your mail app…"; setTimeout(close,1600);
+      });
+    };
+    links.forEach(a=>a.addEventListener("click",e=>{
+      e.preventDefault();
+      if(!d)build(a.dataset.endpoint||"");
+      d.querySelector(".fb-msg").textContent="";
+      d.showModal(); d.querySelector("select").focus();
+    }));
+  }
+  const init=()=>{share();themeToggle();navDrop();filters();sortable();subnav();feedback()};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
