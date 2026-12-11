@@ -8,7 +8,7 @@
 <!-- Apply saved theme before paint (prevents a flash of the wrong mode) -->
 <script>try{const t=localStorage.getItem("ga-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/rvr.css?v=20261211d">
+<link rel="stylesheet" href="../../assets/rvr.css?v=20261211e">
 </head>
 <body>
 
@@ -198,10 +198,10 @@
 <div class="part" id="part3"><div class="wrap"><h2>3 · Dangers ahead</h2><span>What more warming would bring, which risks are already visible, and what the deadlines mean</span></div></div>
 <section class="band lead" id="part3-lead">
 <div class="wrap">
-<h2>Warming by 2100 ranges from about 2.5°F to 7.9°F, depending mostly on emissions</h2>
-<p class="lede">The IPCC's scenarios run from very low to very high emissions (1.4°C to 4.4°C). Today's policies point to about 5°F (2.8°C)<sup><a href="#s4">4</a></sup>. For scale, an ice age is about 11°F (6°C) colder than before industry<sup><a href="#s8">8</a></sup>.</p>
+<h2 class="wide">Warming by 2100 ranges from about 2.5°F to 7.9°F, depending mostly on emissions</h2>
+<p class="lede">The IPCC's scenarios run from 2.5°F (1.4°C) with very low emissions to 7.9°F (4.4°C) with very high. Today's policies point to about 5°F (2.8°C)<sup><a href="#s4">4</a></sup>. For scale, an ice age is about 11°F (6°C) colder than before industry<sup><a href="#s8">8</a></sup>.</p>
 <h3>Warming by 2081–2100 vs. 1850–1900, °F</h3>
-<ul class="mixkey"><li><span class="sw a"></span> IPCC scenarios that meet or nearly meet the Paris goals</li><li><span class="sw g"></span> Other IPCC scenarios</li><li><span class="sw c"></span> Outlook for today's policies and pledges</li></ul>
+<ul class="mixkey"><li><span class="sw a"></span> IPCC scenarios that meet or nearly meet the Paris goals</li><li><span class="sw g"></span> Other IPCC scenarios</li><li><span class="sw hatch"></span> <b>Outlook:</b> where today's policies and pledges lead (not an IPCC scenario)</li></ul>
 <div class="bars" id="scenBars" role="img" aria-label="Projected warming by 2081 to 2100: very low emissions 2.5°F (1.4°C), low emissions 3.2°F (1.8°C), pledges kept 4.1 to 4.5°F (2.3 to 2.5°C), intermediate emissions 4.9°F (2.7°C), current policies up to 5°F (2.8°C), high emissions 6.5°F (3.6°C), very high emissions 7.9°F (4.4°C). Dashed lines mark 2.7°F (1.5°C) and 3.6°F (2°C)."></div>
 <p class="note">IPCC best estimates; very likely ranges: very low 1.8–3.2°F, low 2.3–4.3, intermediate 3.8–6.3, high 5–8.3, very high 5.9–10.3<sup><a href="#s3">3</a></sup>. Policy outlooks from UNEP; “up to 5°F (2.8°C)” for current policies<sup><a href="#s4">4</a></sup>. Researchers argue the very high scenario now looks unlikely<sup><a href="#s16">16</a></sup>.</p>
 </div>
@@ -518,7 +518,7 @@
 <span><svg class="mark2" width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 18h84a10 10 0 0 1 10 10v50a10 10 0 0 1-10 10H50l-20 18V88H18A10 10 0 0 1 8 78V28a10 10 0 0 1 10-10z"></path><rect class="lo" x="30" y="58" width="14" height="18"></rect><rect class="lo" x="53" y="46" width="14" height="30"></rect><rect class="hi" x="76" y="32" width="14" height="44"></rect></svg>Real vs. Rhetoric · Every figure linked to its source · Corrections welcome</span>
 <nav aria-label="Footer"><a href="../../method/">Method</a><a href="../../about/">About</a><a href="https://github.com/dbrown0330z/realvsrhetoric/issues/new">Report an error</a></nav>
 </div></footer>
-<script src="../../assets/charts.js?v=20261211d"></script>
+<script src="../../assets/charts.js?v=20261211e"></script>
 <script>
 {
 const C=v=>`var(--${v})`, deg=v=>(v>0?"+":"")+(v*1.8).toFixed(1)+"°F";
@@ -564,9 +564,9 @@ GA.bars("pastBars",[
 GA.bars("scenBars",[
   {label:"Very low emissions",value:1.4,tone:"a",text:"2.5°F"},
   {label:"Low emissions",value:1.8,tone:"a",text:"3.2°F"},
-  {label:"Pledges kept",value:2.4,tone:"c",text:"4.1–4.5°F"},
+  {label:"Pledges kept",tag:"Outlook",value:2.4,tone:"c",text:"4.1–4.5°F"},
   {label:"Intermediate",value:2.7,tone:"",text:"4.9°F"},
-  {label:"Current policies",value:2.8,tone:"c",text:"5°F"},
+  {label:"Current policies",tag:"Outlook",value:2.8,tone:"c",text:"5°F"},
   {label:"High emissions",value:3.6,tone:"",text:"6.5°F"},
   {label:"Very high emissions",value:4.4,tone:"",text:"7.9°F"}],{max:5,lines:[{value:1.5,label:"2.7°F"},{value:2,label:"3.6°F"}]});
 GA.bars("heatBars",[
