@@ -130,6 +130,11 @@ ul.pts li::marker{color:var(--teal)}
 .bar .t i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:var(--grey);min-width:2px}
 .bar .t i.a{background:var(--teal)}
 .bar .t i.c{background:var(--amber)}
+/* GA.bars rows with tag: a different kind of item in the list (e.g. policy outlooks among scenarios): label chip + hatched bar */
+.bar-tag{display:inline-block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--bg);background:var(--amber);border-radius:3px;padding:1px 6px;margin-right:8px;vertical-align:1px}
+.bar.tagged>span{font-weight:700}
+.bar .t i.hatch{background:repeating-linear-gradient(135deg,var(--amber) 0 7px,color-mix(in srgb,var(--amber) 55%,transparent) 7px 11px)}
+.sw.hatch{background:repeating-linear-gradient(135deg,var(--amber) 0 3px,color-mix(in srgb,var(--amber) 55%,transparent) 3px 5px)}
 .bar b{white-space:nowrap;font-variant-numeric:tabular-nums}
 /* Reference line (opts.lines): a dashed marker through every track, labelled above the first row. Never draw a reference value as a bar. */
 .bar .t .mk{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);background:var(--grey);border:2px solid var(--bg);z-index:2}.bar .t .mk.o{background:var(--gold)}.bar .t .mk.v{background:var(--violet)}
@@ -323,6 +328,7 @@ html:has(.subnav){scroll-padding-top:64px}
 /* A part opener: big statement + one wide chart, straight after the .part banner */
 .lead{border-bottom:1px solid var(--rule)}
 .lead h2{font-size:clamp(26px,3.6vw,42px);max-width:26ch;margin-bottom:.3em}
+.lead h2.wide{max-width:38ch}
 .lead .lede{margin-bottom:18px}
 .lead .grid2{align-items:start}
 .callout{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:10px;background:var(--teal-tint);color:var(--teal-ink);margin:14px 0}

@@ -189,7 +189,7 @@
     const refs=lines.map(l=>`<span class="ref" style="left:${pos(l.value)}%"></span>`).join("");
     const head=lines.length?`<div class="bar bar-ref"><span></span><div class="t-ref">${lines.map(l=>`<em class="${pos(l.value)<15?"l":pos(l.value)>85?"r":""}" style="left:${pos(l.value)}%">${esc(l.label)}</em>`).join("")}</div><b></b></div>`:"";
     el(target).innerHTML=head+rows.map(r=>
-      `<div class="bar"><span>${esc(r.label)}</span><div class="t"><i class="${r.tone||""}" style="width:${Math.max(pos(r.value),.4)}%"></i>${refs}${(r.marks||[]).map(m=>`<span class="mk ${m.tone||""}" style="left:${pos(m.value)}%" title="${esc(m.label||"")}: ${esc(m.value)}"></span>`).join("")}</div><b>${esc(r.text??fmt(r.value))}</b></div>`
+      `<div class="bar${r.tag?" tagged":""}"><span>${r.tag?`<em class="bar-tag">${esc(r.tag)}</em>`:""}${esc(r.label)}</span><div class="t"><i class="${r.tone||""}${r.tag?" hatch":""}" style="width:${Math.max(pos(r.value),.4)}%"></i>${refs}${(r.marks||[]).map(m=>`<span class="mk ${m.tone||""}" style="left:${pos(m.value)}%" title="${esc(m.label||"")}: ${esc(m.value)}"></span>`).join("")}</div><b>${esc(r.text??fmt(r.value))}</b></div>`
     ).join("");
   }
 
