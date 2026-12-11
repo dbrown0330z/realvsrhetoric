@@ -8,7 +8,7 @@
 <!-- Apply saved theme before paint (prevents a flash of the wrong mode) -->
 <script>try{const t=localStorage.getItem("ga-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/rvr.css?v=20261211b">
+<link rel="stylesheet" href="../../assets/rvr.css?v=20261211c">
 </head>
 <body>
 
@@ -75,9 +75,9 @@
 <div class="card"><h3>3. How bad will it get?</h3><b class="big no">A range</b><p>It turns on future emissions, which people choose, and on how sensitive the climate is, which is still uncertain. Part 3 shows the range.</p></div>
 </div>
 <h3>What caused the warming from the late 1800s to the 2010s, °C</h3>
-<div class="diverge" id="causeChart" role="img" aria-label="IPCC best estimates of what caused warming. Humans, about plus 1.1°C overall: greenhouse gases plus 1.5°C; air pollution and other factors minus 0.4°C. Nature, about zero: sun and volcanoes 0.0; natural ups and downs 0.0."></div>
-<p class="note">Hover over or tap a label for what it means. IPCC best estimates; likely ranges, in order: 1.0 to 2.0°C, −0.8 to 0.0, −0.1 to +0.1, −0.2 to +0.2. Thermometers measured 1.06°C over the same period, matching the human total<sup><a href="#s3">3</a></sup>.</p>
-<h3>Where the greenhouse gas warming comes from, % of extra heat trapped since 1750</h3>
+<div class="diverge" id="causeChart" role="img" aria-label="IPCC best estimates of what caused warming. Humans, about plus 1.1°C overall: greenhouse gases plus 1.5°C, coloured by gas as in the breakdown below; air pollution and other factors minus 0.4°C. Nature, about zero: sun and volcanoes 0.0; natural swings such as El Niño 0.0."></div>
+<p class="note">Hover over or tap <i class="tip-i" aria-hidden="true">i</i> for what each means. IPCC best estimates; likely ranges, in order: 1.0 to 2.0°C, −0.8 to 0.0, −0.1 to +0.1, −0.2 to +0.2. Thermometers measured 1.06°C over the same period, matching the human total<sup><a href="#s3">3</a></sup>.</p>
+<h3>The greenhouse gas bar, split by gas: % of extra heat trapped since 1750</h3>
 <div class="stackbar" id="gasBar" role="img" aria-label="Share of extra heat trapped by greenhouse gases since 1750: carbon dioxide 66%, methane 16%, nitrous oxide 6%, CFCs and other refrigerant gases 12%"></div>
 <ul class="klist" id="gasKey"></ul>
 <p class="note">NOAA, 2025<sup><a href="#s7">7</a></sup>. Methane's recent rise comes mostly from wetlands and farming rather than fossil fuels<sup><a href="#s7">7</a></sup>.</p>
@@ -518,7 +518,7 @@
 <span><svg class="mark2" width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 18h84a10 10 0 0 1 10 10v50a10 10 0 0 1-10 10H50l-20 18V88H18A10 10 0 0 1 8 78V28a10 10 0 0 1 10-10z"></path><rect class="lo" x="30" y="58" width="14" height="18"></rect><rect class="lo" x="53" y="46" width="14" height="30"></rect><rect class="hi" x="76" y="32" width="14" height="44"></rect></svg>Real vs. Rhetoric · Every figure linked to its source · Corrections welcome</span>
 <nav aria-label="Footer"><a href="../../method/">Method</a><a href="../../about/">About</a><a href="https://github.com/dbrown0330z/realvsrhetoric/issues/new">Report an error</a></nav>
 </div></footer>
-<script src="../../assets/charts.js?v=20261211b"></script>
+<script src="../../assets/charts.js?v=20261211c"></script>
 <script>
 {
 const C=v=>`var(--${v})`, deg=v=>(v>0?"+":"")+v.toFixed(2)+"°C";
@@ -526,18 +526,19 @@ const temp=[[1850,-0.07],[1851,0.09],[1852,0.13],[1853,0.1],[1854,0.06],[1855,0.
 GA.line("heroChart",[{label:"Global temperature",tone:"k",pts:temp,show:[temp.length-1],labels:["+1.41"]}],
   {xmin:1850,xmax:2025,ymin:-0.4,ymax:2.1,xticks:[1850,1900,1950,2025],fmt:deg,stripes:true,h:130,
    lines:[{value:1.5,label:"1.5°C"},{value:2,label:"2°C"}]});
+const gas=[
+  {label:"Carbon dioxide",value:66,color:C("amber"),unit:"%",tip:"Mostly from burning coal, oil and gas, plus clearing forests."},
+  {label:"Methane",value:16,color:C("gold"),unit:"%",tip:"From farm animals, rice paddies, wetlands, landfills and oil and gas leaks."},
+  {label:"Nitrous oxide",value:6,color:C("violet"),unit:"%",tip:"Mostly from farm fertiliser and manure."},
+  {label:"CFCs and other gases",value:12,color:C("grey"),unit:"%",tip:"Man-made refrigerant and spray-can gases. Many are now banned to protect the ozone layer."}];
 GA.diverge("causeChart",[
-  {group:"Humans · about +1.1°C"},
-  {label:"1. Greenhouse gases",value:1.5,text:"+1.5",tip:"Greenhouse gases trap heat. On their own they would have warmed the planet about 1.5°C (2.7°F)."},
-  {label:"2. Air pollution and other factors",value:-0.4,text:"−0.4",tip:"Mostly tiny particles from burning coal and oil that reflect sunlight. They cooled the planet about 0.4°C, hiding part of the warming."},
-  {group:"Nature · about 0°C"},
-  {label:"3. Sun and volcanoes",value:0,text:"0.0"},
-  {label:"4. Natural ups and downs, like El Niño",value:0,text:"0.0"}],{max:1.6,left:"cooling",right:"warming"});
-GA.stack("gasBar","gasKey",[
-  {label:"Carbon dioxide, mostly from burning fossil fuels",value:66,color:C("amber"),unit:"%"},
-  {label:"Methane: farm animals, rice, wetlands, oil and gas",value:16,color:C("gold"),unit:"%"},
-  {label:"Nitrous oxide, mostly from farming",value:6,color:C("violet"),unit:"%"},
-  {label:"CFCs and other refrigerant gases",value:12,color:C("grey"),unit:"%"}],{inline:true});
+  {group:"Humans",sub:"about +1.1°C"},
+  {label:"Greenhouse gases",value:1.5,text:"+1.5",segs:gas,tip:"Gases such as carbon dioxide trap heat. On their own they would have warmed the planet about 1.5°C (2.7°F). The colours show which gases, broken down below."},
+  {label:"Air pollution",value:-0.4,text:"−0.4",tip:"Mostly tiny particles from burning coal and oil that reflect sunlight, plus other smaller human effects. They cooled the planet about 0.4°C, hiding part of the warming."},
+  {group:"Nature",sub:"about 0°C"},
+  {label:"Sun and volcanoes",value:0,text:"0.0",tip:"Changes in the sun's brightness and dust from volcanic eruptions. Together they added about nothing over this period."},
+  {label:"Natural swings",value:0,text:"0.0",tip:"Natural ups and downs such as El Niño, which move heat between the ocean and the air. They even out over decades."}],{max:1.6,left:"cooling",right:"warming",side:true});
+GA.stack("gasBar","gasKey",gas,{inline:true});
 GA.diverge("iceMini",[{label:"Last ice age",value:-6,text:"−6°C"},{label:"2025",value:1.44,text:"+1.44°C"}],{max:6.5});
 GA.bars("landMini",[{label:"Land",value:2.03,tone:"c",text:"+2.03°C"},{label:"Ocean",value:1.03,tone:"",text:"+1.03°C"}],{max:2.5});
 GA.bars("heatMini",[{label:"2024",value:16,tone:"c",text:"16 days"}],{max:30});

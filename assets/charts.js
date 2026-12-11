@@ -200,14 +200,14 @@
       `<div><span class="sw" style="background:${g.color}"></span><span>${esc(g.label)}</span><b>~${esc(g.pct)}%</b></div>`).join("");
   }
 
-  /* ---- Single stacked bar with key. segs: {label, value, color, unit} ---- */
+  /* ---- Single stacked bar with key. segs: {label, value, color, unit, tip (i tooltip on the key label)} ---- */
   /* opts: {inline: show each segment's value inside it when wide enough (min %, default 7), lines:[{value, label}] dashed markers at a % of the bar} */
   function stack(target,keyTarget,segs,opts={}){
     const tot=segs.reduce((a,s)=>a+s.value,0), min=opts.inline===true?7:opts.inline;
     const refs=(opts.lines||[]).map(l=>`<span class="sb-ref" style="left:${l.value/tot*100}%"></span>`).join("");
     el(target).innerHTML=segs.map(s=>`<i style="background:${s.color};flex:${s.value}" title="${esc(s.label)}: ${esc(s.value)}${esc(s.unit||"")}">${min&&s.value/tot*100>=min?`<em>${esc(s.text??s.value+(s.unit||""))}</em>`:""}</i>`).join("")+refs;
     if(keyTarget)el(keyTarget).innerHTML=segs.map(s=>
-      `<li><span class="sw" style="background:${s.color}"></span><span>${esc(s.label)}</span><b>${esc(s.text??s.value+(s.unit||""))}</b></li>`).join("");
+      `<li><span class="sw" style="background:${s.color}"></span>${tipLabel(s.label,s.tip)}<b>${esc(s.text??s.value+(s.unit||""))}</b></li>`).join("");
   }
 
 
@@ -243,19 +243,36 @@
   }
 
   /* ---- Two-way bars around zero. Positive values grow right (tone c), negative grow left (tone a).
-     rows: {label, value, text, tip (short explainer shown on hover/tap of the label)} or {group:"Heading"} for a divider row  opts: {max, fmt, left, right, pos, neg} (left/right: captions for each direction;
+     rows: {label, value, text, tip (short explainer shown on hover/tap of the label), segs:[{value,color,label}] (split the bar into coloured parts, e.g. to tie it to a GA.stack breakdown below)}
+     or {group:"Heading", sub:"short total"} for a group  opts: {max, fmt, left, right, pos, neg, side (true: group headings in a column left of their rows)} (left/right: captions for each direction;
      pos/neg: tone for each side, default pos "c" amber, neg "a" teal; set pos:"a", neg:"c" when the right side is the favourable one) ---- */
   function diverge(target,rows,opts={}){
-    const max=opts.max??Math.max(...rows.map(r=>Math.abs(r.value)));
+    const vals=rows.filter(r=>!r.group).map(r=>Math.abs(r.value));
+    const max=opts.max??Math.max(...vals);
     const fmt=opts.fmt??(v=>(v>0?"+":v<0?"−":"")+Math.abs(v));
     const head=(opts.left||opts.right)?`<div class="dv dv-head"><span></span><div class="t"><em>← ${esc(opts.left||"")}</em><em>${esc(opts.right||"")} →</em></div><b></b></div>`:"";
-    el(target).innerHTML=head+rows.map(r=>{
-      if(r.group)return `<div class="dv-group">${esc(r.group)}</div>`;
+    const row=r=>{
       const w=Math.abs(r.value)/max*50, side=r.value>=0?`left:50%`:`right:50%`;
-      const lw=String(r.label).split(" "), last=lw.pop();
-      const lab=r.tip?`<span class="has-tip" tabindex="0">${esc(lw.join(" "))} <span class="nw">${esc(last)} <i class="tip-i" aria-hidden="true">i</i></span><em class="tip" role="tooltip">${esc(r.tip)}</em></span>`:`<span>${esc(r.label)}</span>`;
-      return `<div class="dv">${lab}<div class="t"><i class="${r.value>=0?(opts.pos||"c")+" pos":(opts.neg||"a")+" neg"}" style="${side};width:${Math.max(w,.4)}%"></i></div><b>${esc(r.text??fmt(r.value))}</b></div>`;
-    }).join("");
+      const fill=r.segs?r.segs.map(g=>`<span style="flex:${g.value};background:${g.color}"${g.label?` title="${esc(g.label)}"`:""}></span>`).join(""):"";
+      return `<div class="dv">${tipLabel(r.label,r.tip)}<div class="t"><i class="${r.value>=0?(opts.pos||"c")+" pos":(opts.neg||"a")+" neg"}${r.segs?" segs":""}" style="${side};width:${Math.max(w,.4)}%">${fill}</i></div><b>${esc(r.text??fmt(r.value))}</b></div>`;
+    };
+    if(!opts.side){
+      el(target).innerHTML=head+rows.map(r=>r.group?`<div class="dv-group">${esc(r.group)}${r.sub?` · ${esc(r.sub)}`:""}</div>`:row(r)).join("");
+      return;
+    }
+    /* side:true — group headings sit in a column to the left of their rows */
+    const secs=[];
+    rows.forEach(r=>{ if(r.group||!secs.length)secs.push({g:r.group?r:null,rows:[]}); if(!r.group)secs.at(-1).rows.push(r); });
+    el(target).classList.add("side");
+    el(target).innerHTML=(head?`<div class="dv-sec dv-sec-head"><span></span><div>${head}</div></div>`:"")+secs.map(s=>
+      `<div class="dv-sec"><div class="dv-side">${s.g?`<b>${esc(s.g.group)}</b>${s.g.sub?`<small>${esc(s.g.sub)}</small>`:""}`:""}</div><div class="dv-rows">${s.rows.map(row).join("")}</div></div>`).join("");
+  }
+
+  /* Label with an optional "i" tooltip (hover, or tap/focus on phones). Last word + icon never wrap apart. */
+  function tipLabel(label,tip){
+    if(!tip)return `<span>${esc(label)}</span>`;
+    const lw=String(label).split(" "), last=lw.pop();
+    return `<span class="has-tip" tabindex="0">${lw.length?esc(lw.join(" "))+" ":""}<span class="nw">${esc(last)} <i class="tip-i" aria-hidden="true">i</i></span><em class="tip" role="tooltip">${esc(tip)}</em></span>`;
   }
 
   /* ---- Heat grid: rows of items × columns of categories, each cell shaded by tier.
