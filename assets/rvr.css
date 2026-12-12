@@ -882,3 +882,14 @@ dialog.fb::backdrop{background:rgba(0,0,0,.5)}
 .fb .fb-x{position:absolute;top:10px;right:10px;min-height:0;padding:4px 10px;border:0;font-size:22px;line-height:1}
 .fb .fb-msg{font-weight:600;color:var(--teal)}
 .fb .fb-opt{font-style:normal;font-weight:400;color:var(--mute)}
+.fb .fb-x{z-index:1}
+.fb .fb-msg.err{color:var(--amber)}
+.fb .fb-msg a{color:inherit}
+.fb button:disabled{opacity:.6;cursor:wait}
+.fb .fb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fb [hidden]{display:none}
+.fb .fb-done{display:grid;gap:12px;padding:30px 22px 20px;text-align:center;justify-items:center}
+.fb .fb-done[hidden]{display:none}
+.fb .fb-done h2:focus{outline:none}
+.fb .fb-done .fb-row{justify-content:center;width:100%}
+.fb .fb-tick{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--teal);color:var(--bg);font:700 28px/1 var(--font)}

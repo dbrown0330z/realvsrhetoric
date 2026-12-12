@@ -446,49 +446,63 @@
   window.GA={scatter,pair,bars,waffle,stack,columns,dots,diverge,grid,splits,line,timeline,shares,carousel,themeToggle,share,filters,subnav,map,treemap,zoom,donut,area,ripple,sortable,esc};
 
   /* ---- Send feedback: any link with data-feedback opens a dialog (topic ideas, corrections, other).
-     Sends to tips@ through the reader's own mail app; if the link carries data-endpoint (a form service URL),
-     the message is posted there instead and arrives by email without the reader's mail app. ---- */
+     With FB_KEY set (a Web3Forms access key, safe to publish), the message is posted from the page and
+     arrives at tips@ by email: no mail app. Without a key it falls back to the reader's own mail app. ---- */
+  const FB_KEY="", FB_URL="https://api.web3forms.com/submit";
   function feedback(){
     const links=document.querySelectorAll("[data-feedback]"); if(!links.length)return;
     const to="tips@realvsrhetoric.org";
     let d=null;
-    const build=ep=>{
+    const build=()=>{
       d=document.createElement("dialog"); d.className="fb"; d.setAttribute("aria-labelledby","fbTitle");
-      d.innerHTML=`<form method="dialog"><button type="button" class="fb-x" aria-label="Close">×</button>
+      d.innerHTML=`<button type="button" class="fb-x" aria-label="Close">×</button>
+<form method="dialog">
 <h2 id="fbTitle">Send a message to the team</h2>
 <p>Topic ideas, corrections, questions: we read everything.</p>
 <label>What's it about?<select name="kind"><option>Topic idea</option><option>Correction</option><option>Question</option><option>Other</option></select></label>
 <label>Message<textarea name="msg" required></textarea></label>
 <label><span>Your email <em class="fb-opt">(optional)</em></span><input type="email" name="from" autocomplete="email"></label>
-<div class="fb-row"><span class="fb-msg" role="status"></span><button type="button" class="fb-cancel">Cancel</button><button type="submit" class="go">Send</button></div></form>`;
+<label class="fb-hp" aria-hidden="true">Leave this box empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+<div class="fb-row"><span class="fb-msg" role="status"></span><button type="button" class="fb-cancel">Cancel</button><button type="submit" class="go">Send</button></div></form>
+<div class="fb-done" hidden><span class="fb-tick" aria-hidden="true">✓</span><h2 tabindex="-1">Thanks, it's sent</h2><p>Your message is on its way to the team.</p><div class="fb-row"><button type="button" class="go fb-close">Close</button></div></div>`;
       document.body.appendChild(d);
-      const f=d.querySelector("form"), st=d.querySelector(".fb-msg");
+      const f=d.querySelector("form"), st=d.querySelector(".fb-msg"), go=f.querySelector(".go"), done=d.querySelector(".fb-done");
       const close=()=>d.close();
-      d.querySelector(".fb-x").onclick=close; d.querySelector(".fb-cancel").onclick=close;
+      d.querySelector(".fb-x").onclick=close; d.querySelector(".fb-cancel").onclick=close; d.querySelector(".fb-close").onclick=close;
       d.addEventListener("click",e=>{if(e.target===d)close()});
+      const sent=()=>{f.reset(); f.hidden=true; done.hidden=false; done.querySelector("h2").focus()};
       f.addEventListener("submit",async e=>{
         e.preventDefault();
         const kind=f.kind.value, msg=f.msg.value.trim(), from=f.from.value.trim();
         if(!msg){f.msg.focus();return}
-        const page=location.href;
-        if(ep){
-          st.textContent="Sending…";
+        if(from&&!f.from.checkValidity()){f.from.reportValidity();return}
+        const page=location.href, subject="Real vs. Rhetoric: "+kind;
+        if(f.botcheck.checked){sent();return}
+        if(FB_KEY){
+          st.className="fb-msg"; st.textContent="Sending…"; go.disabled=true;
           try{
-            const r=await fetch(ep,{method:"POST",headers:{Accept:"application/json","Content-Type":"application/json"},body:JSON.stringify({kind,message:msg,email:from,page,_subject:"Real vs. Rhetoric: "+kind})});
-            if(!r.ok)throw 0;
-            st.textContent="Thanks, it's sent."; f.msg.value=""; setTimeout(close,1600);
-          }catch(err){st.textContent="Couldn't send. Please email "+to+"."}
+            const body={access_key:FB_KEY,subject,from_name:"Real vs. Rhetoric site",topic:kind,message:msg,page,botcheck:false};
+            if(from){body.email=from; body.replyto=from}
+            const r=await fetch(FB_URL,{method:"POST",headers:{Accept:"application/json","Content-Type":"application/json"},body:JSON.stringify(body)});
+            const j=await r.json().catch(()=>({}));
+            if(!r.ok||j.success===false)throw 0;
+            st.textContent=""; sent();
+          }catch(err){
+            st.className="fb-msg err";
+            st.innerHTML=`Couldn't send. Try again, or email <a href="mailto:${to}">${to}</a>.`;
+          }finally{go.disabled=false}
           return;
         }
-        const body=msg+"\n\n—\nPage: "+page+(from?"\nReply to: "+from:"");
-        location.href="mailto:"+to+"?subject="+encodeURIComponent("Real vs. Rhetoric: "+kind)+"&body="+encodeURIComponent(body);
+        const text=msg+"\n\n—\nPage: "+page+(from?"\nReply to: "+from:"");
+        location.href="mailto:"+to+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(text);
         st.textContent="Opening your mail app…"; setTimeout(close,1600);
       });
     };
     links.forEach(a=>a.addEventListener("click",e=>{
       e.preventDefault();
-      if(!d)build(a.dataset.endpoint||"");
-      d.querySelector(".fb-msg").textContent="";
+      if(!d)build();
+      const f=d.querySelector("form"), st=d.querySelector(".fb-msg");
+      f.hidden=false; d.querySelector(".fb-done").hidden=true; st.textContent=""; st.className="fb-msg";
       d.showModal(); d.querySelector("select").focus();
     }));
   }
