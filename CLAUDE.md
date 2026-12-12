@@ -46,7 +46,7 @@ Each topic's home card (`.ftopic .teaser`) leads with one number that makes a re
 
 - Every topic has one tag (`US Policy`, `Sports` or `Environment` for now; add new ones as needed): the hero `.pagemeta` eyebrow, the home `.ftopic` kicker, and on `topics/index.html` a `.ttag` in the Type cell plus `data-tags="us-policy"` on its `<tbody>`. Add a pill to the Topics filter bar when a new tag appears.
 - Topic heroes carry a `.pagemeta` row: eyebrow, **Last updated** full date (`<time datetime="2026-12-06">December 6, 2026</time>`: the release date, moved forward when a figure, chart, verdict or claim changes) and the `.share-slot`. No "Published" date and no "What changed" link in the hero (Dave, Dec 11). Listings use the same full date (`index.html` `.ftopic` kicker, `topics/index.html` Last updated cell, home "last updated" stat).
-- Log only substantive data changes (a new or revised figure, verdict or claim), not layout, wording or reordering. When a released page changes a figure, chart, verdict or claim: move the hero "Last updated" date forward, put the same Updated tag and date wherever the topic is listed, and add a dated entry at the top of `section#changes` (just above Sources; see the template). Typo fixes don't count.
+- When a released page changes a figure, chart, verdict or claim: move the hero "Last updated" date forward and put the same Updated tag and date wherever the topic is listed. Layout, wording, reordering and typo fixes don't count. Pages have no "What changed" section or changelog (Dave, Dec 12).
 
 ## Cache busting
 
