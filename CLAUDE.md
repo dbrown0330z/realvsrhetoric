@@ -48,6 +48,13 @@ Each topic's home card (`.ftopic .teaser`) leads with one number that makes a re
 - Topic heroes carry a `.pagemeta` row: eyebrow, **Last updated** full date (`<time datetime="2026-12-06">December 6, 2026</time>`: the release date, moved forward when a figure, chart, verdict or claim changes) and the `.share-slot`. No "Published" date and no "What changed" link in the hero (Dave, Dec 11). Listings use the same full date (`index.html` `.ftopic` kicker, `topics/index.html` Last updated cell, home "last updated" stat).
 - Log only substantive data changes (a new or revised figure, verdict or claim), not layout, wording or reordering. When a released page changes a figure, chart, verdict or claim: move the hero "Last updated" date forward, put the same Updated tag and date wherever the topic is listed, and add a dated entry at the top of `section#changes` (just above Sources; see the template). Typo fixes don't count.
 
+## Search and sharing (SEO)
+
+- **Title**: phrased the way people search, under ~60 characters, ending `| Real vs. Rhetoric` (e.g. "Why U.S. health care costs so much | Real vs. Rhetoric"). **Meta description**: 140–160 characters, lead with the question people type ("Do immigrants commit more crime…?"), then what the page checks. Every page's pair is unique.
+- **Generated, don't hand-edit**: the `<!-- seo:start -->…<!-- seo:end -->` block in each `<head>` (canonical URL on realvsrhetoric.org, Open Graph/Twitter share tags, JSON-LD: Article + one `ClaimReview` per scorecard row, rated 1–5 on the verdict scale), `sitemap.xml` and the share images `assets/share/<slug>.png` (1200×630, `.sharecard` in `rvr.css`). Run `node tools/seo.mjs --images` from the repo root after adding a page or changing a title, description, hero h1/finding, "Last updated" date or scorecard row, and commit the output. It reads the page itself, so the scorecard stays the single source.
+- `robots.txt` allows everything but `/templates/` and `/tools/` and points to the sitemap. A new site page (not a topic) must be added to the `pages` list in `tools/seo.mjs`.
+- Google stopped showing fact-check snippets in 2025; ClaimReview still feeds Google's Fact Check Explorer, Bing and other readers, so keep it.
+
 ## Cache busting
 
 Pages link `rvr.css` and `charts.js` with a version query (`?v=YYYYMMDDx`). Whenever you change either file, bump the version in every page and the template, or returning visitors get the old file with the new HTML and charts break.
