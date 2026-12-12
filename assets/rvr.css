@@ -893,3 +893,15 @@ dialog.fb::backdrop{background:rgba(0,0,0,.5)}
 .fb .fb-done h2:focus{outline:none}
 .fb .fb-done .fb-row{justify-content:center;width:100%}
 .fb .fb-tick{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--teal);color:var(--bg);font:700 28px/1 var(--font)}
+
+/* Share card: the 1200×630 preview image social sites show for a link (rendered by tools/seo.mjs --images, not used on pages) */
+.sharecard{box-sizing:border-box;width:1200px;height:630px;display:flex;flex-direction:column;padding:56px 72px 52px;background:radial-gradient(ellipse 60% 50% at 12% 0%,color-mix(in srgb,var(--teal) 22%,transparent),transparent 70%),var(--hero-bg);color:var(--ink);overflow:hidden}
+.sharecard .sc-top{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:28px;letter-spacing:-.02em}
+.sharecard .sc-top span{display:flex;align-items:center;gap:14px}
+.sharecard .sc-top .eyebrow{margin:0;font-size:20px}
+.sharecard h1{font-size:88px;letter-spacing:-.035em;line-height:.98;margin:auto 0 18px;padding-bottom:18px;border-bottom:3px solid var(--ink)}
+.sharecard h1.long{font-size:72px}
+.sharecard .sc-find{font-size:34px;line-height:1.15;font-weight:700;margin:0 0 26px;max-width:28em}
+.sharecard .sc-mix{display:flex;align-items:center;gap:20px;font-size:22px;font-weight:700;color:var(--body)}
+.sharecard .sc-mix .mix{flex:1;height:22px;margin:0;border-radius:6px}
+.sharecard .sc-url{color:var(--mute);font-weight:600}
