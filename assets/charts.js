@@ -448,7 +448,7 @@
   /* ---- Send feedback: any link with data-feedback opens a dialog (topic ideas, corrections, other).
      With FB_KEY set (a Web3Forms access key, safe to publish), the message is posted from the page and
      arrives at tips@ by email: no mail app. Without a key it falls back to the reader's own mail app. ---- */
-  const FB_KEY="", FB_URL="https://api.web3forms.com/submit";
+  const FB_KEY="b327fcd5-b33f-4354-ad00-934a7d8310ed", FB_URL="https://api.web3forms.com/submit";
   function feedback(){
     const links=document.querySelectorAll("[data-feedback]"); if(!links.length)return;
     const to="tips@realvsrhetoric.org";
