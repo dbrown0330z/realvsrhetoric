@@ -17,11 +17,11 @@ List the 6–10 claims people commonly make about the topic, from all sides. The
 
 ## 3. Outline
 Order the parts from the big picture (how big is it, how does it compare) to detail (who, where, why) to choices and policy. Pick the 4–5 biggest claims for the rhetoric section at the top.
-Group the sections into 3–5 parts (for example: who/what, money, safety, choices). Choose the hero picture first: the one chart that tells the whole story. Then give each part a `.lead` opener with its finding as a big statement and its strongest chart. For each section, write one heading that states the finding and pick one chart or table. Draft the scorecard: claim, verdict (supported / partly / not supported / contested), one-line reason. Then draft the bottom line: one-sentence overall read, what the data settles, what is still contested, and the values trade-offs each side weighs (CLAUDE.md rule 8).
+Group the sections into 3–5 parts (for example: who/what, money, safety, choices). Choose the hero picture first: the one chart that tells the whole story. Then give each part a `.lead` opener with its finding as a big statement and its strongest chart. For each section, write one heading that states the finding and pick one chart or table. Draft the scorecard: claim, verdict (True / Mostly true / Depends / Mostly not true / Not true), one-line reason. Then draft the bottom line: one-sentence overall read, what the data settles, what is still contested, and the values trade-offs each side weighs (CLAUDE.md rule 8).
 
 ## 4. Build
 - Copy `templates/topic.html` to `topics/<slug>/index.html`.
-- Fill in title, description, hero (topic name as the title, finding as the subhead), the section menu under the hero, **the rhetoric** section (what each camp says, then 4–5 claim cards with verdicts linking to their parts), parts, sections, scorecard and sources.
+- Fill in title (search-phrased, under ~60 characters) and meta description (140–160 characters, leading with the question people search; CLAUDE.md "Search and sharing"), hero (topic name as the title, finding as the subhead), the section menu under the hero, **the rhetoric** section (what each camp says, then 4–5 claim cards with verdicts linking to their parts), parts, sections, scorecard and sources.
 - Open the page with one strong hero picture and open every part with a `.lead` band (finding + strongest chart).
 - Draw charts with `GA.columns`, `GA.dots`, `GA.diverge`, `GA.grid`, `GA.splits`, `GA.bars`, `GA.waffle` and `GA.stack`, picking the form that shows the story. Draw baselines and averages as dashed reference `lines`, never as bars. Use only CSS tokens for colour. Add any new reusable component to `assets/rvr.css` or `assets/charts.js`, not to the page.
 - Add the topic to the site pages: a card at the top of the `.topics` grid (its `.teaser` hook picked by the "Home card hook" rules in CLAUDE.md) and updated stats and latest-topic claims panel in `index.html`, a `<tbody>` row group in the `topics/index.html` table (copy an existing one), and its scorecard rows (with verdict chips and footnotes) in `claims/index.html`.
@@ -34,6 +34,7 @@ Group the sections into 3–5 parts (for example: who/what, money, safety, choic
 - Long lists of places (states, countries) go in a full-width "View as a list" (`details.listview`, `table.sortable`), sorted by the page's main measure, with a peer filter where comparing like with like matters.
 
 ## 5. Check
+- Run `node tools/seo.mjs --images` to fill the page's search/share block, ClaimReview data, sitemap entry and share image; open `assets/share/<slug>.png` to check it.
 - Every number on the page has a footnote, and every source has a lean tag.
 - Run `python3 -m http.server 8000` and check the page at about 360px and full width, in light and dark mode (use the toggle).
 - No page-level `<style>` blocks or hex colours.
