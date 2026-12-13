@@ -38,10 +38,10 @@ A static website of data-driven explainers on contested topics. Each page checks
 One rule for every list of claims: the topic scorecard, the rhetoric cards, `claims/index.html` and the home carousel.
 
 - **Order**: by verdict, True → Mostly true → Depends → Mostly not true → Not true; ties keep part order. Readers see at a glance what holds up and what doesn't.
-- **Look**: claim in curly quotes (no closing period), verdict chip, one-line Why. The claim cell ends with `<a class="cl-part" href="#partN">Checked in part N →</a>` (the rhetoric cards use the same link text), pointing to the part where it's checked.
-- **Topic pages** footnote each Why. **Off the topic page** (claims page, home carousel) rows carry no footnotes: the part link takes readers to the evidence and its sources, rather than dropping them into a source list.
+- **Look**: claim in curly quotes (no closing period), verdict chip, one-line Why. On topic pages the claim cell ends with `<a class="cl-part" href="#partN">Checked in part N →</a>` (the rhetoric cards use the same link text), pointing to the part where it's checked.
+- **Topic pages** footnote each Why and keep the part link. **Off the topic page** (claims page, home carousel) rows carry neither footnotes nor part links: one link per topic ("Go to topic →" beside the claims-page heading, the slide's footer link) takes readers to the evidence (Dave, Dec 13).
 - `claims/index.html` (one group per topic, in `topics/index.html` order: a large topic heading, claim count and "Go to topic →", rows indented under it) and the carousel rows are **generated from the scorecards**: run `node tools/claims.mjs` from the repo root after changing a scorecard, then `node tools/seo.mjs --images`. Don't hand-edit between the `claims:start`/`claims:end` markers. To change which claims a carousel slide shows, swap the claim text in that slide's table and rerun.
-- On phones every claim list stacks: claim and verdict on top, Why below, part link last.
+- On phones every claim list stacks: claim and verdict on top, Why below (then the part link on topic pages).
 
 ## Home card hook
 
