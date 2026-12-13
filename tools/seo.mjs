@@ -52,7 +52,7 @@ function read(file) {
     p.claims = [...(pick(/<tbody>(.*?)<\/tbody>/s, score) || "").matchAll(/<tr>(.*?)<\/tr>/gs)].map(([, row]) => {
       const td = [...row.matchAll(/<td>(.*?)<\/td>/gs)].map(m => m[1]);
       const v = pick(/class="verdict (\w+)"/, td[1] || "");
-      return { claim: strip(td[0] || "").replace(/^[“"]|[”"]$/g, ""), v, why: strip(td[2] || "") };
+      return { claim: strip((td[0] || "").replace(/<a class="cl-part".*?<\/a>/s, "")).replace(/^[“"]|[”"]$/g, ""), v, why: strip(td[2] || "") };
     }).filter(c => c.claim && VERDICTS[c.v]);
     p.image = `/assets/share/${slug}.png`;
   } else {

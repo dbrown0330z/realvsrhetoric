@@ -245,11 +245,22 @@ td{border-bottom:1px solid var(--rule);padding:7px 10px 7px 0;vertical-align:top
 .panel table{margin:0}
 .panel th:first-child,.panel td:first-child{padding-left:22px}
 .panel th:last-child,.panel td:last-child{padding-right:22px}
-.claims td:first-child{font-weight:600}
-.claims td{color:var(--body)}
-.claims td:first-child{color:var(--ink)}
-.claims .grp th{padding-top:18px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--grey)}
+/* Claim lists: topic scorecard (.score), claims page and home carousel (.claims) share one look.
+   Rows run True → Not true (ties in part order); the claim cell ends with "Checked in part N →" (.cl-part). */
+.claims td,.score td{color:var(--body)}
+.claims td:first-child,.score td:first-child{font-weight:600;color:var(--ink)}
+.cl-part{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--teal-ink);text-decoration:none;white-space:nowrap}
+.cl-part:hover{text-decoration:underline}
+.claims .grp th{padding:30px 22px 10px;border-bottom:2px solid var(--ink)}
+.claims tbody .grp:first-child th{padding-top:18px}
+.grp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.grp-name{font-size:clamp(20px,2.4vw,26px);font-weight:800;line-height:1.15;color:var(--ink)}
+.grp-n{font-size:14px;font-weight:400;color:var(--mute)}
+.grp-h a{margin-left:auto;font-size:14px;font-weight:700;color:var(--teal-ink);text-decoration:none;white-space:nowrap}
+.grp-h a:hover{text-decoration:underline}
+.claims.grouped tr:not(.grp) td:first-child{padding-left:44px}
 .claims tr[hidden]{display:none}
+.panel-foot.quiet{font-weight:400;color:var(--mute)}
 sup a{text-decoration:none;font-weight:700;padding:0 1px}
 
 /* Filter pills (claims page) */
@@ -569,14 +580,21 @@ ul.clue-vs{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px;font-si
 .car-dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--rule);border:1px solid var(--mute)}
 .car-dots button[aria-selected="true"]::before{background:var(--ink);border-color:var(--ink);width:22px;border-radius:5px}
 @media(max-width:600px){.slide{flex-basis:calc(100% - 28px)}}
+/* Phones: every claim list stacks: claim + verdict on top, the why below, part link last */
 @media(max-width:600px){
-.slide .scroll{overflow:visible}
-.slide table.claims thead{display:none}
-.slide table.claims,.slide table.claims tbody{display:block}
-.slide table.claims tr{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:4px 10px;padding:10px 16px;border-bottom:1px solid var(--rule)}
-.slide table.claims td{display:block;padding:0!important;border:0}
-.slide table.claims td:nth-child(1){font-weight:700}
-.slide table.claims td:nth-child(3){grid-column:1/-1;color:var(--body)}
+.scroll:has(>table.claims,>table.score){overflow:visible}
+table.claims thead,table.score thead{display:none}
+table.claims,table.claims tbody,table.score,table.score tbody{display:block}
+table.claims tr,table.score tr{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.panel table.claims tr{padding:12px 16px}
+table.claims td,table.score td{display:block;padding:0!important;border:0}
+table.claims td:nth-child(1),table.score td:nth-child(1){display:contents}
+table.claims td:nth-child(3),table.score td:nth-child(3){grid-column:1/-1}
+.cl-part{grid-column:1/-1;grid-row:3;margin-top:2px}
+table.claims.grouped tr:not(.grp){padding-left:28px}
+table.claims tr.grp{display:block;padding:0}
+table.claims tr.grp th{display:block;padding:26px 16px 8px}
+table.claims tbody .grp:first-child th{padding-top:14px}
 }
 /* Topic-card teaser: one striking number and a line that pulls the reader in */
 .teaser{display:flex;align-items:center;gap:14px;margin:8px 0 4px;padding:12px 14px;border-radius:10px;background:var(--teal-tint)}
