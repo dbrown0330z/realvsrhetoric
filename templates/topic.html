@@ -10,7 +10,7 @@
 <!-- Apply saved theme before paint (prevents a flash of the wrong mode) -->
 <script>try{const t=localStorage.getItem("ga-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/rvr.css?v=20261212c">
+<link rel="stylesheet" href="../../assets/rvr.css?v=20261213a">
 <script data-goatcounter="https://realvsrhetoric.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -66,6 +66,7 @@
 <div><b>Those who oppose X say</b>Their core argument in one sentence.</div>
 </div>
 <div class="rh-grid">
+<!-- 4–5 cards, same order rule as the scorecard: True → Not true, ties in part order -->
 <div class="rh"><q>A big claim people actually make</q><span class="verdict mt">Mostly true</span><p>One-line read, no figures.</p><a href="#part1">Checked in part 1 →</a></div>
 </div>
 </div>
@@ -138,7 +139,9 @@
 <div class="scroll"><table class="score">
 <thead><tr><th>Claim</th><th>Verdict</th><th>Why</th></tr></thead>
 <tbody>
-<tr><td>"A claim people actually make"</td><td><span class="verdict dep">Depends</span></td><td>One-line reason<sup><a href="#s1">1</a></sup></td></tr>
+<!-- Every claim the page checks (6–10), sorted True → Mostly true → Depends → Mostly not true → Not true; ties in part order.
+     Curly quotes, no closing period. The claim cell ends with its part link. Then run node tools/claims.mjs. -->
+<tr><td>“A claim people actually make”<a class="cl-part" href="#part1">Checked in part 1 →</a></td><td><span class="verdict dep">Depends</span></td><td>One-line reason<sup><a href="#s1">1</a></sup></td></tr>
 </tbody></table></div>
 </div>
 </section>
@@ -176,7 +179,7 @@
 <span><svg class="mark2" width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 18h84a10 10 0 0 1 10 10v50a10 10 0 0 1-10 10H50l-20 18V88H18A10 10 0 0 1 8 78V28a10 10 0 0 1 10-10z"></path><rect class="lo" x="30" y="58" width="14" height="18"></rect><rect class="lo" x="53" y="46" width="14" height="30"></rect><rect class="hi" x="76" y="32" width="14" height="44"></rect></svg>Real vs. Rhetoric · Every figure linked to its source · Corrections welcome</span>
 <nav aria-label="Footer"><a href="../../method/">Method</a><a href="../../about/">About</a><a href="mailto:tips@realvsrhetoric.org" data-feedback>Send feedback</a></nav>
 </div></footer>
-<script src="../../assets/charts.js?v=20261212c"></script>
+<script src="../../assets/charts.js?v=20261213a"></script>
 <script>
 {
 const C=v=>`var(--${v})`;
